@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100d"><title>RCPV 7 Rising</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a class="brand" href="#inicio">RC<span>PV</span><b>7</b><small>RISING</small></a>
+<nav><a href="#inicio">Início</a><a href="#campeonatos">Campeonatos</a><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#comunidade">Comunidade</a><a href="#hall">Hall da Fama</a></nav>
+<button id="openLogin">Entrar</button></header>
+<main>
+<section class="hero" id="inicio"><div><p class="eyebrow">A PLATAFORMA OFICIAL DE COMPETIÇÕES</p><h1>SEU JOGO.<br><em>SUA HISTÓRIA.</em></h1><p>Competições, rivalidade e comunidade em um só lugar. Entre em campo e conquiste seu espaço na RCPV 7 Rising.</p><a class="cta" href="#campeonatos">Explorar campeonatos →</a></div><div class="crest">R<span>7</span><small>RISING</small></div></section>
+<section id="campeonatos"><p class="eyebrow">DISPUTE • CONQUISTE • EVOLUA</p><h2>Campeonatos</h2><div class="cards"><article><b>🏆</b><small>COMPETIÇÃO PRINCIPAL</small><h3>Brasileirão Série A</h3><p>Uma nova temporada. Uma nova chance de fazer história.</p><label>EM PREPARAÇÃO</label></article><article><b>🌎</b><small>TORNEIO INTERNACIONAL</small><h3>Libertadores</h3><p>Os grandes clubes em busca da glória continental.</p><label>EM PREPARAÇÃO</label></article><article><b>⚡</b><small>FORMATOS ESPECIAIS</small><h3>Copas e desafios</h3><p>Novos torneios e oportunidades para todos.</p><label>EM PREPARAÇÃO</label></article></div></section>
+<section id="jogos"><p class="eyebrow">ACOMPANHE CADA CONFRONTO</p><h2>Jogos e resultados</h2><p class="muted">A agenda e os placares aparecerão aqui quando os campeonatos forem cadastrados.</p></section>
+<section id="classificacao"><p class="eyebrow">CADA PONTO CONTA</p><h2>Classificação</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Equipe</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody><tr><td colspan="8">A classificação será preenchida após o cadastro dos resultados.</td></tr></tbody></table></div></section>
+<section id="comunidade"><p class="eyebrow">UMA COMUNIDADE DE JOGADORES</p><h2>Seu perfil. Suas conquistas.</h2><p class="muted">Perfis personalizáveis, biografia, histórico, estatísticas e conquistas.</p></section>
+<section id="hall"><p class="eyebrow">OS NOMES QUE FIZERAM HISTÓRIA</p><h2>Hall da Fama</h2><p class="muted">Campeões, vice-campeões, prêmios e recordes de cada temporada.</p></section>
+</main>
+<footer><b>RCPV 7 RISING</b><span>Competições • Comunidade • Conquistas</span></footer>
+<div class="modal" id="loginModal" aria-hidden="true"><div class="dialog"><button class="close" id="closeLogin">×</button><p class="eyebrow">ÁREA DO JOGADOR</p><h2>Acessar a RCPV 7 Rising</h2><form id="authForm"><label for="email">E-mail</label><input id="email" type="email" required placeholder="seuemail@exemplo.com"><label for="password">Senha</label><input id="password" type="password" required minlength="6" placeholder="Sua senha"><div class="actions"><button type="submit" id="signIn">Entrar</button><button type="button" id="signUp" class="secondary">Criar conta</button></div></form><p id="authMessage" role="status"></p><p class="hint">O acesso será habilitado quando a autenticação estiver configurada no Supabase.</p></div></div>
+<script type="module" src="app.js"></script>
+</body></html>
