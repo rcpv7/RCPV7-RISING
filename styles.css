@@ -167,3 +167,11 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .commitment-points span{padding:10px 13px;border:1px solid #47634b;color:#d9e5da;font-size:8px;letter-spacing:1.2px}
 @media(max-width:850px){.home-trust-grid,.people-grid,.testimonial-grid{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.home-intro,.home-how,.home-people,.home-participants,.home-testimonials{padding:58px 19px}.home-trust-grid,.people-grid,.testimonial-grid,.how-grid{grid-template-columns:1fr}.home-info-card{min-height:0}.person-card{align-items:flex-start}.participants-placeholder{align-items:flex-start;flex-wrap:wrap;padding:20px}.participants-placeholder>b{margin-left:0;width:100%}.testimonial-photo-placeholder{height:210px}.home-commitment{padding:60px 20px}}
+
+
+/* Foto de perfil: imagem ocupa toda a bolinha sem dividir espaço com a inicial */
+.account-avatar{position:relative!important;display:block!important;isolation:isolate;}
+.account-avatar #accountAvatarInitial{position:absolute;inset:0;display:grid;place-items:center;z-index:0;}
+.account-avatar #accountAvatarInitial[hidden]{display:none!important;}
+.account-avatar #accountAvatarImage{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block;object-fit:cover!important;object-position:50% 50%!important;border-radius:50%!important;z-index:1;}
+.account-avatar #accountAvatarImage[hidden]{display:none!important;}
