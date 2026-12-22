@@ -228,3 +228,6 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 @media(max-width:680px){.brand-mark{width:50px;font-size:18px}.inline-tab-editor{align-items:flex-start}.inline-tab-editor>span{flex-basis:100%}.inline-tab-editor>div{width:100%}.inline-tab-editor button{flex:1}}
 
 .inline-bg-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px dashed #8b9e70;color:#f2d99a;font-size:10px;font-weight:800;cursor:pointer}.inline-bg-upload input{max-width:150px;color:#c4d0c6;font-size:9px}
+
+/* Assinatura da marca: RCPV vermelho/verde e RISING em preto */
+.brand-name strong{display:inline-block;margin-top:3px;padding:2px 5px;background:#f4f7f3;color:#080d0a;border-radius:1px;line-height:1.2}.eagle-head span{background:linear-gradient(90deg,#e33e43 0 50%,#55bd70 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
