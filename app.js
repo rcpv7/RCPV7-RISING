@@ -85,9 +85,9 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
   link.addEventListener('click', () => {
     const page = link.dataset.pageLink;
     document.querySelectorAll('.app-page').forEach(section => {
-      const active = section.dataset.page === page;
+      const active = page === 'inicio' || section.dataset.page === page;
       section.hidden = !active;
-      section.classList.toggle('page-active', active);
+      section.classList.toggle('page-active', active && page !== 'inicio');
     });
     accountMenu && (accountMenu.hidden = true);
     accountAvatar?.setAttribute('aria-expanded', 'false');
@@ -124,9 +124,9 @@ function abrirPaginaAtual() {
   const known = ['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
   const selected = known.includes(page) ? page : 'inicio';
   document.querySelectorAll('.app-page').forEach(section => {
-    const active = section.dataset.page === selected;
+    const active = selected === 'inicio' || section.dataset.page === selected;
     section.hidden = !active;
-    section.classList.toggle('page-active', active);
+    section.classList.toggle('page-active', active && selected !== 'inicio');
   });
 }
 window.addEventListener('hashchange', abrirPaginaAtual);
