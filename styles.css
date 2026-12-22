@@ -204,3 +204,25 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .account-menu #openAccountManagement{display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:46px;margin-top:4px;padding:14px 12px!important;border:1px solid #527b58!important;background:#19291d!important;color:#f3fff4!important;font-size:12px!important;font-weight:800!important;position:relative;z-index:2}
 .account-menu #openAccountManagement::before{content:"▣";display:inline-block;margin-right:9px;color:#9bd6a4}
 .account-menu #openAccountManagement:hover,.account-menu #openAccountManagement:focus{background:#27452e!important}
+
+/* Identidade visual oficial RCPV7 */
+.brand-mark{width:54px;gap:0;font-size:20px;letter-spacing:-2px;transform:skew(-7deg)}
+.brand-mark b{color:#e33e43}.brand-mark i{color:#55bd70;font-style:normal}
+.brand-mark em{font-size:19px;letter-spacing:0;margin-left:2px;background:linear-gradient(90deg,#e33e43 0 50%,#55bd70 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-name{font-size:14px;letter-spacing:1.4px}.brand-name strong{color:#f4f7f3;font-size:9px;letter-spacing:3.4px}
+.hero h1 span,.community-copy h2 span,.split-section h2 span,.hall-section h2 span{background:linear-gradient(100deg,#e33e43 0%,#55bd70 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-heading h2 span,.home-section-heading h2 span{background:linear-gradient(100deg,#e33e43,#55bd70);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#76c986}.section-count{color:#d7b66b}
+.inline-edit-trigger{position:relative;z-index:4;display:block;margin:18px 0 0 auto;padding:10px 14px;border:1px solid #66856b;background:#14251a;color:#f3f7f2;font-size:10px;font-weight:800;letter-spacing:.5px;border-radius:3px}
+.inline-edit-trigger:active{transform:scale(.98)}
+.inline-tab-editor{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;padding:14px 16px;background:linear-gradient(100deg,#2a171b,#14291a);border:1px solid #66856b;box-shadow:0 8px 26px #0005}
+.inline-tab-editor strong{font-family:var(--display);font-size:18px;letter-spacing:1px;color:#fff}
+.inline-tab-editor>span{flex:1;min-width:180px;color:#c1cec3;font-size:10px;line-height:1.5}
+.inline-tab-editor>div{display:flex;gap:8px}
+.inline-tab-editor button{padding:10px 13px;border:1px solid #608568;background:#244b2e;color:white;font-size:10px;font-weight:800}
+.inline-tab-editor button[data-inline-cancel]{background:#29191b;border-color:#8b4b4f}
+.inline-tab-editor small{width:100%;color:#f0d18a;font-size:10px}
+.inline-editing-field{outline:1px dashed #e4c36f;outline-offset:3px;border-radius:2px;cursor:text;min-width:12px}
+.inline-editing-field:focus{outline:2px solid #e4c36f;background:#ffffff0b}
+.inline-editing-image{outline:2px dashed #e4c36f;outline-offset:3px;cursor:pointer}
+@media(max-width:680px){.brand-mark{width:50px;font-size:18px}.inline-tab-editor{align-items:flex-start}.inline-tab-editor>span{flex-basis:100%}.inline-tab-editor>div{width:100%}.inline-tab-editor button{flex:1}}
