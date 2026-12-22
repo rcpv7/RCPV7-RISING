@@ -147,7 +147,7 @@ async function prepararCenaAvatar() {
   avatarScene.background = new THREE.Color('#17251b');
   avatarScene.fog = new THREE.Fog('#17251b', 7, 15);
   avatarCamera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  avatarCamera.position.set(0, 1.55, 7.2);
+  avatarCamera.position.set(0, 1.45, 5.8);
   avatarRenderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
   avatarRenderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   avatarRenderer.shadowMap.enabled = true;
@@ -158,7 +158,7 @@ async function prepararCenaAvatar() {
   avatarControls = new OrbitControls(avatarCamera, avatarRenderer.domElement);
   avatarControls.enableDamping = true;
   avatarControls.enablePan = false;
-  avatarControls.minDistance = 5.4;
+  avatarControls.minDistance = 4.6;
   avatarControls.maxDistance = 9;
   avatarControls.target.set(0, 1.15, 0);
   avatarControls.maxPolarAngle = Math.PI * .78;
