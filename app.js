@@ -137,44 +137,124 @@ function chaveFoto() {
   return usuarioAtual ? 'rcpv7_foto_' + usuarioAtual.id : '';
 }
 
-function desenharAvatar() {
-  const a = avatarConfig, skin = a.pele, hair = a.corCabelo;
-  const brow = a.sobrancelha === 'grossa' ? 4 : a.sobrancelha === 'fina' ? 1.5 : 2.5;
-  let hairShape = '';
-  if (a.cabelo === 'cacheado' || a.cabelo === 'crespo') {
-    hairShape = '<path d="M45 80 Q39 43 62 34 Q83 18 106 33 Q130 43 123 82 L112 68 Q84 53 56 69Z" fill="'+hair+'"/><g fill="'+hair+'"><circle cx="54" cy="46" r="9"/><circle cx="70" cy="32" r="9"/><circle cx="88" cy="29" r="9"/><circle cx="106" cy="36" r="9"/><circle cx="120" cy="51" r="8"/></g>';
-  } else if (a.cabelo === 'longo') {
-    hairShape = '<path d="M45 79 Q39 31 84 27 Q129 31 123 80 L128 143 L112 145 L110 69 Q84 51 57 69 L55 145 L40 142Z" fill="'+hair+'"/>';
-  } else if (a.cabelo !== 'careca') {
-    hairShape = '<path d="M46 79 Q41 34 84 29 Q127 34 122 79 L110 66 Q84 52 57 68Z" fill="'+hair+'"/>';
-  }
-  let beard = '';
-  if (a.barba === 'bigode') beard = '<path d="M65 94 Q75 86 84 94 Q94 86 103 94 Q96 103 84 99 Q72 103 65 94Z" fill="'+hair+'"/>';
-  if (a.barba === 'cavanhaque') beard = '<path d="M75 108 Q84 114 94 108 L91 122 Q84 128 78 122Z" fill="'+hair+'"/>';
-  if (a.barba === 'barba') beard = '<path d="M50 91 Q53 120 70 130 Q84 137 98 130 Q115 120 118 91 L107 103 Q84 117 61 103Z" fill="'+hair+'"/>';
-  let extras = '';
-  if (a.acessorio === 'oculos') extras = '<g fill="none" stroke="#18221c" stroke-width="3"><rect x="60" y="78" width="20" height="14" rx="5"/><rect x="88" y="78" width="20" height="14" rx="5"/><path d="M80 84 L88 84"/></g>';
-  if (a.acessorio === 'brinco') extras = '<circle cx="120" cy="96" r="4" fill="#f2cf69"/>';
-  if (a.acessorio === 'corrente') extras = '<path d="M66 139 Q84 160 102 139" fill="none" stroke="#f2cf69" stroke-width="3"/>';
-  if (a.acessorio === 'relogio') extras = '<rect x="115" y="174" width="9" height="15" rx="3" fill="#e9c65e"/>';
-  if (a.acessorio === 'bone') hairShape = '<path d="M43 62 Q84 17 125 62 L123 72 L45 72Z" fill="#54b96b" stroke="#d8f0dc" stroke-width="2"/><path d="M83 62 Q118 58 133 73 Q108 81 83 72Z" fill="#3a914e"/>';
-  const footwear = a.calcado === 'chinelo'
-    ? '<path d="M45 224 Q60 218 79 224 L79 233 L45 233Z M89 224 Q108 218 123 224 L123 233 L89 233Z" fill="#eee"/><path d="M55 224 L64 214 L72 224 M98 224 L107 214 L115 224" stroke="#333" stroke-width="3" fill="none"/>'
-    : '<path d="M46 218 L80 218 L82 231 Q65 238 42 233 Q39 225 46 218Z M88 218 L122 218 Q129 225 126 233 Q103 238 86 231Z" fill="#f5f5f5" stroke="#aaa"/>'+(a.calcado === 'chuteira' ? '<path d="M48 233 l-2 5 M62 234 l-1 5 M105 234 l1 5 M120 233 l2 5" stroke="#e6c75b" stroke-width="2"/>' : '');
-  preview.innerHTML = '<svg viewBox="0 0 168 246" role="img" aria-label="Boneco de jogador personalizado">'+
-    '<ellipse cx="84" cy="238" rx="47" ry="5" fill="#000" opacity=".35"/>'+
-    '<path d="M62 185 L106 185 L103 219 L90 224 L84 219 L78 224 L65 219Z" fill="'+a.short+'" stroke="#fff" stroke-opacity=".3"/>'+
-    '<path d="M69 216 L81 216 L79 228 L55 228 L54 224Z M87 216 L100 216 L114 224 L113 228 L89 228Z" fill="'+skin+'"/>'+footwear+
-    '<path d="M56 132 Q84 121 112 132 L128 190 Q106 198 84 198 Q62 198 40 190Z" fill="'+a.blusa+'" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>'+
-    '<path d="M56 139 Q45 145 37 177 L49 184 L66 153 M112 139 Q123 145 131 177 L119 184 L102 153" fill="none" stroke="'+skin+'" stroke-width="13" stroke-linecap="round"/>'+
-    '<path d="M69 112 L99 112 L102 140 L66 140Z" fill="'+skin+'"/>'+
-    '<ellipse cx="84" cy="77" rx="37" ry="45" fill="'+skin+'" stroke="#704a38" stroke-width="1.5"/>'+
-    '<path d="M48 77 Q42 75 45 91 Q48 101 55 99 M120 77 Q126 75 123 91 Q120 101 113 99" fill="'+skin+'" stroke="#704a38"/>'+
-    hairShape+
-    '<path d="M63 76 Q71 72 79 76 M89 76 Q97 72 105 76" stroke="'+hair+'" stroke-width="'+brow+'" stroke-linecap="round" fill="none"/>'+
-    '<ellipse cx="72" cy="87" rx="3.5" ry="4.5" fill="#202820"/><ellipse cx="97" cy="87" rx="3.5" ry="4.5" fill="#202820"/><circle cx="73" cy="86" r="1.2" fill="#fff"/><circle cx="98" cy="86" r="1.2" fill="#fff"/>'+
-    '<path d="M84 88 L80 101 Q84 104 88 101 M75 111 Q84 117 94 111" stroke="#8c4b46" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+beard+extras+'</svg>';
+let avatarRenderer, avatarScene, avatarCamera, avatarControls, avatarPlayer, avatarFrame;
+async function prepararCenaAvatar() {
+  if (avatarRenderer) return;
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  THREE_MODULE = THREE;
+  const { OrbitControls } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+  avatarScene = new THREE.Scene();
+  avatarScene.background = new THREE.Color('#17251b');
+  avatarScene.fog = new THREE.Fog('#17251b', 7, 15);
+  avatarCamera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  avatarCamera.position.set(0, 1.55, 7.2);
+  avatarRenderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
+  avatarRenderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  avatarRenderer.shadowMap.enabled = true;
+  avatarRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  avatarRenderer.outputColorSpace = THREE.SRGBColorSpace;
+  avatarRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+  avatarRenderer.toneMappingExposure = 1.25;
+  avatarControls = new OrbitControls(avatarCamera, avatarRenderer.domElement);
+  avatarControls.enableDamping = true;
+  avatarControls.enablePan = false;
+  avatarControls.minDistance = 5.4;
+  avatarControls.maxDistance = 9;
+  avatarControls.target.set(0, 1.15, 0);
+  avatarControls.maxPolarAngle = Math.PI * .78;
+  avatarScene.add(new THREE.HemisphereLight(0xdfffe5, 0x253329, 2.1));
+  const key = new THREE.DirectionalLight(0xffffff, 3.2);
+  key.position.set(-3, 6, 5); key.castShadow = true; avatarScene.add(key);
+  const rim = new THREE.DirectionalLight(0x72d889, 2.3);
+  rim.position.set(4, 3, -4); avatarScene.add(rim);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(2.1, 64), new THREE.MeshStandardMaterial({color:'#263b2b', roughness:.9}));
+  floor.rotation.x = -Math.PI/2; floor.position.y = -.03; floor.receiveShadow = true; avatarScene.add(floor);
+  avatarRenderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
+  preview.innerHTML = '';
+  preview.appendChild(avatarRenderer.domElement);
+  const resize = () => {
+    if (!avatarRenderer || !preview.isConnected) return;
+    const w = Math.max(1, preview.clientWidth), h = Math.max(1, preview.clientHeight);
+    avatarRenderer.setSize(w, h, false);
+    avatarCamera.aspect = w / h; avatarCamera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(preview); resize();
+  const animate = () => {
+    avatarFrame = requestAnimationFrame(animate);
+    avatarControls.update();
+    avatarRenderer.render(avatarScene, avatarCamera);
+  };
+  animate();
 }
+function desenharAvatar() {
+  prepararCenaAvatar().then(() => {
+    if (!avatarRenderer) return;
+    const THREE = window.__RCPV_THREE;
+    rebuildAvatarModel();
+  }).catch(error => {
+    console.error('Não foi possível iniciar o avatar 3D:', error);
+    preview.innerHTML = '<div class="avatar-fallback">Seu navegador não conseguiu abrir o modo 3D. Tente atualizar a página.</div>';
+  });
+}
+let THREE_MODULE;
+async function rebuildAvatarModel() {
+  if (!avatarScene) return;
+  if (!THREE_MODULE) THREE_MODULE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  const THREE = THREE_MODULE;
+  if (avatarPlayer) { avatarScene.remove(avatarPlayer); avatarPlayer.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose()); } }); }
+  const a = avatarConfig, group = new THREE.Group(); avatarPlayer = group; avatarScene.add(group);
+  const mat = (color, roughness=.68, metalness=0) => new THREE.MeshStandardMaterial({color, roughness, metalness});
+  const skin = mat(a.pele), hair = mat(a.corCabelo), shirt = mat(a.blusa), shorts = mat(a.short), white = mat('#f4f4ed'), dark = mat('#18221c'), gold = mat('#d9b76b',.35,.65);
+  const sphere = (name,x,y,z,sx,sy,sz,material) => { const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material); m.name=name; m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.castShadow=true; group.add(m); return m; };
+  const limb = (name,x1,y1,z1,x2,y2,z2,r1,r2,material) => { const p1=new THREE.Vector3(x1,y1,z1),p2=new THREE.Vector3(x2,y2,z2),d=new THREE.Vector3().subVectors(p2,p1); const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20),material); m.name=name; m.position.copy(p1).add(p2).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()); m.castShadow=true; group.add(m); return m; };
+  // pernas, meiões e chuteiras
+  for (const side of [-1,1]) {
+    const x=side*.23;
+    limb('coxa',x,.92,0,x*1.04,.48,0,.14,.115,skin);
+    limb('meiao',x*1.04,.49,0,x*1.05,.12,0,.105,.085,white);
+    sphere('chuteira',x*1.05,.085,.09,.14,.085,.25,dark);
+    for(let i=0;i<3;i++) sphere('trava',x*1.05,.025,.0+i*.11,.025,.035,.025,gold);
+  }
+  // calção e tronco com formato esportivo
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(.36,.29,.72,32,1),shirt); torso.position.y=1.62; torso.castShadow=true; group.add(torso);
+  const shortsMesh = new THREE.Mesh(new THREE.CylinderGeometry(.31,.34,.34,32),shorts); shortsMesh.position.y=1.08; shortsMesh.castShadow=true; group.add(shortsMesh);
+  // gola e detalhes da camisa
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.105,.025,10,32),white); collar.position.set(0,1.99,.005); collar.rotation.x=Math.PI/2; group.add(collar);
+  const stripeMat = mat('#ffffff',.5);
+  for(const side of [-1,1]) {
+    limb('braco',side*.31,1.86,0,side*.48,1.42,.015,.105,.085,skin);
+    sphere('mao',side*.48,1.35,.02,.09,.11,.09,skin);
+    limb('manga',side*.31,1.88,0,side*.39,1.68,0,.12,.105,shirt);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(.035,.52,.012),stripeMat); stripe.position.set(side*.19,1.62,.294); group.add(stripe);
+  }
+  // pescoço e cabeça
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.2,24),skin); neck.position.y=2.05; group.add(neck);
+  sphere('cabeca',0,2.39,0,.29,.37,.27,skin);
+  // orelhas, nariz, olhos e sobrancelhas
+  for(const side of [-1,1]) {
+    sphere('orelha',side*.29,2.38,0,.065,.105,.07,skin);
+    sphere('olho',side*.105,2.43,.245,.035,.045,.018,dark);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(.09,a.sobrancelha==='grossa'?.035:.018,.025),hair); brow.position.set(side*.105,2.51,.25); group.add(brow);
+  }
+  sphere('nariz',0,2.36,.27,.045,.07,.055,skin);
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(.09,.012,.018),mat('#713e38')); mouth.position.set(0,2.24,.255); group.add(mouth);
+  // penteado configurável
+  if(a.cabelo!=='careca' && a.acessorio!=='bone') {
+    const cap=sphere('cabelo',0,2.66,-.005,.30,.17,.28,hair);
+    if(a.cabelo==='longo') { sphere('cabelo-lateral',-.25,2.39,-.01,.09,.31,.13,hair); sphere('cabelo-lateral',.25,2.39,-.01,.09,.31,.13,hair); }
+    if(a.cabelo==='cacheado'||a.cabelo==='crespo') for(let i=0;i<9;i++){const ang=i*Math.PI*2/9;sphere('cacho',Math.cos(ang)*.22,2.68+Math.sin(ang)*.035,Math.sin(ang)*.2,.085,.085,.085,hair);}
+    if(a.cabelo==='degrade') { sphere('degrade',0,2.55,-.18,.25,.12,.12,hair); }
+  }
+  if(a.barba==='bigode') { sphere('bigode',0,2.29,.265,.11,.035,.025,hair); }
+  if(a.barba==='cavanhaque'||a.barba==='barba') { sphere('barba',0,2.17,.19,.16,.09,.11,hair); if(a.barba==='barba'){sphere('barba-l',-.2,2.28,.04,.07,.16,.09,hair);sphere('barba-r',.2,2.28,.04,.07,.16,.09,hair);} }
+  if(a.acessorio==='bone') { const cap=sphere('bone',0,2.69,.015,.32,.09,.29,mat('#54b96b')); const visor=new THREE.Mesh(new THREE.BoxGeometry(.42,.035,.24),mat('#347a43')); visor.position.set(0,2.65,.25); group.add(visor); }
+  if(a.acessorio==='oculos') for(const side of [-1,1]) { const lens=new THREE.Mesh(new THREE.BoxGeometry(.16,.095,.025),dark); lens.position.set(side*.105,2.43,.27); group.add(lens); }
+  if(a.acessorio==='corrente') { const chain=new THREE.Mesh(new THREE.TorusGeometry(.19,.012,8,48,Math.PI),gold); chain.position.set(0,1.89,.13); chain.rotation.x=Math.PI; group.add(chain); }
+  if(a.acessorio==='brinco') sphere('brinco',.31,2.32,.015,.025,.04,.025,gold);
+  if(a.acessorio==='relogio') { const watch=new THREE.Mesh(new THREE.BoxGeometry(.1,.07,.07),gold); watch.position.set(.48,1.39,.02); group.add(watch); }
+  group.position.y=0;
+}
+
 function mostrarImagem() {
   if (!preview) return;
   if (imagemPerfil) {
