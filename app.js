@@ -621,11 +621,9 @@ function aplicarConteudoCms(){
     else if(target.type==='background'){target.element.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+value.replace(/["\\]/g,'')+'")';target.element.style.backgroundSize='cover';target.element.style.backgroundPosition='center';}
     else {
       target.element.src=value;
-      if(target.element.classList.contains('person-photo-image')){
-        target.element.hidden=false;
-        const placeholder=target.element.parentElement?.querySelector('.person-photo-add');
-        if(placeholder)placeholder.hidden=true;
-      }
+      target.element.hidden=false;
+      const placeholder=target.element.parentElement?.querySelector('.person-photo-add');
+      if(placeholder)placeholder.hidden=true;
     }
   });
 }
@@ -703,11 +701,9 @@ async function abrirEdicaoInline(section){
      const target=targets.find(t=>t.key===input.dataset.inlineImageInput);
      if(target){
       target.element.src=String(reader.result);
-      if(target.element.classList.contains('person-photo-image')){
-       target.element.hidden=false;
-       const placeholder=target.element.parentElement?.querySelector('.person-photo-add');
-       if(placeholder)placeholder.hidden=true;
-      }
+      target.element.hidden=false;
+      const placeholder=target.element.parentElement?.querySelector('.person-photo-add');
+      if(placeholder)placeholder.hidden=true;
      }
     }
     bar.querySelector('[data-inline-status]').textContent='Prévia atualizada. Toque em Salvar alterações para publicar.';
