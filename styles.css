@@ -286,3 +286,16 @@ body{
  body{background-attachment:scroll;background-position:center top}
  .hero{background:linear-gradient(90deg,rgba(3,8,5,.86),rgba(3,8,5,.62))}
 }
+
+
+/* RISING em preto, sem tarja clara */
+.brand-name strong{
+ display:block;
+ width:max-content;
+ margin-top:3px;
+ padding:0;
+ background:transparent;
+ color:#050705;
+ border-radius:0;
+ line-height:1.2;
+}
