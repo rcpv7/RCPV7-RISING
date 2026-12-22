@@ -32,4 +32,4 @@ document.getElementById('authForm').addEventListener('submit', async (event) => 
 });
 document.getElementById('signUp').addEventListener('click', async () => auth('signup'));
 
-document.getElementById('githubLogin').addEventListener('click', async () => );
+document.getElementById('githubLogin').addEventListener('click', async () => { message.textContent = 'Conectando ao GitHub...'; const { error } = await supabase.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: 'https://rcpv7.github.io/RCPV7-RISING/' } }); if (error) message.textContent = error.message; });
