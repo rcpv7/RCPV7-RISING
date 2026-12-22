@@ -175,3 +175,11 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .account-avatar #accountAvatarInitial[hidden]{display:none!important;}
 .account-avatar #accountAvatarImage{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block;object-fit:cover!important;object-position:50% 50%!important;border-radius:50%!important;z-index:1;}
 .account-avatar #accountAvatarImage[hidden]{display:none!important;}
+
+
+/* Correção definitiva do avatar: foto e inicial nunca aparecem sobrepostas */
+.header-account .account-avatar{position:relative!important;display:block!important;padding:0!important;overflow:hidden!important;border-radius:50%!important;isolation:isolate!important;}
+.header-account .account-avatar #accountAvatarInitial{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;z-index:0!important;}
+.header-account .account-avatar #accountAvatarInitial[hidden]{display:none!important;}
+.header-account .account-avatar #accountAvatarImage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;z-index:2!important;margin:0!important;padding:0!important;}
+.header-account .account-avatar #accountAvatarImage[hidden]{display:none!important;}
