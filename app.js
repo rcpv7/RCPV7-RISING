@@ -185,7 +185,7 @@ function mostrarImagem() {
 function preencherControlesAvatar() {
   Object.entries(avatarCampos).forEach(([chave,id]) => {
     const campo = obter(id);
-    if (campo) campo.value = avatarConfig[chave] || avatarPadrao[chave];
+    if (campo) campo.value = avatarConfig[chave] ?? avatarAllDefaults[chave] ?? '';
   });
 }
 Object.entries(avatarCampos).forEach(([chave,id]) => {
@@ -195,6 +195,7 @@ Object.entries(avatarCampos).forEach(([chave,id]) => {
     mostrarImagem();
   });
 });
+['verFrente','verCostas'].forEach(id => obter(id)?.addEventListener('click', () => { avatarView = id === 'verFrente' ? 'frente' : 'costas'; obter('verFrente')?.classList.toggle('view-active', avatarView === 'frente'); obter('verCostas')?.classList.toggle('view-active', avatarView === 'costas'); imagemPerfil = ''; mostrarImagem(); }));
 async function carregarPerfil() {
   const { data: { user }, error } = await supabase.auth.getUser();
 
