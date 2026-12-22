@@ -218,7 +218,7 @@ fotoInput?.addEventListener('change', () => {
   if (!arquivo) return;
 
   if (!arquivo.type.startsWith('image/')) {
-    mensagem.textContent = 'Escolha um arquivo de imagem.';
+    mensagem.textContent = 'Escolha uma imagem JPG, PNG ou WEBP.';
     fotoInput.value = '';
     return;
   }
@@ -229,33 +229,39 @@ fotoInput?.addEventListener('change', () => {
     return;
   }
 
-  mensagem.textContent = 'Preparando foto...';
-  const leitor = new FileReader();
+  mensagem.textContent = 'Carregando foto...';
 
-  leitor.onload = () => {
-    const imagem = new Image();
-    imagem.onload = () => {
-      const limite = 480;
-      const escala = Math.min(1, limite / Math.max(imagem.width, imagem.height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(imagem.width * escala));
-      canvas.height = Math.max(1, Math.round(imagem.height * escala));
-      const contexto = canvas.getContext('2d');
-      contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
-      imagemPerfil = canvas.toDataURL('image/jpeg', 0.72);
-      mostrarImagem();
-      mensagem.textContent = 'Foto pronta! Toque em Salvar perfil.';
-    };
-    imagem.onerror = () => {
-      mensagem.textContent = 'Não foi possível abrir essa imagem.';
-    };
-    imagem.src = leitor.result;
+  // Mostra a foto imediatamente, sem esperar a conversão.
+  const urlTemporaria = URL.createObjectURL(arquivo);
+  const previa = new Image();
+
+  previa.onload = () => {
+    const limite = 480;
+    const escala = Math.min(1, limite / Math.max(previa.naturalWidth, previa.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(previa.naturalWidth * escala));
+    canvas.height = Math.max(1, Math.round(previa.naturalHeight * escala));
+    const contexto = canvas.getContext('2d');
+
+    if (!contexto) {
+      mensagem.textContent = 'Não foi possível preparar a foto neste aparelho.';
+      URL.revokeObjectURL(urlTemporaria);
+      return;
+    }
+
+    contexto.drawImage(previa, 0, 0, canvas.width, canvas.height);
+    imagemPerfil = canvas.toDataURL('image/jpeg', 0.72);
+    mostrarImagem();
+    mensagem.textContent = 'Foto carregada! Agora toque em Salvar perfil.';
+    URL.revokeObjectURL(urlTemporaria);
   };
 
-  leitor.onerror = () => {
-    mensagem.textContent = 'Não foi possível ler essa foto.';
+  previa.onerror = () => {
+    mensagem.textContent = 'Esse formato não abriu. Tente uma foto JPG ou PNG.';
+    URL.revokeObjectURL(urlTemporaria);
   };
-  leitor.readAsDataURL(arquivo);
+
+  previa.src = urlTemporaria;
 });
 
 // SALVAR PERFIL NA CONTA
