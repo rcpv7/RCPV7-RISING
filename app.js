@@ -516,10 +516,10 @@ function prepararPainelAdmin(){
 function prepararJanelaAdmin(){
   if(painelAdminModal)return;
   const style=document.createElement('style');
-  style.textContent=`.admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;padding:14px;background:#020503ed;backdrop-filter:blur(10px)}.admin-modal.show{display:flex}.admin-dialog{width:min(100%,720px);max-height:94dvh;overflow:auto;background:#101812;border:1px solid #48644c;padding:22px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-head h2{font-family:var(--display);font-size:36px;margin:0}.admin-sub{font-size:11px;line-height:1.7;color:#a5b1a7}.admin-role{display:inline-block;padding:7px 10px;border:1px solid #55785a;color:#a5d2aa;font-size:9px;font-weight:900;letter-spacing:1px}.admin-list{width:100%;border-collapse:collapse;margin:16px 0}.admin-list th,.admin-list td{padding:11px 8px;border-bottom:1px solid #2d4031;text-align:left;font-size:10px;overflow-wrap:anywhere}.admin-list th{color:#8fc197;font-size:8px;letter-spacing:1px}.admin-form{padding:16px;background:#0b130d;border:1px solid #304635;margin-top:16px}.admin-form label{display:block;margin:10px 0 6px;color:#c4d0c6;font-size:10px}.admin-form input{width:100%;padding:11px;background:#080e0a;border:1px solid #3b513e;color:#fff}.admin-form button,.admin-remove{padding:9px 12px;background:#263b2b;border:1px solid #54765a;color:#fff;font-size:10px;font-weight:800}.admin-remove{background:#351b1d;border-color:#8b4848}.admin-status{min-height:18px;color:#d9b76b;font-size:10px;line-height:1.6}.admin-close{width:38px;height:38px;background:#1e2d22;border:1px solid #4b654f;color:white;font-size:24px}.admin-cms{margin:18px 0;padding:16px;background:#0b130d;border:1px solid #304635}.admin-cms-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-cms-title strong{font-size:14px;letter-spacing:1px}.admin-cms-title p,.cms-error{font-size:10px;color:#a5b1a7;line-height:1.6}.admin-cms button,.cms-save{padding:10px 13px;background:#263b2b;border:1px solid #54765a;color:#fff;font-size:10px;font-weight:800}.cms-label,.cms-field{display:block;margin:14px 0 6px;color:#c4d0c6;font-size:10px}.admin-cms select,.cms-field textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#080e0a;border:1px solid #3b513e;color:#fff;font:inherit}.cms-field textarea{min-height:58px;resize:vertical}.cms-thumb{display:block;width:100%;max-height:150px;object-fit:contain;object-position:left;margin:8px 0;background:#080e0a}.cms-field input[type=file]{display:block;width:100%;margin-top:8px;color:#c4d0c6;font-size:10px}.cms-save{width:100%;margin-top:16px;background:#315c38}.cms-save:disabled{opacity:.5}.admin-cms #cmsStatus{font-size:10px;color:#d9b76b;min-height:16px}`;
+  style.textContent=`.admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;padding:14px;background:#020503ed;backdrop-filter:blur(10px)}.admin-modal.show{display:flex}.admin-dialog{width:min(100%,720px);max-height:94dvh;overflow:auto;background:#101812;border:1px solid #48644c;padding:22px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-head h2{font-family:var(--display);font-size:36px;margin:0}.admin-sub{font-size:11px;line-height:1.7;color:#a5b1a7}.admin-role{display:inline-block;padding:7px 10px;border:1px solid #55785a;color:#a5d2aa;font-size:9px;font-weight:900;letter-spacing:1px}.admin-list{width:100%;border-collapse:collapse;margin:16px 0}.admin-list th,.admin-list td{padding:11px 8px;border-bottom:1px solid #2d4031;text-align:left;font-size:10px;overflow-wrap:anywhere}.admin-list th{color:#8fc197;font-size:8px;letter-spacing:1px}.admin-form{padding:16px;background:#0b130d;border:1px solid #304635;margin-top:16px}.admin-form label{display:block;margin:10px 0 6px;color:#c4d0c6;font-size:10px}.admin-form input{width:100%;padding:11px;background:#080e0a;border:1px solid #3b513e;color:#fff}.admin-form button,.admin-remove{padding:9px 12px;background:#263b2b;border:1px solid #54765a;color:#fff;font-size:10px;font-weight:800}.admin-remove{background:#351b1d;border-color:#8b4848}.admin-status{min-height:18px;color:#d9b76b;font-size:10px;line-height:1.6}.admin-close{width:38px;height:38px;background:#1e2d22;border:1px solid #4b654f;color:white;font-size:24px}.admin-cms{margin:18px 0;padding:16px;background:#0b130d;border:1px solid #304635}.admin-cms-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-cms-title strong{font-size:14px;letter-spacing:1px}.admin-cms-title p,.cms-error{font-size:10px;color:#a5b1a7;line-height:1.6}.admin-cms button,.cms-save{padding:10px 13px;background:#263b2b;border:1px solid #54765a;color:#fff;font-size:10px;font-weight:800}.cms-label,.cms-field{display:block;margin:14px 0 6px;color:#c4d0c6;font-size:10px}.admin-cms select,.cms-field textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#080e0a;border:1px solid #3b513e;color:#fff;font:inherit}.cms-field textarea{min-height:58px;resize:vertical}.cms-thumb{display:block;width:100%;max-height:150px;object-fit:contain;object-position:left;margin:8px 0;background:#080e0a}.cms-field input[type=file]{display:block;width:100%;margin-top:8px;color:#c4d0c6;font-size:10px}.cms-save{width:100%;margin-top:16px;background:#315c38}.cms-save:disabled{opacity:.5} .admin-cms #cmsStatus{font-size:10px;color:#d9b76b;min-height:16px}.record-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #304635}.record-row b,.record-row small{display:block}.record-row small{font-size:10px;color:#a5b1a7;margin-top:4px}.record-row button{margin-left:5px}.admin-cms #recordForm{padding:12px 0;border-bottom:1px solid #304635}.admin-cms #recordForm h3{font-size:14px}.admin-cms #recordCancel{margin-top:8px}`;
   document.head.appendChild(style);
   const modal=document.createElement('div');modal.className='admin-modal';modal.id='adminPanelModal';
-  modal.innerHTML=`<section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle"><div class="admin-head"><div><p class="eyebrow">RCPV 7 RISING / CONTROLE DE ACESSO</p><h2 id="adminPanelTitle">Painel administrativo</h2></div><button class="admin-close" id="closeAdminPanel" type="button" aria-label="Fechar">×</button></div><p class="admin-sub">Área restrita. As permissões são conferidas pelo Supabase.</p><span class="admin-role" id="adminCurrentRole">VERIFICANDO ACESSO...</span><div id="adminCmsArea"></div><div id="adminListArea"></div><div id="adminFormArea"></div><p class="admin-status" id="adminPanelStatus" role="status"></p></section>`;
+  modal.innerHTML=`<section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle"><div class="admin-head"><div><p class="eyebrow">RCPV 7 RISING / CONTROLE DE ACESSO</p><h2 id="adminPanelTitle">Painel administrativo</h2></div><button class="admin-close" id="closeAdminPanel" type="button" aria-label="Fechar">×</button></div><p class="admin-sub">Área restrita. As permissões são conferidas pelo Supabase.</p><span class="admin-role" id="adminCurrentRole">VERIFICANDO ACESSO...</span><div id="adminCmsArea"></div><div id="adminDataArea"></div><div id="adminListArea"></div><div id="adminFormArea"></div><p class="admin-status" id="adminPanelStatus" role="status"></p></section>`;
   document.body.appendChild(modal);painelAdminModal=modal;
   modal.querySelector('#closeAdminPanel').addEventListener('click',()=>modal.classList.remove('show'));
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
@@ -658,6 +658,97 @@ async function iniciarCmsAdmin(){
   catch(error){area.innerHTML='<div class="admin-cms"><strong>EDITOR DE CONTEÚDO</strong><p>Falta preparar o banco de conteúdo e o armazenamento de imagens.</p><p>Abra o Supabase → SQL Editor e execute o arquivo <b>supabase/site_cms_setup.sql</b> do repositório.</p><p class="cms-error">'+escapeCmsHtml(error.message)+'</p></div>';}
 }
 
+
+const RCPV_RECORD_TYPES={
+  equipes:{label:'Equipes',fields:[['name','Nome da equipe'],['badge_url','URL do escudo'],['manager','Responsável']]},
+  jogadores:{label:'Jogadores',fields:[['name','Nome do jogador'],['nickname','Apelido no jogo'],['team','Equipe'],['country','País'],['photo_url','URL da foto']]},
+  campeonatos:{label:'Campeonatos',fields:[['name','Nome do campeonato'],['category','Categoria / formato'],['status','Status'],['description','Descrição']]},
+  partidas:{label:'Partidas e resultados',fields:[['competition','Campeonato'],['date','Data e horário'],['home','Equipe mandante'],['away','Equipe visitante'],['home_score','Gols do mandante'],['away_score','Gols do visitante'],['status','Status (agendada/finalizada)']]},
+  noticias:{label:'Notícias e comunicados',fields:[['name','Título'],['date','Data'],['description','Texto da notícia'],['photo_url','URL da imagem']]}
+};
+let rcpvRecords=[],rcpvEditingRecord=null;
+const rcpvEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function buscarRegistrosRcpv(){
+  const {data,error}=await supabase.from('site_records').select('id,record_type,title,data,sort_order,updated_at').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  if(error)throw error;rcpvRecords=data||[];return rcpvRecords;
+}
+function montarCampoRegistro(key,label,value=''){
+  const isLong=['description'].includes(key);
+  return '<label class="cms-field">'+rcpvEscape(label)+(isLong?'<textarea data-record-field="'+key+'" rows="4">'+rcpvEscape(value)+'</textarea>':'<input data-record-field="'+key+'" value="'+rcpvEscape(value)+'" '+(['home_score','away_score'].includes(key)?'type="number" min="0" step="1"':'type="text"')+'></label>';
+}
+function renderizarGestaoAdmin(){
+  const area=document.getElementById('adminDataArea');if(!area)return;
+  const type=area.querySelector('#recordType')?.value||'equipes';
+  const config=RCPV_RECORD_TYPES[type];
+  const current=rcpvEditingRecord?.record_type===type?rcpvEditingRecord:null;
+  area.querySelector('#recordFields').innerHTML=config.fields.map(([key,label])=>montarCampoRegistro(key,label,current?.data?.[key]??'')).join('');
+  area.querySelector('#recordFormTitle').textContent=current?'Editar registro':'Novo registro';
+  area.querySelector('#recordSave').textContent=current?'Salvar edição':'Cadastrar';
+  area.querySelector('#recordCancel').hidden=!current;
+  const list=area.querySelector('#recordList');
+  const rows=rcpvRecords.filter(r=>r.record_type===type);
+  list.innerHTML=rows.length?rows.map(r=>'<div class="record-row"><div><b>'+rcpvEscape(r.title)+'</b><small>'+rcpvEscape(r.data?.team||r.data?.date||r.data?.status||config.label)+'</small></div><div><button type="button" data-edit-record="'+r.id+'">Editar</button><button type="button" class="admin-remove" data-delete-record="'+r.id+'">Excluir</button></div></div>').join(''):'<p class="admin-sub">Nenhum registro cadastrado nesta categoria.</p>';
+  list.querySelectorAll('[data-edit-record]').forEach(btn=>btn.addEventListener('click',()=>{rcpvEditingRecord=rcpvRecords.find(r=>r.id===btn.dataset.editRecord)||null;renderizarGestaoAdmin();}));
+  list.querySelectorAll('[data-delete-record]').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('Excluir este registro?'))return;const {error}=await supabase.from('site_records').delete().eq('id',btn.dataset.deleteRecord);if(error){area.querySelector('#recordStatus').textContent='Erro ao excluir: '+error.message;return;}rcpvEditingRecord=null;await recarregarRegistrosRcpv();}));
+}
+async function recarregarRegistrosRcpv(){
+  const area=document.getElementById('adminDataArea');if(area)area.querySelector('#recordStatus').textContent='Atualizando registros...';
+  try{await buscarRegistrosRcpv();renderizarGestaoAdmin();await renderizarDadosPublicosRcpv();if(area)area.querySelector('#recordStatus').textContent='Dados atualizados.';}
+  catch(error){if(area)area.querySelector('#recordStatus').textContent='Não foi possível carregar. Execute supabase/site_records_setup.sql. '+error.message;}
+}
+async function iniciarGestaoCampeonato(){
+  const area=document.getElementById('adminDataArea');if(!area)return;
+  area.innerHTML='<div class="admin-cms"><div class="admin-cms-title"><div><strong>GESTÃO DO CAMPEONATO</strong><p>Cadastre e atualize os dados que aparecem nas páginas públicas.</p></div><button type="button" id="recordsReload">Atualizar</button></div><label class="cms-label">O que deseja gerenciar?</label><select id="recordType">'+Object.entries(RCPV_RECORD_TYPES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><form id="recordForm"><h3 id="recordFormTitle">Novo registro</h3><div id="recordFields"></div><button class="cms-save" id="recordSave" type="submit">Cadastrar</button><button type="button" id="recordCancel" hidden>Cancelar edição</button></form><div id="recordList"></div><p id="recordStatus" class="admin-status" role="status"></p></div>';
+  area.querySelector('#recordType').addEventListener('change',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
+  area.querySelector('#recordsReload').addEventListener('click',recarregarRegistrosRcpv);
+  area.querySelector('#recordCancel').addEventListener('click',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
+  area.querySelector('#recordForm').addEventListener('submit',async event=>{
+    event.preventDefault();const type=area.querySelector('#recordType').value,config=RCPV_RECORD_TYPES[type],data={};
+    area.querySelectorAll('[data-record-field]').forEach(input=>data[input.dataset.recordField]=input.value.trim());
+    const title=data.name||((data.home||'')+' x '+(data.away||''))||data.title||'';
+    if(!title){area.querySelector('#recordStatus').textContent='Preencha o nome ou título do registro.';return;}
+    if(type==='partidas'&&(!data.home||!data.away)){area.querySelector('#recordStatus').textContent='Informe as duas equipes da partida.';return;}
+    if(rcpvEditingRecord&&type==='partidas'&&data.status==='finalizada'&&(data.home_score===''||data.away_score==='')){area.querySelector('#recordStatus').textContent='Informe os dois placares para finalizar a partida.';return;}
+    const payload={record_type:type,title,data,updated_at:new Date().toISOString()};
+    area.querySelector('#recordSave').disabled=true;area.querySelector('#recordStatus').textContent='Salvando...';
+    const result=rcpvEditingRecord?await supabase.from('site_records').update(payload).eq('id',rcpvEditingRecord.id):await supabase.from('site_records').insert(payload);
+    area.querySelector('#recordSave').disabled=false;
+    if(result.error){area.querySelector('#recordStatus').textContent='Erro ao salvar: '+result.error.message;return;}
+    rcpvEditingRecord=null;await recarregarRegistrosRcpv();area.querySelector('#recordStatus').textContent='Registro salvo e publicado.';
+  });
+  try{await buscarRegistrosRcpv();renderizarGestaoAdmin();}catch(error){area.innerHTML='<div class="admin-cms"><strong>GESTÃO DO CAMPEONATO</strong><p>Execute o arquivo <b>supabase/site_records_setup.sql</b> no SQL Editor do Supabase para habilitar os cadastros.</p><p class="cms-error">'+rcpvEscape(error.message)+'</p></div>';}
+}
+function rcpvPublicCard(title,detail,extra=''){
+  const article=document.createElement('article');article.className='home-info-card';
+  const h=document.createElement('h3');h.textContent=title;article.appendChild(h);
+  if(detail){const p=document.createElement('p');p.textContent=detail;article.appendChild(p);}
+  if(extra){const small=document.createElement('small');small.textContent=extra;article.appendChild(small);}
+  return article;
+}
+async function renderizarDadosPublicosRcpv(){
+  const records=await buscarRegistrosRcpv().catch(()=>null);if(!records)return;
+  const byType=type=>records.filter(r=>r.record_type===type);
+  const participants=document.querySelector('#participantes .participants-placeholder');
+  if(participants){const wrap=document.createElement('div');wrap.className='participants-placeholder';const items=[...byType('equipes'),...byType('jogadores')];if(items.length){wrap.innerHTML='';items.forEach(r=>wrap.appendChild(rcpvPublicCard(r.title,r.data?.nickname? r.data.nickname+' • '+(r.data.team||'Equipe não informada') : (r.data?.manager||r.data?.country||''),r.record_type==='equipes'?'EQUIPE':'JOGADOR')));participants.replaceWith(wrap);}}
+  const competitions=document.querySelector('#campeonatos .competition-grid');
+  if(competitions&&byType('campeonatos').length){competitions.innerHTML='';byType('campeonatos').forEach(r=>competitions.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.status||r.data?.category||'CAMPEONATO')));}
+  const matches=document.querySelector('#jogos .empty-panel');
+  if(matches&&byType('partidas').length){matches.innerHTML='';const h=document.createElement('b');h.textContent='AGENDA E RESULTADOS';matches.appendChild(h);byType('partidas').forEach(r=>{const p=document.createElement('p');p.textContent=(r.data?.home||'?')+' '+(r.data?.home_score??'—')+' x '+(r.data?.away_score??'—')+' '+(r.data?.away||'?')+' • '+(r.data?.date||'');matches.appendChild(p);});}
+  const news=document.querySelector('#noticias .news-empty');
+  if(news&&byType('noticias').length){news.innerHTML='';byType('noticias').forEach(r=>news.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.date||'')));}
+  const tbody=document.querySelector('#classificacao tbody');
+  if(tbody){
+    const stats={};const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
+    byType('partidas').filter(r=>String(r.data?.status||'').toLowerCase()==='finalizada'&&r.data?.home_score!==''&&r.data?.away_score!=='').forEach(r=>{
+      const d=r.data,hs=Number(d.home_score),as=Number(d.away_score);if(!d.home||!d.away||!Number.isFinite(hs)||!Number.isFinite(as))return;
+      const home=ensure(d.home),away=ensure(d.away);home.j++;away.j++;home.gp+=hs;home.gc+=as;away.gp+=as;away.gc+=hs;
+      if(hs>as){home.v++;home.pts+=3;away.d++;}else if(hs<as){away.v++;away.pts+=3;home.d++;}else{home.e++;away.e++;home.pts++;away.pts++;}
+    });
+    const ranking=Object.values(stats).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.team.localeCompare(b.team));
+    if(ranking.length){tbody.innerHTML='';ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});}
+  }
+}
+
 async function abrirPainelAdmin(){
   prepararJanelaAdmin();painelAdminModal.classList.add('show');
   const status=document.getElementById('adminPanelStatus');status.textContent='Validando permissões...';
@@ -665,6 +756,7 @@ async function abrirPainelAdmin(){
   if(!role){status.textContent='Acesso negado.';painelAdminModal.classList.remove('show');return;}
   document.getElementById('adminCurrentRole').textContent=role==='owner'?'OWNER / DONO DO CAMPEONATO':'ADMINISTRADOR';
   await iniciarCmsAdmin();
+  await iniciarGestaoCampeonato();
   const formArea=document.getElementById('adminFormArea');
   formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><button type="submit">Conceder acesso de admin</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
   if(role==='owner')document.getElementById('addAdminForm').addEventListener('submit',async event=>{
@@ -683,5 +775,6 @@ atualizarAcessoAdmin();
 
 // Conteúdo público: todos os visitantes recebem as últimas alterações salvas pelo painel.
 carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));
+renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));
 
 mostrarImagem();
