@@ -90,6 +90,7 @@ accountAvatar?.addEventListener('click', event => {
 document.addEventListener('click', event => {
   if (accountMenu && !event.target.closest('.header-account')) {
     accountMenu.hidden = true;
+    accountMenu.dataset.open = 'false';
     accountAvatar?.setAttribute('aria-expanded', 'false');
   }
 });
@@ -101,7 +102,7 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
       section.hidden = !active;
       section.classList.toggle('page-active', active && page !== 'inicio');
     });
-    accountMenu && (accountMenu.hidden = true);
+    if (accountMenu) { accountMenu.hidden = true; accountMenu.dataset.open = 'false'; }
     accountAvatar?.setAttribute('aria-expanded', 'false');
     window.scrollTo({top: 0, behavior: 'smooth'});
     history.replaceState(null, '', '#' + page);
