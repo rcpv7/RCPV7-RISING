@@ -40,7 +40,7 @@
 <footer><b>RCPV 7 RISING</b><span>Competições • Comunidade • Conquistas</span></footer>
 <div class="modal" id="loginModal" aria-hidden="true"><div class="dialog"><button class="close" id="closeLogin">×</button><p class="eyebrow">ÁREA DO JOGADOR</p><h2>Acessar a RCPV 7 Rising</h2><form id="authForm">
  <button type="button" id="githubLogin" class="secondary">Entrar com GitHub</button> <label for="email">E-mail</label><input id="email" type="email" required placeholder="seuemail@exemplo.com"><label for="password">Senha</label><input id="password" type="password" required minlength="6" placeholder="Sua senha"><div class="actions"><button type="submit" id="signIn">Entrar</button><button type="button" id="signUp" class="secondary">Criar conta</button></div></form><p id="authMessage" role="status"></p><p class="hint">O acesso será habilitado quando a autenticação estiver configurada no Supabase.</p></div></div>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
   
 <div class="modal" id="perfilDireto">
   <div class="dialog perfil-dialog">
@@ -53,14 +53,20 @@
     <label for="fotoPerfil">Escolher foto do celular</label>
     <input type="file" id="fotoPerfil" accept="image/*">
 
-    <label>Ou escolha seu avatar</label>
-    <div class="avatar-options">
-      <button type="button" class="avatarChoice">⚽</button>
-      <button type="button" class="avatarChoice">🥷</button>
-      <button type="button" class="avatarChoice">🦁</button>
-      <button type="button" class="avatarChoice">🐺</button>
-      <button type="button" class="avatarChoice">👑</button>
-      <button type="button" class="avatarChoice">🔥</button>
+    <div class="avatar-editor">
+      <div class="avatar-editor-heading"><strong>Monte seu jogador</strong><span>PERSONALIZE SEU PERSONAGEM</span></div>
+      <div class="avatar-controls">
+        <label for="avPele">Tom de pele</label><select id="avPele"><option value="#f1c7a5">Claro</option><option value="#d99b72">Moreno claro</option><option value="#a96845">Moreno</option><option value="#70432f">Escuro</option></select>
+        <label for="avCabelo">Cabelo</label><select id="avCabelo"><option value="curto">Curto</option><option value="degrade">Degradê</option><option value="cacheado">Cacheado</option><option value="crespo">Crespo</option><option value="longo">Longo</option><option value="careca">Careca</option></select>
+        <label for="avCorCabelo">Cor do cabelo</label><select id="avCorCabelo"><option value="#171717">Preto</option><option value="#4b2b1d">Castanho</option><option value="#a96c32">Loiro</option><option value="#d8d8d8">Grisalho</option><option value="#c83b35">Vermelho</option></select>
+        <label for="avSobrancelha">Sobrancelha</label><select id="avSobrancelha"><option value="normal">Normal</option><option value="grossa">Grossa</option><option value="fina">Fina</option></select>
+        <label for="avBarba">Barba</label><select id="avBarba"><option value="nenhuma">Sem barba</option><option value="bigode">Bigode</option><option value="cavanhaque">Cavanhaque</option><option value="barba">Barba completa</option></select>
+        <label for="avBlusa">Blusa</label><select id="avBlusa"><option value="#e43e42">Vermelha</option><option value="#54b96b">Verde</option><option value="#f2f2f2">Branca</option><option value="#2457a6">Azul</option><option value="#171717">Preta</option><option value="#f0c342">Amarela</option></select>
+        <label for="avShort">Short</label><select id="avShort"><option value="#202a35">Preto</option><option value="#f2f2f2">Branco</option><option value="#2457a6">Azul</option><option value="#54b96b">Verde</option><option value="#e43e42">Vermelho</option></select>
+        <label for="avCalcado">Calçado</label><select id="avCalcado"><option value="tenis">Tênis</option><option value="chuteira">Chuteira</option><option value="chinelo">Chinelo</option></select>
+        <label for="avAcessorio">Acessório</label><select id="avAcessorio"><option value="nenhum">Nenhum</option><option value="relogio">Relógio</option><option value="corrente">Corrente</option><option value="oculos">Óculos</option><option value="brinco">Brinco</option><option value="bone">Boné</option></select>
+      </div>
+      <p class="avatar-tip">Escolha as opções e veja seu jogador mudar na hora.</p>
     </div>
 
     <label for="nomePerfil">Nome do jogador</label>
