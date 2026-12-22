@@ -9,6 +9,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const modal = document.getElementById('loginModal');
 const message = document.getElementById('authMessage');
 const botaoEntrar = document.getElementById('openLogin');
+const settingsTab = document.getElementById('settingsTab');
+const accountAvatar = document.getElementById('accountAvatar');
+const accountAvatarImage = document.getElementById('accountAvatarImage');
+const accountAvatarInitial = document.getElementById('accountAvatarInitial');
 
 const botaoSair = document.createElement('button');
 botaoSair.id = 'sairConta';
@@ -17,13 +21,32 @@ botaoSair.hidden = true;
 
 document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 
-async function atualizarEstadoLogin() {
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (botaoEntrar) {
-    botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+function atualizarAtalhoJogador(session) {
+  const logged = Boolean(session?.user);
+  if (accountAvatar) accountAvatar.hidden = !logged;
+  if (botaoEntrar) botaoEntrar.hidden = logged;
+  if (!logged) return;
+  const user = session.user;
+  const meta = user.user_metadata || {};
+  const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return ''; } })();
+  const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
+  if (accountAvatarInitial) accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
+  if (accountAvatarImage) {
+    accountAvatarImage.src = foto;
+    accountAvatarImage.hidden = !foto;
   }
 }
+async function atualizarEstadoLogin() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (botaoEntrar) botaoEntrar.textContent = 'Entrar';
+  atualizarAtalhoJogador(session);
+}
+
+settingsTab?.addEventListener('click', () => botaoEntrar?.click());
+accountAvatar?.addEventListener('click', async () => {
+  try { await window.abrirPerfilRCPV(); }
+  catch (error) { console.error('Não foi possível abrir o perfil:', error); }
+});
 
 botaoEntrar?.addEventListener('click', async () => {
   const { data: { session } } = await supabase.auth.getSession();
@@ -37,13 +60,13 @@ botaoEntrar?.addEventListener('click', async () => {
   if (session) {
     form.hidden = true;
     dica.hidden = true;
-    titulo.textContent = 'Minha conta';
-    message.textContent = 'Conectado como: ' + (session.user.email || 'usuário GitHub');
+    titulo.textContent = 'Configurações da conta';
+    message.textContent = 'Conta conectada: ' + (session.user.email || 'usuário GitHub') + '. Para editar seu jogador, toque na sua foto de perfil.';
     botaoSair.hidden = false;
   } else {
     form.hidden = false;
     dica.hidden = false;
-    titulo.textContent = 'Acessar a RCPV 7 Rising';
+    titulo.textContent = 'Entrar na RCPV 7 Rising';
     botaoSair.hidden = true;
   }
 });
