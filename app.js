@@ -255,7 +255,7 @@ window.abrirPerfilRCPV = async function() {
   }
 };
 
-document.querySelector('#comunidade article button')
+document.getElementById('abrirMeuPerfil')
   ?.addEventListener('click', window.abrirPerfilRCPV);
 
 document.getElementById('fecharPerfil')?.addEventListener('click', () => {
