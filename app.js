@@ -127,9 +127,9 @@ const campos = {
 
 let imagemPerfil = '';
 let avatarEscolhido = 'personalizado';
-const avatarPadrao = { pele:'#f1c7a5', cabelo:'curto', corCabelo:'#171717', sobrancelha:'normal', barba:'nenhuma', blusa:'#e43e42', short:'#202a35', calcado:'tenis', acessorio:'nenhum' };
+const avatarPadrao = { pele:'#e8b995', cabelo:'degrade', corCabelo:'#171717', sobrancelha:'normal', barba:'nenhuma', blusa:'#e43e42', corCamisa:'#e43e42', detalhe:'lisa', numero:'7', nomeCamisa:'RISING', short:'#202a35', meiao:'#f4f4ed', chuteira:'#171717', olhos:'#29201c', corpo:'atletico', acessorio:'nenhum' };
 let avatarConfig = {...avatarPadrao};
-const avatarCampos = { pele:'avPele', cabelo:'avCabelo', corCabelo:'avCorCabelo', sobrancelha:'avSobrancelha', barba:'avBarba', blusa:'avBlusa', short:'avShort', calcado:'avCalcado', acessorio:'avAcessorio' };
+const avatarCampos = { pele:'avPele', cabelo:'avCabelo', corCabelo:'avCorCabelo', sobrancelha:'avSobrancelha', barba:'avBarba', corCamisa:'avCorCamisa', detalhe:'avDetalhe', numero:'avNumero', nomeCamisa:'avNomeCamisa', short:'avShort', meiao:'avMeiao', chuteira:'avChuteira', acessorio:'avAcessorio', olhos:'avOlhos', corpo:'avCorpo' };
 const obter = id => document.getElementById(id);
 let usuarioAtual = null;
 
@@ -137,131 +137,38 @@ function chaveFoto() {
   return usuarioAtual ? 'rcpv7_foto_' + usuarioAtual.id : '';
 }
 
-let avatarRenderer, avatarScene, avatarCamera, avatarControls, avatarPlayer, avatarFrame;
-async function prepararCenaAvatar() {
-  if (avatarRenderer) return;
-  const THREE = await import('https://esm.sh/three@0.170.0');
-  THREE_MODULE = THREE;
-  const { OrbitControls } = await import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js');
-  avatarScene = new THREE.Scene();
-  avatarScene.background = new THREE.Color('#17251b');
-  avatarScene.fog = new THREE.Fog('#17251b', 7, 15);
-  avatarCamera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  avatarCamera.position.set(0, 1.45, 5.8);
-  avatarRenderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
-  avatarRenderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  avatarRenderer.shadowMap.enabled = true;
-  avatarRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  avatarRenderer.outputColorSpace = THREE.SRGBColorSpace;
-  avatarRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-  avatarRenderer.toneMappingExposure = 1.25;
-  avatarControls = new OrbitControls(avatarCamera, avatarRenderer.domElement);
-  avatarControls.enableDamping = true;
-  avatarControls.enablePan = false;
-  avatarControls.minDistance = 4.6;
-  avatarControls.maxDistance = 9;
-  avatarControls.target.set(0, 1.15, 0);
-  avatarControls.maxPolarAngle = Math.PI * .78;
-  avatarScene.add(new THREE.HemisphereLight(0xdfffe5, 0x253329, 2.1));
-  const key = new THREE.DirectionalLight(0xffffff, 3.2);
-  key.position.set(-3, 6, 5); key.castShadow = true; avatarScene.add(key);
-  const rim = new THREE.DirectionalLight(0x72d889, 2.3);
-  rim.position.set(4, 3, -4); avatarScene.add(rim);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(2.1, 64), new THREE.MeshStandardMaterial({color:'#263b2b', roughness:.9}));
-  floor.rotation.x = -Math.PI/2; floor.position.y = -.03; floor.receiveShadow = true; avatarScene.add(floor);
-  avatarRenderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
-  preview.innerHTML = '';
-  preview.appendChild(avatarRenderer.domElement);
-  const resize = () => {
-    if (!avatarRenderer || !preview.isConnected) return;
-    const w = Math.max(1, preview.clientWidth), h = Math.max(1, preview.clientHeight);
-    avatarRenderer.setSize(w, h, false);
-    avatarCamera.aspect = w / h; avatarCamera.updateProjectionMatrix();
-  };
-  new ResizeObserver(resize).observe(preview); resize();
-  const animate = () => {
-    avatarFrame = requestAnimationFrame(animate);
-    avatarControls.update();
-    avatarRenderer.render(avatarScene, avatarCamera);
-  };
-  animate();
-}
+let avatarView = 'frente';
+const avatarExtraIds = ['avOlhos','avCorCamisa','avDetalhe','avNumero','avNomeCamisa','avMeiao','avChuteira','avCorpo'];
+const avatarExtraDefaults = { olhos:'#29201c', corCamisa:'#e33e43', detalhe:'lisa', numero:'7', nomeCamisa:'RISING', meiao:'#f4f4ed', chuteira:'#171717', corpo:'atletico' };
+const avatarAllDefaults = {...avatarPadrao,...avatarExtraDefaults};
+avatarConfig = {...avatarAllDefaults,...avatarConfig};
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function desenharAvatar() {
-  prepararCenaAvatar().then(() => {
-    if (!avatarRenderer) return;
-    if (avatarRenderer.domElement.parentElement !== preview) {
-      preview.innerHTML = '';
-      preview.appendChild(avatarRenderer.domElement);
-      const w = Math.max(1, preview.clientWidth), h = Math.max(1, preview.clientHeight);
-      avatarRenderer.setSize(w, h, false);
-      avatarCamera.aspect = w / h;
-      avatarCamera.updateProjectionMatrix();
-    }
-    rebuildAvatarModel();
-  }).catch(error => {
-    console.error('Não foi possível iniciar o avatar 3D:', error);
-    preview.innerHTML = '<div class="avatar-fallback">Seu navegador não conseguiu abrir o modo 3D. Tente atualizar a página.</div>';
-  });
+ if(!preview) return;
+ const c=avatarConfig, back=avatarView==='costas';
+ const skin=c.pele||'#d99b72', hair=c.corCabelo||'#171717', shirt=c.corCamisa||c.blusa||'#e33e43', shorts=c.short||'#202a35', socks=c.meiao||'#f4f4ed', boots=c.chuteira||'#171717', eyes=c.olhos||'#29201c';
+ const broad=c.corpo==='forte'?1.12:c.corpo==='magro'?.86:1;
+ const shoulder=49*broad, waist=34*broad;
+ let hairShape='';
+ if(c.cabelo!=='careca') {
+  const shapes={degrade:'<path d="M68 82 Q70 34 120 32 Q170 34 172 82 L160 75 Q150 55 120 58 Q90 55 80 78Z"/>',social:'<path d="M68 82 Q68 34 120 32 Q171 34 172 82 L160 65 Q130 75 95 58Z"/>',curto:'<path d="M68 82 Q70 39 120 34 Q170 39 172 82 L160 70 L80 70Z"/>',cacheado:'<path d="M67 82 Q60 34 85 43 Q86 18 108 35 Q125 12 140 36 Q165 22 174 58 L172 83Z"/>',crespo:'<path d="M66 82 Q55 29 83 39 Q87 20 105 34 Q125 12 143 34 Q169 25 175 63 L172 82Z"/>',moicano:'<path d="M78 79 Q78 45 92 43 Q100 4 120 20 Q141 3 148 46 Q163 51 162 80Z"/>',longo:'<path d="M67 82 Q68 32 120 30 Q173 32 173 82 L180 150 L160 160 L157 78 Q120 54 83 78 L80 160 L60 150Z"/>'};
+  hairShape=shapes[c.cabelo]||shapes.curto;
+ }
+ const beard=c.barba||'nenhuma';
+ let beardSvg='';
+ if(beard==='sombra') beardSvg='<path d="M83 111 Q120 145 157 111 L151 132 Q120 151 89 132Z" opacity=".48"/>';
+ if(beard==='bigode') beardSvg='<path d="M98 104 Q108 98 120 105 Q132 98 142 104 Q137 116 120 112 Q103 116 98 104Z"/>';
+ if(beard==='cavanhaque') beardSvg='<path d="M101 108 Q120 115 139 108 L134 133 Q120 145 106 133Z"/><path d="M98 103 Q108 98 120 104 Q132 98 142 103 Q136 112 120 110 Q104 112 98 103Z"/>';
+ if(beard==='barba-curta'||beard==='barba-cheia'||beard==='barba-longa') beardSvg='<path d="M81 101 Q90 116 99 119 Q120 134 141 119 Q151 115 159 101 L154 133 Q145 154 120 158 Q95 154 86 133Z"/>'+(beard==='barba-longa'?'<path d="M91 129 Q120 158 149 129 L140 170 Q120 188 100 170Z"/>':'');
+ const num=esc(c.numero||'7'), name=esc((c.nomeCamisa||'RISING').toUpperCase().slice(0,12));
+ const shirtPattern=c.detalhe==='listras'?'<path d="M93 153 V285 H108 V151Z M132 151 V285 H147 V153Z" fill="#ffffff" opacity=".22"/>':c.detalhe==='faixa'?'<path d="M108 145 H132 V290 H108Z" fill="#ffffff" opacity=".25"/>':c.detalhe==='diagonal'?'<path d="M65 175 L82 150 L176 263 L160 280Z" fill="#ffffff" opacity=".23"/>':c.detalhe==='mangas'?'<path d="M60 167 L88 145 L100 180 L74 197Z M180 167 L152 145 L140 180 L166 197Z" fill="#ffffff" opacity=".3"/>':'';
+ const face=back?'':`<ellipse cx="120" cy="78" rx="48" ry="53" fill="${skin}"/><path d="M74 77 Q70 29 120 28 Q170 29 166 77 L156 61 Q120 43 84 62Z" fill="${hair}" />${hairShape?hairShape.replace('<path','<path fill="'+hair+'"'):''}<path d="M91 84 Q102 78 111 84 M129 84 Q138 78 149 84" stroke="${hair}" stroke-width="${c.sobrancelha==='grossa'?6:c.sobrancelha==='fina'?2:4}" fill="none" stroke-linecap="round"/><ellipse cx="101" cy="94" rx="4" ry="5" fill="${eyes}"/><ellipse cx="139" cy="94" rx="4" ry="5" fill="${eyes}"/><path d="M117 95 L112 112 L121 114" fill="none" stroke="#9b654e" stroke-width="3" stroke-linecap="round"/><path d="M108 125 Q120 132 132 125" fill="none" stroke="#854b43" stroke-width="3" stroke-linecap="round"/><g fill="${hair}">${beardSvg}</g>`;
+ const bodyFront=`<path d="M95 128 L78 137 L51 160 L29 236 L48 246 L77 190 L80 290 L160 290 L163 190 L192 246 L211 236 L189 160 L162 137 L145 128Z" fill="${shirt}" stroke="#111" stroke-opacity=".22" stroke-width="2"/>${shirtPattern}<path d="M103 129 Q120 145 137 129" fill="none" stroke="#f5f5f0" stroke-width="5" opacity=".75"/><path d="M80 290 L160 290 L165 340 L124 345 L120 320 L115 345 L75 340Z" fill="${shorts}"/><path d="M78 339 L114 342 L110 440 L78 440Z M126 342 L162 339 L162 440 L130 440Z" fill="${socks}"/><path d="M76 433 L111 433 L116 450 L68 456 Q63 450 76 433Z M130 433 L164 433 L174 456 L126 450Z" fill="${boots}"/><path d="M81 345 V425 M158 345 V425" stroke="#222" stroke-opacity=".2" stroke-width="3"/><path d="M78 158 L52 235 M162 158 L188 235" stroke="${skin}" stroke-width="19" stroke-linecap="round"/><path d="M45 232 L38 270 M195 232 L202 270" stroke="${skin}" stroke-width="18" stroke-linecap="round"/><path d="M45 270 L38 282 M195 270 L202 282" stroke="${skin}" stroke-width="18" stroke-linecap="round"/><text x="120" y="213" text-anchor="middle" font-family="Arial" font-weight="900" font-size="43" fill="#fff" stroke="#000" stroke-opacity=".18" stroke-width="1">${num}</text>`;
+ const bodyBack=`<path d="M95 128 L78 137 L51 160 L29 236 L48 246 L77 190 L80 290 L160 290 L163 190 L192 246 L211 236 L189 160 L162 137 L145 128Z" fill="${shirt}" stroke="#111" stroke-opacity=".22" stroke-width="2"/>${shirtPattern}<path d="M103 129 Q120 145 137 129" fill="none" stroke="#f5f5f0" stroke-width="5" opacity=".75"/><text x="120" y="178" text-anchor="middle" font-family="Arial" font-weight="800" font-size="12" letter-spacing="2" fill="#fff">${name}</text><text x="120" y="239" text-anchor="middle" font-family="Arial" font-weight="900" font-size="54" fill="#fff" stroke="#000" stroke-opacity=".2" stroke-width="1">${num}</text><path d="M80 290 L160 290 L165 340 L124 345 L120 320 L115 345 L75 340Z" fill="${shorts}"/><path d="M78 339 L114 342 L110 440 L78 440Z M126 342 L162 339 L162 440 L130 440Z" fill="${socks}"/><path d="M76 433 L111 433 L116 450 L68 456 Q63 450 76 433Z M130 433 L164 433 L174 456 L126 450Z" fill="${boots}"/><path d="M78 158 L52 235 M162 158 L188 235" stroke="${skin}" stroke-width="19" stroke-linecap="round"/><path d="M45 232 L38 270 M195 232 L202 270" stroke="${skin}" stroke-width="18" stroke-linecap="round"/>`;
+ const accessory=c.acessorio==='corrente'?'<path d="M100 139 Q120 166 140 139" fill="none" stroke="#e0c16e" stroke-width="4"/>':c.acessorio==='brinco'?'<circle cx="166" cy="103" r="5" fill="#e0c16e"/>':c.acessorio==='munhequeira'?'<path d="M34 264 L48 267 M192 267 L206 264" stroke="#fff" stroke-width="9"/>':c.acessorio==='faixa'?'<path d="M74 66 Q120 48 166 66" stroke="#e33e43" stroke-width="10" fill="none"/>':c.acessorio==='tatuagem'?'<path d="M183 196 l8 8 -8 8 8 8" stroke="#26332b" stroke-width="4" fill="none"/>':c.acessorio==='oculos'?'<g fill="none" stroke="#171717" stroke-width="5"><rect x="84" y="84" width="30" height="18" rx="5"/><rect x="126" y="84" width="30" height="18" rx="5"/><path d="M114 91 H126"/></g>':'';
+ const defs='<defs><linearGradient id="jerseyShade" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><linearGradient id="skinShade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>';
+ preview.innerHTML=`<svg viewBox="0 0 240 480" role="img" aria-label="Jogador em ${back?'vista traseira':'vista frontal'}" xmlns="http://www.w3.org/2000/svg">${defs}<ellipse cx="120" cy="462" rx="92" ry="10" fill="#000" opacity=".25"/><g transform="translate(0 4) scale(1 ${c.corpo==='alto'?1.04:1})">${back?bodyBack:bodyFront}${face}${accessory}</g></svg>`;
 }
-let THREE_MODULE;
-async function rebuildAvatarModel() {
-  if (!avatarScene) return;
-  if (!THREE_MODULE) THREE_MODULE = await import('https://esm.sh/three@0.170.0');
-  const THREE = THREE_MODULE;
-  if (avatarPlayer) { avatarScene.remove(avatarPlayer); avatarPlayer.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose()); } }); }
-  const a = avatarConfig, group = new THREE.Group(); avatarPlayer = group; avatarScene.add(group);
-  const mat = (color, roughness=.68, metalness=0) => new THREE.MeshStandardMaterial({color, roughness, metalness});
-  const skin = mat(a.pele), hair = mat(a.corCabelo), shirt = mat(a.blusa), shorts = mat(a.short), white = mat('#f4f4ed'), dark = mat('#18221c'), gold = mat('#d9b76b',.35,.65);
-  const sphere = (name,x,y,z,sx,sy,sz,material) => { const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material); m.name=name; m.position.set(x,y,z); m.scale.set(sx,sy,sz); m.castShadow=true; group.add(m); return m; };
-  const limb = (name,x1,y1,z1,x2,y2,z2,r1,r2,material) => { const p1=new THREE.Vector3(x1,y1,z1),p2=new THREE.Vector3(x2,y2,z2),d=new THREE.Vector3().subVectors(p2,p1); const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20),material); m.name=name; m.position.copy(p1).add(p2).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()); m.castShadow=true; group.add(m); return m; };
-  // pernas, meiões e chuteiras
-  for (const side of [-1,1]) {
-    const x=side*.23;
-    limb('coxa',x,.92,0,x*1.04,.48,0,.14,.115,skin);
-    limb('meiao',x*1.04,.49,0,x*1.05,.12,0,.105,.085,white);
-    sphere('chuteira',x*1.05,.085,.09,.14,.085,.25,dark);
-    for(let i=0;i<3;i++) sphere('trava',x*1.05,.025,.0+i*.11,.025,.035,.025,gold);
-  }
-  // calção e tronco com formato esportivo
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(.36,.29,.72,32,1),shirt); torso.position.y=1.62; torso.castShadow=true; group.add(torso);
-  const shortsMesh = new THREE.Mesh(new THREE.CylinderGeometry(.31,.34,.34,32),shorts); shortsMesh.position.y=1.08; shortsMesh.castShadow=true; group.add(shortsMesh);
-  // gola e detalhes da camisa
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(.105,.025,10,32),white); collar.position.set(0,1.99,.005); collar.rotation.x=Math.PI/2; group.add(collar);
-  const stripeMat = mat('#ffffff',.5);
-  for(const side of [-1,1]) {
-    limb('braco',side*.31,1.86,0,side*.48,1.42,.015,.105,.085,skin);
-    sphere('mao',side*.48,1.35,.02,.09,.11,.09,skin);
-    limb('manga',side*.31,1.88,0,side*.39,1.68,0,.12,.105,shirt);
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(.035,.52,.012),stripeMat); stripe.position.set(side*.19,1.62,.294); group.add(stripe);
-  }
-  // pescoço e cabeça
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.2,24),skin); neck.position.y=2.05; group.add(neck);
-  sphere('cabeca',0,2.39,0,.29,.37,.27,skin);
-  // orelhas, nariz, olhos e sobrancelhas
-  for(const side of [-1,1]) {
-    sphere('orelha',side*.29,2.38,0,.065,.105,.07,skin);
-    sphere('olho',side*.105,2.43,.245,.035,.045,.018,dark);
-    const brow = new THREE.Mesh(new THREE.BoxGeometry(.09,a.sobrancelha==='grossa'?.035:.018,.025),hair); brow.position.set(side*.105,2.51,.25); group.add(brow);
-  }
-  sphere('nariz',0,2.36,.27,.045,.07,.055,skin);
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(.09,.012,.018),mat('#713e38')); mouth.position.set(0,2.24,.255); group.add(mouth);
-  // penteado configurável
-  if(a.cabelo!=='careca' && a.acessorio!=='bone') {
-    const cap=sphere('cabelo',0,2.66,-.005,.30,.17,.28,hair);
-    if(a.cabelo==='longo') { sphere('cabelo-lateral',-.25,2.39,-.01,.09,.31,.13,hair); sphere('cabelo-lateral',.25,2.39,-.01,.09,.31,.13,hair); }
-    if(a.cabelo==='cacheado'||a.cabelo==='crespo') for(let i=0;i<9;i++){const ang=i*Math.PI*2/9;sphere('cacho',Math.cos(ang)*.22,2.68+Math.sin(ang)*.035,Math.sin(ang)*.2,.085,.085,.085,hair);}
-    if(a.cabelo==='degrade') { sphere('degrade',0,2.55,-.18,.25,.12,.12,hair); }
-  }
-  if(a.barba==='bigode') { sphere('bigode',0,2.29,.265,.11,.035,.025,hair); }
-  if(a.barba==='cavanhaque'||a.barba==='barba') { sphere('barba',0,2.17,.19,.16,.09,.11,hair); if(a.barba==='barba'){sphere('barba-l',-.2,2.28,.04,.07,.16,.09,hair);sphere('barba-r',.2,2.28,.04,.07,.16,.09,hair);} }
-  if(a.acessorio==='bone') { const cap=sphere('bone',0,2.69,.015,.32,.09,.29,mat('#54b96b')); const visor=new THREE.Mesh(new THREE.BoxGeometry(.42,.035,.24),mat('#347a43')); visor.position.set(0,2.65,.25); group.add(visor); }
-  if(a.acessorio==='oculos') for(const side of [-1,1]) { const lens=new THREE.Mesh(new THREE.BoxGeometry(.16,.095,.025),dark); lens.position.set(side*.105,2.43,.27); group.add(lens); }
-  if(a.acessorio==='corrente') { const chain=new THREE.Mesh(new THREE.TorusGeometry(.19,.012,8,48,Math.PI),gold); chain.position.set(0,1.89,.13); chain.rotation.x=Math.PI; group.add(chain); }
-  if(a.acessorio==='brinco') sphere('brinco',.31,2.32,.015,.025,.04,.025,gold);
-  if(a.acessorio==='relogio') { const watch=new THREE.Mesh(new THREE.BoxGeometry(.1,.07,.07),gold); watch.position.set(.48,1.39,.02); group.add(watch); }
-  group.position.y=0;
-}
-
 function mostrarImagem() {
   if (!preview) return;
   if (imagemPerfil) {
@@ -306,8 +213,8 @@ async function carregarPerfil() {
   campos.bio.value = perfil.rcpv_bio || '';
 
   avatarEscolhido = perfil.rcpv_avatar || 'personalizado';
-  avatarConfig = {...avatarPadrao, ...(perfil.rcpv_avatar_config || {})};
-  preencherControlesAvatar();
+  avatarConfig = {...avatarAllDefaults, ...(perfil.rcpv_avatar_config || {})};
+  preencherControlesAvatar();\n  avatarView = 'frente';
 
   try {
     imagemPerfil = localStorage.getItem(chaveFoto()) || '';
