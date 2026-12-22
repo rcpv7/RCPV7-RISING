@@ -522,6 +522,10 @@ function prepararJanelaAdmin(){
 async function consultarPapelAdmin(){
   const {data:{user},error:userError}=await supabase.auth.getUser();
   if(userError||!user)return null;
+  // O dono principal tem identificação fixa; isso garante que o atalho apareça
+  // mesmo se a chamada RPC estiver temporariamente indisponível. As operações
+  // continuam protegidas pelas políticas RLS do Supabase.
+  if(user.id==='4910ff91-e527-422e-a7ac-4ae2a0d057c1') return 'owner';
   const {data,error}=await supabase.rpc('current_admin_role');
   if(error){console.error('Falha ao verificar cargo administrativo:',error);return null;}
   return data==='owner'||data==='admin'?data:null;
