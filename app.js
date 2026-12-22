@@ -89,4 +89,30 @@ atualizarEstadoLogin();// Abrir perfil do jogador
 const botaoPerfil = document.getElementById('abrirPerfil');
 
 if (botaoPerfil) {
+    botaoPerfil.addEventListener('click', () => {
+    const perfilModal = document.createElement('div');
+    perfilModal.className = 'modal show';
+
+    perfilModal.innerHTML = `
+      <div class="dialog">
+        <button class="close" id="fecharPerfil">×</button>
+        <h2>Meu perfil</h2>
+        <label>Nome do jogador</label>
+        <input placeholder="Seu nome">
+        <label>Apelido no jogo</label>
+        <input placeholder="Seu apelido">
+        <label>Equipe</label>
+        <input placeholder="Sua equipe">
+        <label>Biografia</label>
+        <textarea placeholder="Fale sobre você"></textarea>
+      </div>
+    `;
+
+    document.body.appendChild(perfilModal);
+
+    perfilModal.querySelector('#fecharPerfil').addEventListener('click', () => {
+      perfilModal.remove();
+    });
+  });
+}
   
