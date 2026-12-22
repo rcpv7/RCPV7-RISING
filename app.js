@@ -8,7 +8,43 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const modal = document.getElementById('loginModal');
 const message = document.getElementById('authMessage');
-document.getElementById('openLogin').addEventListener('click', () => modal.classList.add('show'));
+document.getElementById('openLogin').addEventListener('click', async () => {
+  const { data: { session } } = await supabase.auth.getSession();
+  const form = document.getElementById('authForm');
+  const titulo = document.querySelector('.dialog h2');
+  const dica = document.querySelector('.hint');
+  const sair = document.getElementById('sairConta');
+
+  modal.classList.add('show');
+
+  if (session) {
+    form.hidden = true;
+    dica.hidden = true;
+    titulo.textContent = 'Minha conta';
+    message.textContent = 'Conectado como: ' + (session.user.email || 'usuário GitHub');
+    sair.hidden = false;
+  } else {
+    form.hidden = false;
+    dica.hidden = false;
+    titulo.textContent = 'Acessar a RCPV 7 Rising';
+    sair.hidden = true;
+  }
+});
+
+const botaoSair = document.createElement('button');
+botaoSair.id = 'sairConta';
+botaoSair.textContent = 'Sair da conta';
+botaoSair.hidden = true;
+document.querySelector('.dialog').appendChild(botaoSair);
+
+botaoSair.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+  location.reload();
+});
 document.getElementById('closeLogin').addEventListener('click', () => modal.classList.remove('show'));
 
 async function auth(mode) {
