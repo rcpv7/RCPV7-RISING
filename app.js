@@ -38,11 +38,28 @@ function atualizarAtalhoJogador(session) {
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) {
     accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
-    accountAvatarInitial.hidden = Boolean(foto);
+    accountAvatarInitial.hidden = false;
   }
   if (accountAvatarImage) {
-    accountAvatarImage.src = foto;
-    accountAvatarImage.hidden = !foto;
+    accountAvatarImage.onload = () => {
+      accountAvatarImage.hidden = false;
+      if (accountAvatarInitial) accountAvatarInitial.hidden = true;
+    };
+    accountAvatarImage.onerror = () => {
+      accountAvatarImage.hidden = true;
+      if (accountAvatarInitial) accountAvatarInitial.hidden = false;
+    };
+    if (foto) {
+      accountAvatarImage.hidden = true;
+      accountAvatarImage.src = foto;
+      if (accountAvatarImage.complete && accountAvatarImage.naturalWidth > 0) {
+        accountAvatarImage.hidden = false;
+        if (accountAvatarInitial) accountAvatarInitial.hidden = true;
+      }
+    } else {
+      accountAvatarImage.removeAttribute('src');
+      accountAvatarImage.hidden = true;
+    }
   }
   if (accountAvatar) accountAvatar.setAttribute('aria-label', hasSavedProfile(meta) ? 'Editar perfil do jogador' : 'Criar perfil do jogador');
 }
