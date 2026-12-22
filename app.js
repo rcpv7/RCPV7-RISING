@@ -582,7 +582,7 @@ function coletarAlvosCms(){
   document.querySelectorAll('main section[data-page]').forEach(section=>{
     const sectionKey=section.dataset.page||section.id||'pagina';
     let index=0;
-    section.querySelectorAll('h1,h2,h3,p,span,b,strong,small,a,button').forEach(el=>{
+    section.querySelectorAll('h1,h2,h3,p,span,b,strong,small,a,button,td,th,li,label').forEach(el=>{
       const heading=el.matches('h1,h2,h3');
       if((el.children.length&&!heading)||(!heading&&el.closest('h1,h2,h3'))||!el.textContent.trim()||el.closest('.account-menu,.admin-modal,.modal,.crop-modal,.inline-tab-editor'))return;
       if(el.matches('script,style'))return;
@@ -638,7 +638,7 @@ async function abrirEdicaoInline(section){
   input.addEventListener('change',()=>{const file=input.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{t.element.src=String(reader.result);};reader.readAsDataURL(file);}});
   t.element.insertAdjacentElement('afterend',input);t.element.classList.add('inline-editing-image');t.element.addEventListener('click',()=>input.click());
  }});
- const bar=document.createElement('div');bar.className='inline-tab-editor';bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Toque nos textos para alterar. Toque nas imagens para trocar.</span><div><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button></div><small data-inline-status></small>';section.prepend(bar);
+ const bar=document.createElement('div');bar.className='inline-tab-editor';bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Toque nos textos para alterar. Toque nas imagens para trocar.</span><label class="inline-bg-upload">Trocar fundo <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+section.dataset.page+'"></label><div><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button></div><small data-inline-status></small>';const bgInput=bar.querySelector('[data-inline-image-input]');bgInput.addEventListener('change',()=>{const file=bgInput.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{section.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+String(reader.result)+'")';section.style.backgroundSize='cover';section.style.backgroundPosition='center';};reader.readAsDataURL(file);}});section.prepend(bar);
  bar.querySelector('[data-inline-cancel]').addEventListener('click',()=>{fecharEdicaoInline();carregarConteudoCms().catch(()=>{});});
  bar.querySelector('[data-inline-save]').addEventListener('click',async()=>{
   const save=bar.querySelector('[data-inline-save]'),status=bar.querySelector('[data-inline-status]');save.disabled=true;status.textContent='Publicando alterações...';
