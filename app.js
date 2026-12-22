@@ -116,12 +116,15 @@ atualizarEstadoLogin();
 const perfilModal = document.getElementById('perfilDireto');
 const fotoInput = document.getElementById('fotoPerfil');
 const preview = document.getElementById('avatarPreview');
+const playerProfileCard = document.getElementById('playerProfileCard');
+const botaoCriarPerfil = document.getElementById('abrirMeuPerfil');
 const mensagem = document.getElementById('mensagemPerfil');
 
 const campos = {
   nome: document.getElementById('nomePerfil'),
   apelido: document.getElementById('apelidoPerfil'),
   equipe: document.getElementById('equipePerfil'),
+  pais: document.getElementById('paisPerfil'),
   bio: document.getElementById('bioPerfil')
 };
 
@@ -147,6 +150,36 @@ function mostrarImagem() {
   }
 }
 
+function atualizarCartaoJogador(perfil = {}) {
+  const temPerfil = Boolean(perfil.rcpv_perfil_iniciado && (perfil.rcpv_nome || perfil.rcpv_apelido));
+  if (playerProfileCard) playerProfileCard.hidden = !temPerfil;
+  if (botaoCriarPerfil) botaoCriarPerfil.hidden = temPerfil;
+  if (!temPerfil) return;
+  const photo = document.getElementById('playerCardPhoto');
+  const nickname = document.getElementById('playerCardNickname');
+  const name = document.getElementById('playerCardName');
+  const country = document.getElementById('playerCardCountry');
+  const team = document.getElementById('playerCardTeam');
+  const bio = document.getElementById('playerCardBio');
+  if (photo) {
+    photo.src = imagemPerfil || '';
+    photo.alt = 'Foto de ' + (perfil.rcpv_apelido || perfil.rcpv_nome || 'jogador');
+    photo.hidden = !imagemPerfil;
+  }
+  if (nickname) nickname.textContent = perfil.rcpv_apelido || perfil.rcpv_nome || 'Jogador RCPV';
+  if (name) name.textContent = perfil.rcpv_nome || '';
+  if (country) country.textContent = perfil.rcpv_pais || '';
+  if (team) team.textContent = perfil.rcpv_equipe || 'EQUIPE NÃO INFORMADA';
+  if (bio) bio.textContent = perfil.rcpv_bio || '';
+}
+function abrirEdicaoPerfil() {
+  window.abrirPerfilRCPV();
+}
+document.getElementById('editarMeuPerfil')?.addEventListener('click', abrirEdicaoPerfil);
+document.getElementById('editarFotoPerfil')?.addEventListener('click', () => {
+  abrirEdicaoPerfil().then(() => fotoInput?.click());
+});
+
 async function carregarPerfil() {
   const { data: { user }, error } = await supabase.auth.getUser();
 
@@ -162,6 +195,7 @@ async function carregarPerfil() {
   campos.nome.value = perfil.rcpv_nome || '';
   campos.apelido.value = perfil.rcpv_apelido || '';
   campos.equipe.value = perfil.rcpv_equipe || '';
+  campos.pais.value = perfil.rcpv_pais || '';
   campos.bio.value = perfil.rcpv_bio || '';
 
   try {
@@ -171,6 +205,7 @@ async function carregarPerfil() {
   }
 
   mostrarImagem();
+  atualizarCartaoJogador(perfil);
   mensagem.textContent = '';
 
   return true;
@@ -276,6 +311,7 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
     rcpv_nome: campos.nome.value.trim(),
     rcpv_apelido: campos.apelido.value.trim(),
     rcpv_equipe: campos.equipe.value.trim(),
+    rcpv_pais: campos.pais.value.trim(),
     rcpv_bio: campos.bio.value.trim(),
     rcpv_perfil_iniciado: true
   };
@@ -301,7 +337,11 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
     return;
   }
 
+  atualizarCartaoJogador(perfil);
   mensagem.textContent = 'Perfil salvo com sucesso!';
+  perfilModal.classList.remove('show');
+  perfilModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('perfil-aberto');
 });
 
 mostrarImagem();
