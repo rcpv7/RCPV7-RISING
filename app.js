@@ -140,9 +140,9 @@ function chaveFoto() {
 let avatarRenderer, avatarScene, avatarCamera, avatarControls, avatarPlayer, avatarFrame;
 async function prepararCenaAvatar() {
   if (avatarRenderer) return;
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  const THREE = await import('https://esm.sh/three@0.170.0');
   THREE_MODULE = THREE;
-  const { OrbitControls } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+  const { OrbitControls } = await import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js');
   avatarScene = new THREE.Scene();
   avatarScene.background = new THREE.Color('#17251b');
   avatarScene.fog = new THREE.Fog('#17251b', 7, 15);
@@ -206,7 +206,7 @@ function desenharAvatar() {
 let THREE_MODULE;
 async function rebuildAvatarModel() {
   if (!avatarScene) return;
-  if (!THREE_MODULE) THREE_MODULE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+  if (!THREE_MODULE) THREE_MODULE = await import('https://esm.sh/three@0.170.0');
   const THREE = THREE_MODULE;
   if (avatarPlayer) { avatarScene.remove(avatarPlayer); avatarPlayer.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose()); } }); }
   const a = avatarConfig, group = new THREE.Group(); avatarPlayer = group; avatarScene.add(group);
