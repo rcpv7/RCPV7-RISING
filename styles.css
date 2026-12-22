@@ -355,3 +355,11 @@ body{
  .inline-tab-editor{width:calc(100vw - 16px)!important;max-height:44vh!important;bottom:8px!important;padding:10px!important}
  .inline-tab-editor .inline-editor-actions button{flex:1 1 auto}
 }
+
+/* Controles explícitos para reposicionar o painel de edição */
+.inline-editor-topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:38px!important;touch-action:pan-y}
+.inline-editor-topbar strong{flex:1;min-width:0}
+.inline-editor-topbar [data-inline-move]{flex:0 0 auto!important;padding:8px 13px!important;border:1px solid #86bd8b!important;border-radius:6px!important;background:#203f29!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
+.inline-tab-editor.inline-editor-moving .inline-editor-topbar{cursor:move!important;touch-action:none!important;background:rgba(92,145,98,.16);border-radius:5px}
+.inline-tab-editor.inline-editor-moving .inline-editor-topbar strong{cursor:move!important}
+.inline-tab-editor [data-inline-move][aria-pressed="true"]{background:#397b45!important;box-shadow:0 0 0 2px rgba(134,189,139,.22)}
