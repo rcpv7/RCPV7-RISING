@@ -712,7 +712,7 @@ async function abrirEdicaoInline(section){
  const updateControlValues=()=>{
   if(!selectedTarget)return;
   const el=selectedTarget.element, saved=getLayout(selectedTarget);
-  const values={x:saved.x??(parseFloat(el.style.left)||0),y:saved.y??(parseFloat(el.style.top)||0),width:saved.width??Math.round(el.getBoundingClientRect().width),height:saved.height??Math.round(el.getBoundingClientRect().height),fontSize:saved.fontSize??(parseFloat(getComputedStyle(el).fontSize)||16),scale:Math.round((saved.scale??parseFloat(el.style.scale)||1)*100)};
+  const values={x:saved.x??(parseFloat(el.style.left)||0),y:saved.y??(parseFloat(el.style.top)||0),width:saved.width??Math.round(el.getBoundingClientRect().width),height:saved.height??Math.round(el.getBoundingClientRect().height),fontSize:saved.fontSize??(parseFloat(getComputedStyle(el).fontSize)||16),scale:Math.round((saved.scale??(parseFloat(el.style.scale)||1))*100)};
   controls.forEach(k=>{const input=toolsBox.querySelector('[data-layout-control="'+k+'"]');if(input)input.value=String(values[k]);});
  };
  const applySelected=()=>{
