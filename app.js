@@ -70,11 +70,22 @@ async function atualizarEstadoLogin() {
 }
 
 const accountMenu = document.getElementById('accountMenu');
-accountAvatar?.addEventListener('click', () => {
-  if (!accountMenu) return;
-  accountMenu.hidden = !accountMenu.hidden;
-  accountAvatar.setAttribute('aria-expanded', String(!accountMenu.hidden));
-  if (!accountMenu.hidden) atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error));
+function alternarMenuJogador(event) {
+  if (!accountMenu || !accountAvatar) return;
+  event?.preventDefault();
+  event?.stopPropagation();
+  accountMenu.hidden = false;
+  const abrir = accountMenu.dataset.open !== 'true';
+  accountMenu.dataset.open = String(abrir);
+  accountMenu.hidden = !abrir;
+  accountAvatar.setAttribute('aria-expanded', String(abrir));
+  if (abrir) atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error));
+}
+// pointerup responde melhor ao toque no celular; click mantém suporte a teclado.
+accountAvatar?.addEventListener('pointerup', alternarMenuJogador);
+accountAvatar?.addEventListener('click', event => {
+  if (event.detail === 0) alternarMenuJogador(event);
+  else { event.preventDefault(); event.stopPropagation(); }
 });
 document.addEventListener('click', event => {
   if (accountMenu && !event.target.closest('.header-account')) {
