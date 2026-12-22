@@ -583,7 +583,8 @@ function coletarAlvosCms(){
     const sectionKey=section.dataset.page||section.id||'pagina';
     let index=0;
     section.querySelectorAll('h1,h2,h3,p,span,b,strong,small,a,button').forEach(el=>{
-      if(el.children.length||!el.textContent.trim()||el.closest('.account-menu,.admin-modal,.modal,.crop-modal'))return;
+      const heading=el.matches('h1,h2,h3');
+      if((el.children.length&&!heading)||(!heading&&el.closest('h1,h2,h3'))||!el.textContent.trim()||el.closest('.account-menu,.admin-modal,.modal,.crop-modal,.inline-tab-editor'))return;
       if(el.matches('script,style'))return;
       const key='text:'+sectionKey+':'+(index++);
       el.dataset.cmsKey=key;
@@ -615,6 +616,45 @@ function aplicarConteudoCms(){
     else target.element.src=value;
   });
 }
+
+let rcpvInlineEditingSection=null;
+async function ativarEdicaoNasAbas(){
+ const role=await consultarPapelAdmin().catch(()=>null);if(!role)return;
+ document.querySelectorAll('main section[data-page]').forEach(section=>{if(section.querySelector('.inline-edit-trigger'))return;const b=document.createElement('button');b.type='button';b.className='inline-edit-trigger';b.textContent='✎ Editar esta aba';b.addEventListener('click',()=>abrirEdicaoInline(section));section.appendChild(b);});
+}
+function fecharEdicaoInline(){
+ if(!rcpvInlineEditingSection)return;
+ rcpvInlineEditingSection.querySelectorAll('[data-inline-editable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('data-inline-editable');el.classList.remove('inline-editing-field');});
+ rcpvInlineEditingSection.querySelectorAll('[data-inline-image-input]').forEach(el=>el.remove());
+ rcpvInlineEditingSection.querySelectorAll('.inline-editing-image').forEach(el=>el.classList.remove('inline-editing-image'));
+ rcpvInlineEditingSection.querySelector('.inline-tab-editor')?.remove();rcpvInlineEditingSection=null;
+}
+async function abrirEdicaoInline(section){
+ const role=await consultarPapelAdmin().catch(()=>null);if(!role){alert('Apenas administradores podem editar o conteúdo.');return;}
+ if(rcpvInlineEditingSection)fecharEdicaoInline();await carregarConteudoCms().catch(()=>{});coletarAlvosCms();rcpvInlineEditingSection=section;
+ const targets=rcpvCmsTargets.filter(t=>section.contains(t.element));
+ targets.forEach(t=>{if(t.type==='text'){t.element.setAttribute('contenteditable','true');t.element.dataset.inlineEditable='true';t.element.classList.add('inline-editing-field');}else if(t.type==='image'){
+  const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp,image/gif';input.hidden=true;input.dataset.inlineImageInput=t.key;
+  input.addEventListener('change',()=>{const file=input.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{t.element.src=String(reader.result);};reader.readAsDataURL(file);}});
+  t.element.insertAdjacentElement('afterend',input);t.element.classList.add('inline-editing-image');t.element.addEventListener('click',()=>input.click(),{once:true});
+ }});
+ const bar=document.createElement('div');bar.className='inline-tab-editor';bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Toque nos textos para alterar. Toque nas imagens para trocar.</span><div><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button></div><small data-inline-status></small>';section.prepend(bar);
+ bar.querySelector('[data-inline-cancel]').addEventListener('click',()=>{fecharEdicaoInline();carregarConteudoCms().catch(()=>{});});
+ bar.querySelector('[data-inline-save]').addEventListener('click',async()=>{
+  const save=bar.querySelector('[data-inline-save]'),status=bar.querySelector('[data-inline-status]');save.disabled=true;status.textContent='Publicando alterações...';
+  try{
+   const next={...rcpvCmsData};targets.forEach(t=>{if(t.type==='text')next[t.key]=t.element.textContent.trim();});
+   const ur=await supabase.auth.getUser();if(ur.error||!ur.data.user)throw new Error('Sua sessão expirou. Entre novamente.');
+   for(const input of section.querySelectorAll('[data-inline-image-input]')){const file=input.files?.[0];if(!file)continue;if(file.size>8*1024*1024)throw new Error('Cada imagem deve ter no máximo 8 MB.');
+    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='site/'+input.dataset.inlineImageInput.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+Date.now()+'.'+ext;
+    const {error:upErr}=await supabase.storage.from('rcpv7-assets').upload(path,file,{upsert:true,contentType:file.type});if(upErr)throw upErr;const {data:pub}=supabase.storage.from('rcpv7-assets').getPublicUrl(path);next[input.dataset.inlineImageInput]=pub.publicUrl;
+   }
+   const {error}=await supabase.from('site_content').upsert({content_key:RCPV_CMS_KEY,content_value:next,updated_at:new Date().toISOString(),updated_by:ur.data.user.id},{onConflict:'content_key'});if(error)throw error;
+   rcpvCmsData=next;fecharEdicaoInline();aplicarConteudoCms();
+  }catch(error){status.textContent='Não foi possível salvar: '+error.message;save.disabled=false;}
+ });
+}
+
 function renderizarEditorCms(){
   const area=document.getElementById('adminCmsArea');if(!area)return;
   coletarAlvosCms();
@@ -713,7 +753,7 @@ async function recarregarRegistrosRcpv(){
 }
 async function iniciarGestaoCampeonato(){
   const area=document.getElementById('adminDataArea');if(!area)return;
-  area.innerHTML='<div class="admin-cms"><div class="admin-cms-title"><div><strong>GESTÃO DO CAMPEONATO</strong><p>Cadastre e atualize os dados que aparecem nas páginas públicas.</p></div><button type="button" id="recordsReload">Atualizar</button></div><label class="cms-label">O que deseja gerenciar?</label><select id="recordType">'+Object.entries(RCPV_RECORD_TYPES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><form id="recordForm"><h3 id="recordFormTitle">Novo registro</h3><div id="recordFields"></div><button class="cms-save" id="recordSave" type="submit">Cadastrar</button><button type="button" id="recordCancel" hidden>Cancelar edição</button></form><div id="recordList"></div><p id="recordStatus" class="admin-status" role="status"></p></div>';
+  area.innerHTML='<div class="admin-cms"><div class="admin-cms-title"><div><strong>GESTÃO DO CAMPEONATO</strong><p>Cadastre e atualize os dados que aparecem nas páginas públicas.</p></div><button type="button" id="recordsReload">Atualizar</button></div><label class="cms-label">O que deseja gerenciar?</label><select id="recordType">'+[['campeonatos',RCPV_RECORD_TYPES.campeonatos]].map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><form id="recordForm"><h3 id="recordFormTitle">Novo registro</h3><div id="recordFields"></div><button class="cms-save" id="recordSave" type="submit">Cadastrar</button><button type="button" id="recordCancel" hidden>Cancelar edição</button></form><div id="recordList"></div><p id="recordStatus" class="admin-status" role="status"></p></div>';
   area.querySelector('#recordType').addEventListener('change',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
   area.querySelector('#recordsReload').addEventListener('click',recarregarRegistrosRcpv);
   area.querySelector('#recordCancel').addEventListener('click',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
@@ -770,7 +810,6 @@ async function abrirPainelAdmin(){
   const role=await atualizarAcessoAdmin();
   if(!role){status.textContent='Acesso negado.';painelAdminModal.classList.remove('show');return;}
   document.getElementById('adminCurrentRole').textContent=role==='owner'?'OWNER / DONO DO CAMPEONATO':'ADMINISTRADOR';
-  await iniciarCmsAdmin();
   await iniciarGestaoCampeonato();
   const formArea=document.getElementById('adminFormArea');
   formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><button type="submit">Conceder acesso de admin</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
@@ -785,11 +824,10 @@ async function abrirPainelAdmin(){
   status.textContent='';await carregarListaAdmins();
 }
 prepararPainelAdmin();
-supabase.auth.onAuthStateChange(()=>{setTimeout(()=>atualizarAcessoAdmin(),0);});
+supabase.auth.onAuthStateChange(()=>{setTimeout(()=>{atualizarAcessoAdmin();ativarEdicaoNasAbas();},0);});
 atualizarAcessoAdmin();
 
-// Conteúdo público: todos os visitantes recebem as últimas alterações salvas pelo painel.
-carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));
-renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));
+// Conteúdo público e edição direta nas abas.
+(async()=>{await renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));await carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));await ativarEdicaoNasAbas();})();
 
 mostrarImagem();
