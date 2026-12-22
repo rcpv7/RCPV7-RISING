@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 <header class="site-header">
@@ -53,28 +53,13 @@
   <div id="modoEscolha" class="modo-escolha"><h3>Como você quer aparecer?</h3><p>Escolha sua identidade na comunidade.</p><div class="mode-grid"><button type="button" id="escolherAvatar" class="modo-card"><span class="mode-icon">◈</span><b>CRIAR AVATAR</b><small>Personalize seu jogador do seu jeito.</small><i>↗</i></button><button type="button" id="escolherFoto" class="modo-card"><span class="mode-icon">▧</span><b>USAR MINHA FOTO</b><small>Escolha uma imagem da galeria.</small><i>↗</i></button></div></div>
   <div id="areaPersonalizacao" hidden><div class="profile-preview-row"><div class="avatar-preview" id="avatarPreview" aria-label="Prévia do seu jogador"></div><div class="preview-copy"><span>PLAYER IDENTITY</span><h3>Monte seu jogador</h3><p>As alterações aparecem na prévia em tempo real.</p><label class="upload-photo" for="fotoPerfil">＋ Escolher foto do celular</label><input type="file" id="fotoPerfil" accept="image/*"></div></div>
   <div class="avatar-editor" id="avatarEditor">
-    <div class="avatar-editor-heading"><strong>ESTÚDIO DO JOGADOR</strong><span>PERSONALIZE CADA DETALHE</span></div>
-    <div class="avatar-view-switch"><button type="button" class="view-active" id="verFrente">FRENTE</button><button type="button" id="verCostas">COSTAS</button></div>
-    <div class="avatar-controls">
-      <label for="avPele">Tom de pele</label><select id="avPele"><option value="#f5d0b5">Muito claro</option><option value="#e8b995">Claro</option><option value="#d99b72">Moreno claro</option><option value="#bd8059">Moreno</option><option value="#965b3e">Marrom</option><option value="#633b2d">Escuro</option></select>
-      <label for="avCorCabelo">Cor do cabelo</label><select id="avCorCabelo"><option value="#171717">Preto</option><option value="#422719">Castanho escuro</option><option value="#795034">Castanho</option><option value="#c18b45">Loiro</option><option value="#d8d5cb">Grisalho</option><option value="#b93632">Ruivo</option><option value="#eee6d7">Platinado</option></select>
-      <label for="avCabelo">Corte de cabelo</label><select id="avCabelo"><option value="degrade">Degradê</option><option value="social">Social</option><option value="curto">Curto</option><option value="cacheado">Cacheado</option><option value="crespo">Crespo</option><option value="moicano">Moicano</option><option value="longo">Comprido</option><option value="careca">Careca</option></select>
-      <label for="avBarba">Barba / rosto</label><select id="avBarba"><option value="nenhuma">Sem barba</option><option value="sombra">Barba por fazer</option><option value="bigode">Bigode</option><option value="cavanhaque">Cavanhaque</option><option value="barba-curta">Barba curta</option><option value="barba-cheia">Barba cheia</option><option value="barba-longa">Barba longa</option></select>
-      <label for="avSobrancelha">Sobrancelha</label><select id="avSobrancelha"><option value="normal">Normal</option><option value="grossa">Grossa</option><option value="fina">Fina</option></select>
-      <label for="avOlhos">Olhos</label><select id="avOlhos"><option value="#29201c">Castanhos</option><option value="#202020">Pretos</option><option value="#527b69">Verdes</option><option value="#6289a5">Azuis</option><option value="#9a754d">Mel</option></select>
-      <label for="avCorCamisa">Camisa</label><select id="avCorCamisa"><option value="#e33e43">Vermelha</option><option value="#55bd70">Verde</option><option value="#f2f2ed">Branca</option><option value="#2457a6">Azul</option><option value="#171b20">Preta</option><option value="#e4c044">Amarela</option><option value="#713c9b">Roxa</option><option value="#ed762e">Laranja</option><option value="#168e9b">Turquesa</option><option value="#89939b">Cinza</option></select>
-      <label for="avDetalhe">Detalhe da camisa</label><select id="avDetalhe"><option value="lisa">Lisa</option><option value="listras">Listras verticais</option><option value="faixa">Faixa central</option><option value="diagonal">Faixa diagonal</option><option value="mangas">Mangas contrastantes</option></select>
-      <label for="avNumero">Número da camisa</label><input id="avNumero" type="number" min="0" max="99" value="7">
-      <label for="avNomeCamisa">Nome nas costas</label><input id="avNomeCamisa" maxlength="12" placeholder="SEU NOME" value="RISING">
-      <label for="avShort">Calção</label><select id="avShort"><option value="#202a35">Preto</option><option value="#f2f2f2">Branco</option><option value="#2457a6">Azul</option><option value="#54b96b">Verde</option><option value="#e43e42">Vermelho</option><option value="#e4c044">Amarelo</option></select>
-      <label for="avMeiao">Meião</label><select id="avMeiao"><option value="#f4f4ed">Branco</option><option value="#171717">Preto</option><option value="#e33e43">Vermelho</option><option value="#55bd70">Verde</option><option value="#2457a6">Azul</option><option value="#e4c044">Amarelo</option></select>
-      <label for="avChuteira">Chuteira</label><select id="avChuteira"><option value="#171717">Preta</option><option value="#e33e43">Vermelha</option><option value="#55bd70">Verde</option><option value="#f4f4ed">Branca</option><option value="#e4c044">Dourada</option><option value="#2457a6">Azul</option><option value="#ed762e">Laranja</option></select>
-      <label for="avAcessorio">Acessório</label><select id="avAcessorio"><option value="nenhum">Nenhum</option><option value="corrente">Corrente</option><option value="brinco">Brinco</option><option value="munhequeira">Munhequeira</option><option value="faixa">Faixa na cabeça</option><option value="tatuagem">Tatuagens</option><option value="oculos">Óculos</option></select>
-      <label for="avCorpo">Porte físico</label><select id="avCorpo"><option value="atletico">Atlético</option><option value="magro">Magro</option><option value="forte">Forte</option><option value="alto">Alto</option></select>
-    </div>
+    <div class="avatar-editor-heading"><strong>ESTÚDIO DO JOGADOR</strong><span>CRIADOR 2D PERSONALIZÁVEL</span></div>
+    <p class="avatar-maker-intro">Monte seu personagem usando o editor completo. Quando terminar, toque em <b>USAR ESTE JOGADOR</b> dentro do criador e depois salve seu perfil.</p>
+    <iframe id="avatarMakerFrame" class="avatar-maker-frame" src="avatar-maker/index.html" title="Criador de personagem 2D" loading="lazy"></iframe>
+    <p class="avatar-maker-credit">Criador baseado no Flat Design Character Maker, de Michael Schwartz, licença MIT.</p>
   </div></div>
   <div class="profile-fields"><div class="field-pair"><label for="nomePerfil">Nome do jogador<input id="nomePerfil" placeholder="Seu nome"></label><label for="apelidoPerfil">Apelido no jogo<input id="apelidoPerfil" placeholder="Seu apelido"></label></div><label for="equipePerfil">Equipe<input id="equipePerfil" placeholder="Sua equipe"></label><label for="bioPerfil">Biografia<textarea id="bioPerfil" placeholder="Conte um pouco sobre você"></textarea></label><button type="button" id="salvarPerfil" class="save-profile">Salvar perfil <b>↗</b></button><p id="mensagemPerfil" role="status"></p></div>
 </div></div>
 <div class="crop-modal" id="cropModal" aria-hidden="true"><div class="crop-dialog"><div class="crop-head"><div><p class="eyebrow">AJUSTE SUA FOTO</p><h3>Enquadrar imagem</h3></div><button type="button" id="cropCancel" class="close" aria-label="Cancelar">×</button></div><p class="crop-help">Arraste a foto para posicionar. Use o zoom para aproximar ou afastar.</p><canvas id="cropCanvas" width="600" height="750"></canvas><label class="crop-zoom-label" for="cropZoom">ZOOM <input id="cropZoom" type="range" min="1" max="3" step=".01" value="1"></label><div class="crop-actions"><button type="button" id="cropReset">Reiniciar</button><button type="button" id="cropConfirm">Usar esta foto</button></div></div></div>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 </body></html>
