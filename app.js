@@ -89,37 +89,4 @@ atualizarEstadoLogin();// Abrir perfil do jogador
 const botaoPerfil = document.getElementById('abrirPerfil');
 
 if (botaoPerfil) {
-  const perfilModal = document.createElement('div');
-  perfilModal.id = 'perfilModal';
-  perfilModal.className = 'modal';
-
-  perfilModal.innerHTML = `
-    <div class="dialog">
-      <button class="close" id="fecharPerfil">×</button>
-      <p class="eyebrow">RCPV 7 RISING</p>
-      <h2>Meu perfil</h2>
-
-      <label>Nome do jogador</label>
-      <input id="perfilNome" placeholder="Seu nome">
-
-      <label>Apelido no jogo</label>
-      <input id="perfilApelido" placeholder="Seu apelido">
-
-      <label>Equipe</label>
-      <input id="perfilEquipe" placeholder="Nome da sua equipe">
-
-      <label>Biografia</label>
-      <textarea id="perfilBio" placeholder="Fale um pouco sobre você"></textarea>
-    </div>
-  `;
-
-  document.body.appendChild(perfilModal);
-
-  botaoPerfil.addEventListener('click', () => {
-    perfilModal.classList.add('show');
-  });
-
-  document.getElementById('fecharPerfil').addEventListener('click', () => {
-    perfilModal.classList.remove('show');
-  });
-}
+  
