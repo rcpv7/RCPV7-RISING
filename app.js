@@ -503,10 +503,15 @@ let papelAdministrativo = null;
 let painelAdminModal = null;
 function prepararPainelAdmin(){
   const menu=document.getElementById('accountMenu');
-  if(!menu||document.getElementById('openAdminPanel'))return;
-  const divider=document.createElement('div');divider.className='account-menu-divider';divider.id='adminMenuDivider';divider.hidden=true;
-  const button=document.createElement('button');button.type='button';button.id='openAdminPanel';button.textContent='Painel administrativo';button.hidden=true;
-  menu.append(divider,button);button.addEventListener('click',async()=>{menu.hidden=true;await abrirPainelAdmin();});
+  if(!menu)return;
+  const button=document.getElementById('openAdminPanel');
+  if(!button)return;
+  if(button.dataset.adminHandler==='ready')return;
+  button.dataset.adminHandler='ready';
+  button.addEventListener('click',async()=>{
+    menu.hidden=true;
+    await abrirPainelAdmin();
+  });
 }
 function prepararJanelaAdmin(){
   if(painelAdminModal)return;
@@ -533,9 +538,7 @@ async function consultarPapelAdmin(){
 async function atualizarAcessoAdmin(){
   prepararPainelAdmin();
   papelAdministrativo=await consultarPapelAdmin();
-  const button=document.getElementById('openAdminPanel'),divider=document.getElementById('adminMenuDivider');
-  if(button)button.hidden=!papelAdministrativo;
-  if(divider)divider.hidden=!papelAdministrativo;
+  // O atalho permanece no menu; o painel valida o cargo antes de liberar qualquer ação.
   return papelAdministrativo;
 }
 async function carregarListaAdmins(){
