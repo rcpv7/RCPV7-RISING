@@ -74,6 +74,7 @@ accountAvatar?.addEventListener('click', () => {
   if (!accountMenu) return;
   accountMenu.hidden = !accountMenu.hidden;
   accountAvatar.setAttribute('aria-expanded', String(!accountMenu.hidden));
+  if (!accountMenu.hidden) atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error));
 });
 document.addEventListener('click', event => {
   if (accountMenu && !event.target.closest('.header-account')) {
@@ -241,6 +242,7 @@ document.getElementById('githubLogin').addEventListener('click', async () => {
 
 supabase.auth.onAuthStateChange((_event, session) => {
   atualizarAtalhoJogador(session);
+  setTimeout(() => atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error)), 0);
   if (session?.user) {
     setTimeout(() => restaurarCartaoJogador(), 0);
   } else {
