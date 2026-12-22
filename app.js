@@ -629,29 +629,94 @@ function fecharEdicaoInline(){
  rcpvInlineEditingSection.querySelectorAll('.inline-editing-image').forEach(el=>el.classList.remove('inline-editing-image'));
  rcpvInlineEditingSection.querySelector('.inline-tab-editor')?.remove();rcpvInlineEditingSection=null;
 }
+
 async function abrirEdicaoInline(section){
- const role=await consultarPapelAdmin().catch(()=>null);if(!role){alert('Apenas administradores podem editar o conteúdo.');return;}
- if(rcpvInlineEditingSection)fecharEdicaoInline();await carregarConteudoCms().catch(()=>{});coletarAlvosCms();rcpvInlineEditingSection=section;
+ const role=await consultarPapelAdmin().catch(()=>null);
+ if(!role){alert('Apenas administradores podem editar o conteúdo.');return;}
+ if(rcpvInlineEditingSection)fecharEdicaoInline();
+ await carregarConteudoCms().catch(()=>{});
+ coletarAlvosCms();
+ rcpvInlineEditingSection=section;
  const targets=rcpvCmsTargets.filter(t=>section.contains(t.element));
- targets.forEach(t=>{if(t.type==='text'){t.element.setAttribute('contenteditable','true');t.element.dataset.inlineEditable='true';t.element.classList.add('inline-editing-field');}else if(t.type==='image'){
-  const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp,image/gif';input.hidden=true;input.dataset.inlineImageInput=t.key;
-  input.addEventListener('change',()=>{const file=input.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{t.element.src=String(reader.result);};reader.readAsDataURL(file);}});
-  t.element.insertAdjacentElement('afterend',input);t.element.classList.add('inline-editing-image');t.element.addEventListener('click',()=>input.click());
- }});
- const bar=document.createElement('div');bar.className='inline-tab-editor';bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Toque nos textos para alterar. Toque nas imagens para trocar.</span><label class="inline-bg-upload">Trocar fundo <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+section.dataset.page+'"></label><div><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button></div><small data-inline-status></small>';const bgInput=bar.querySelector('[data-inline-image-input]');bgInput.addEventListener('change',()=>{const file=bgInput.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{section.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+String(reader.result)+'")';section.style.backgroundSize='cover';section.style.backgroundPosition='center';};reader.readAsDataURL(file);}});section.prepend(bar);
- bar.querySelector('[data-inline-cancel]').addEventListener('click',()=>{fecharEdicaoInline();carregarConteudoCms().catch(()=>{});});
+ targets.forEach(t=>{
+  if(t.type==='text'){
+   t.element.setAttribute('contenteditable','true');
+   t.element.dataset.inlineEditable='true';
+   t.element.classList.add('inline-editing-field');
+  }else if(t.type==='image'){
+   t.element.classList.add('inline-editing-image');
+  }
+ });
+ const imageTargets=targets.filter(t=>t.type==='image');
+ const imageInputs=imageTargets.map((t,i)=>'<label class="inline-photo-upload">Foto '+(i+1)+' — '+escapeCmsHtml(t.label)+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-image-input="'+escapeCmsHtml(t.key)+'"></label>').join('');
+ const bar=document.createElement('div');
+ bar.className='inline-tab-editor';
+ bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Altere os textos, escolha as fotos e salve para publicar.</span>'+
+  (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
+  '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
+  '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
+ section.prepend(bar);
+ bar.querySelectorAll('[data-inline-image-input]').forEach(input=>{
+  input.addEventListener('change',()=>{
+   const file=input.files?.[0];if(!file)return;
+   if(!file.type.startsWith('image/')){bar.querySelector('[data-inline-status]').textContent='Escolha um arquivo de imagem.';input.value='';return;}
+   if(file.size>8*1024*1024){bar.querySelector('[data-inline-status]').textContent='A imagem deve ter no máximo 8 MB.';input.value='';return;}
+   const reader=new FileReader();
+   reader.onload=()=>{
+    if(input.dataset.inlineImageInput.startsWith('background:')){
+     section.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+String(reader.result)+'")';
+     section.style.backgroundSize='cover';section.style.backgroundPosition='center';
+    }else{
+     const target=targets.find(t=>t.key===input.dataset.inlineImageInput);
+     if(target)target.element.src=String(reader.result);
+    }
+    bar.querySelector('[data-inline-status]').textContent='Prévia atualizada. Toque em Salvar alterações para publicar.';
+   };
+   reader.onerror=()=>{bar.querySelector('[data-inline-status]').textContent='Não foi possível abrir esta imagem.';};
+   reader.readAsDataURL(file);
+  });
+ });
+ bar.querySelector('[data-inline-cancel]').addEventListener('click',async()=>{
+  fecharEdicaoInline();await carregarConteudoCms().catch(()=>{});
+ });
+ bar.querySelector('[data-inline-done]').addEventListener('click',()=>fecharEdicaoInline());
  bar.querySelector('[data-inline-save]').addEventListener('click',async()=>{
-  const save=bar.querySelector('[data-inline-save]'),status=bar.querySelector('[data-inline-status]');save.disabled=true;status.textContent='Publicando alterações...';
+  const save=bar.querySelector('[data-inline-save]');
+  const status=bar.querySelector('[data-inline-status]');
+  save.disabled=true;status.textContent='Salvando textos e enviando fotos...';
   try{
-   const next={...rcpvCmsData};targets.forEach(t=>{if(t.type==='text')next[t.key]=t.element.textContent.trim();});
-   const ur=await supabase.auth.getUser();if(ur.error||!ur.data.user)throw new Error('Sua sessão expirou. Entre novamente.');
-   for(const input of section.querySelectorAll('[data-inline-image-input]')){const file=input.files?.[0];if(!file)continue;if(file.size>8*1024*1024)throw new Error('Cada imagem deve ter no máximo 8 MB.');
-    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='site/'+input.dataset.inlineImageInput.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+Date.now()+'.'+ext;
-    const {error:upErr}=await supabase.storage.from('rcpv7-assets').upload(path,file,{upsert:true,contentType:file.type});if(upErr)throw upErr;const {data:pub}=supabase.storage.from('rcpv7-assets').getPublicUrl(path);next[input.dataset.inlineImageInput]=pub.publicUrl;
+   const next={...rcpvCmsData};
+   targets.forEach(t=>{if(t.type==='text')next[t.key]=t.element.textContent.trim();});
+   const ur=await supabase.auth.getUser();
+   if(ur.error||!ur.data.user)throw new Error('Sua sessão expirou. Entre novamente.');
+   const files=[...bar.querySelectorAll('[data-inline-image-input]')];
+   for(const input of files){
+    const file=input.files?.[0];if(!file)continue;
+    if(file.size>8*1024*1024)throw new Error('Cada imagem deve ter no máximo 8 MB.');
+    if(!file.type.startsWith('image/'))throw new Error('O arquivo selecionado não é uma imagem.');
+    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    const key=input.dataset.inlineImageInput;
+    const path='site/'+key.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+    const {error:uploadError}=await supabase.storage.from('rcpv7-assets').upload(path,file,{upsert:false,contentType:file.type});
+    if(uploadError)throw new Error('Falha ao enviar '+file.name+': '+uploadError.message);
+    const {data:publicData}=supabase.storage.from('rcpv7-assets').getPublicUrl(path);
+    if(!publicData?.publicUrl)throw new Error('O armazenamento não retornou o endereço público da imagem.');
+    next[key]=publicData.publicUrl;
    }
-   const {error}=await supabase.from('site_content').upsert({content_key:RCPV_CMS_KEY,content_value:next,updated_at:new Date().toISOString(),updated_by:ur.data.user.id},{onConflict:'content_key'});if(error)throw error;
-   rcpvCmsData=next;fecharEdicaoInline();aplicarConteudoCms();
-  }catch(error){status.textContent='Não foi possível salvar: '+error.message;save.disabled=false;}
+   const {error:saveError}=await supabase.from('site_content').upsert({
+    content_key:RCPV_CMS_KEY,content_value:next,updated_at:new Date().toISOString(),updated_by:ur.data.user.id
+   },{onConflict:'content_key'});
+   if(saveError)throw new Error('Falha ao gravar no banco: '+saveError.message);
+   rcpvCmsData=next;
+   files.forEach(input=>{if(input.files?.length)input.value='';});
+   aplicarConteudoCms();
+   status.textContent='✓ Salvo com sucesso! Textos e fotos já estão publicados no site.';
+   save.textContent='Salvo ✓';
+   save.disabled=false;
+  }catch(error){
+   status.textContent='Não foi possível salvar: '+error.message;
+   save.disabled=false;
+  }
  });
 }
 
