@@ -126,6 +126,9 @@ const campos = {
 };
 
 let imagemPerfil = '';
+let avatarSvg = '';
+let avatarStudioState = null;
+const svgDataUrl = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 let avatarEscolhido = 'personalizado';
 const avatarPadrao = { pele:'#e8b995', cabelo:'degrade', corCabelo:'#171717', sobrancelha:'normal', barba:'nenhuma', blusa:'#e43e42', corCamisa:'#e43e42', detalhe:'lisa', numero:'7', nomeCamisa:'RISING', short:'#202a35', meiao:'#f4f4ed', chuteira:'#171717', olhos:'#29201c', corpo:'atletico', acessorio:'nenhum' };
 let avatarConfig = {...avatarPadrao};
@@ -218,16 +221,19 @@ async function carregarPerfil() {
 
   avatarEscolhido = perfil.rcpv_avatar || 'personalizado';
   avatarConfig = {...avatarAllDefaults, ...(perfil.rcpv_avatar_config || {})};
+  avatarSvg = perfil.rcpv_avatar_svg || '';
+  avatarStudioState = perfil.rcpv_avatar_state || null;
   preencherControlesAvatar();
   avatarView = 'frente';
 
   try {
-    imagemPerfil = localStorage.getItem(chaveFoto()) || '';
+    imagemPerfil = avatarSvg ? svgDataUrl(avatarSvg) : (localStorage.getItem(chaveFoto()) || '');
   } catch (erro) {
     imagemPerfil = '';
   }
 
   mostrarImagem();
+  enviarEstadoAvatar();
   mensagem.textContent = '';
 
   return true;
@@ -290,15 +296,35 @@ document.addEventListener('keydown', event => {
 
 const modoEscolha = obter('modoEscolha');
 const areaPersonalizacao = obter('areaPersonalizacao');
+
+const avatarMakerFrame = obter('avatarMakerFrame');
+function enviarEstadoAvatar() {
+  if (!avatarMakerFrame?.contentWindow) return;
+  avatarMakerFrame.contentWindow.postMessage({type:'rcpv-load-avatar',state:avatarStudioState},location.origin);
+}
+avatarMakerFrame?.addEventListener('load', enviarEstadoAvatar);
+window.addEventListener('message', event => {
+  if(event.origin!==location.origin || event.source!==avatarMakerFrame?.contentWindow) return;
+  if(event.data?.type!=='rcpv-avatar-selected' || typeof event.data.svg!=='string') return;
+  avatarSvg=event.data.svg;
+  avatarStudioState=event.data.state||null;
+  imagemPerfil=svgDataUrl(avatarSvg);
+  mostrarImagem();
+  if(mensagem) mensagem.textContent='Avatar aplicado! Agora toque em Salvar perfil para guardar na sua conta.';
+});
+
 obter('escolherAvatar')?.addEventListener('click', () => {
-  imagemPerfil = '';
+  imagemPerfil = avatarSvg ? svgDataUrl(avatarSvg) : '';
   if (modoEscolha) modoEscolha.hidden = true;
   if (areaPersonalizacao) areaPersonalizacao.hidden = false;
   const editor = obter('avatarEditor');
   if (editor) editor.hidden = false;
+  enviarEstadoAvatar();
   mostrarImagem();
 });
 obter('escolherFoto')?.addEventListener('click', () => {
+  avatarSvg = '';
+  avatarStudioState = null;
   if (modoEscolha) modoEscolha.hidden = true;
   if (areaPersonalizacao) areaPersonalizacao.hidden = false;
   const editor = obter('avatarEditor');
@@ -365,6 +391,8 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
     rcpv_bio: campos.bio.value.trim(),
     rcpv_avatar: 'personalizado',
     rcpv_avatar_config: avatarConfig,
+    rcpv_avatar_svg: avatarSvg || null,
+    rcpv_avatar_state: avatarStudioState,
     rcpv_perfil_iniciado: true
   };
 
@@ -378,7 +406,9 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
   }
 
   try {
-    if (imagemPerfil) {
+    if (avatarSvg) {
+      localStorage.removeItem('rcpv7_foto_' + user.id);
+    } else if (imagemPerfil) {
       localStorage.setItem('rcpv7_foto_' + user.id, imagemPerfil);
     } else {
       localStorage.removeItem('rcpv7_foto_' + user.id);
