@@ -674,7 +674,10 @@ async function buscarRegistrosRcpv(){
 }
 function montarCampoRegistro(key,label,value=''){
   const isLong=['description'].includes(key);
-  return '<label class="cms-field">'+rcpvEscape(label)+(isLong?'<textarea data-record-field="'+key+'" rows="4">'+rcpvEscape(value)+'</textarea>':'<input data-record-field="'+key+'" value="'+rcpvEscape(value)+'" '+(['home_score','away_score'].includes(key)?'type="number" min="0" step="1"':'type="text"')+'></label>';
+  const field=isLong
+    ? '<textarea data-record-field="'+key+'" rows="4">'+rcpvEscape(value)+'</textarea>'
+    : '<input data-record-field="'+key+'" value="'+rcpvEscape(value)+'" '+(['home_score','away_score'].includes(key)?'type="number" min="0" step="1"':'type="text"')+'>';
+  return '<label class="cms-field">'+rcpvEscape(label)+field+'</label>';
 }
 function renderizarGestaoAdmin(){
   const area=document.getElementById('adminDataArea');if(!area)return;
