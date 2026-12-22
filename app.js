@@ -20,14 +20,20 @@ botaoSair.hidden = true;
 
 document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 
+function hasSavedProfile(meta = {}) { return Boolean(meta.rcpv_perfil_iniciado && (meta.rcpv_nome || meta.rcpv_apelido)); }
+
 function atualizarAtalhoJogador(session) {
   const logged = Boolean(session?.user);
   if (botaoEntrar) botaoEntrar.hidden = false;
-  if (!logged) { if (accountAvatar) accountAvatar.hidden = true; return; }
+  if (!logged) {
+    if (accountAvatar) accountAvatar.hidden = false;
+    if (accountAvatarImage) accountAvatarImage.hidden = true;
+    if (accountAvatarInitial) accountAvatarInitial.textContent = '＋';
+    return;
+  }
   const user = session.user;
   const meta = user.user_metadata || {};
-  const hasPlayerProfile = Boolean(meta.rcpv_perfil_iniciado && (meta.rcpv_nome || meta.rcpv_apelido));
-  if (accountAvatar) accountAvatar.hidden = !hasPlayerProfile;
+  if (accountAvatar) accountAvatar.hidden = false;
   const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return ''; } })();
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
@@ -35,6 +41,7 @@ function atualizarAtalhoJogador(session) {
     accountAvatarImage.src = foto;
     accountAvatarImage.hidden = !foto;
   }
+  if (accountAvatar) accountAvatar.setAttribute('aria-label', hasSavedProfile(meta) ? 'Editar perfil do jogador' : 'Criar perfil do jogador');
 }
 async function atualizarEstadoLogin() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -180,7 +187,7 @@ function mostrarImagem() {
 function atualizarCartaoJogador(perfil = {}) {
   const temPerfil = Boolean(perfil.rcpv_perfil_iniciado && (perfil.rcpv_nome || perfil.rcpv_apelido));
   if (playerProfileCard) playerProfileCard.hidden = !temPerfil;
-  if (botaoCriarPerfil) botaoCriarPerfil.hidden = temPerfil;
+  if (botaoCriarPerfil) botaoCriarPerfil.hidden = true;
   if (!temPerfil) return;
   const photo = document.getElementById('playerCardPhoto');
   const nickname = document.getElementById('playerCardNickname');
