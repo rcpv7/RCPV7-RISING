@@ -183,3 +183,19 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .header-account .account-avatar #accountAvatarInitial[hidden]{display:none!important;}
 .header-account .account-avatar #accountAvatarImage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;z-index:2!important;margin:0!important;padding:0!important;}
 .header-account .account-avatar #accountAvatarImage[hidden]{display:none!important;}
+
+/* Gerenciamento da conta do usuário */
+.account-management-dialog{width:min(100% - 28px,560px);max-height:92dvh;overflow:auto}
+.account-details{padding:22px 26px 10px;display:grid;gap:0}
+.account-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:13px 0;border-bottom:1px solid #2d4031}
+.account-detail-row span{font-size:9px;letter-spacing:1.2px;color:#8eaa92;font-weight:800;flex:0 0 42%}
+.account-detail-row strong{font-size:11px;color:#f1f5f1;text-align:right;overflow-wrap:anywhere;max-width:58%}
+.account-password-area{margin:14px 26px 20px;padding:19px;background:#111c14;border:1px solid #304635}
+.account-password-area h3{font-family:var(--display);font-size:25px;margin:0 0 5px}
+.account-password-area>p{font-size:10px;line-height:1.7;color:#a5b1a7}
+.account-password-area label{display:block;margin:13px 0 6px;font-size:10px;color:#dce7dd}
+.account-password-area input{width:100%;padding:12px;background:#080e0a;border:1px solid #3b513e;color:#fff}
+.account-password-area .save-profile{width:100%;justify-content:center}
+#accountPasswordMessage{font-size:11px;color:#b8d6bb;min-height:16px}
+.account-signout{margin:0 26px 24px;padding:11px 15px;background:transparent;border:1px solid #8b4848;color:#f0b5b5;font-size:10px;font-weight:800;cursor:pointer}
+@media(max-width:580px){.account-details{padding:18px 18px 8px}.account-detail-row{flex-direction:column;gap:6px}.account-detail-row strong{text-align:left;max-width:100%}.account-password-area{margin:12px 18px 18px}.account-signout{margin-left:18px}}
