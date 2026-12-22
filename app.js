@@ -680,7 +680,7 @@ async function abrirEdicaoInline(section){
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- section.prepend(bar);
+ document.body.appendChild(bar);
  bar.querySelectorAll('[data-photo-controls]').forEach(group=>{
   const target=targets.find(t=>t.key===group.dataset.photoControls);if(!target)return;
   const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
