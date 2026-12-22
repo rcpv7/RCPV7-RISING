@@ -9,7 +9,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const modal = document.getElementById('loginModal');
 const message = document.getElementById('authMessage');
 const botaoEntrar = document.getElementById('openLogin');
-const settingsTab = document.getElementById('settingsTab');
 const accountAvatar = document.getElementById('accountAvatar');
 const accountAvatarImage = document.getElementById('accountAvatarImage');
 const accountAvatarInitial = document.getElementById('accountAvatarInitial');
@@ -24,7 +23,7 @@ document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 function atualizarAtalhoJogador(session) {
   const logged = Boolean(session?.user);
   if (accountAvatar) accountAvatar.hidden = !logged;
-  if (botaoEntrar) botaoEntrar.hidden = logged;
+  if (botaoEntrar) botaoEntrar.hidden = false;
   if (!logged) return;
   const user = session.user;
   const meta = user.user_metadata || {};
@@ -38,11 +37,10 @@ function atualizarAtalhoJogador(session) {
 }
 async function atualizarEstadoLogin() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (botaoEntrar) botaoEntrar.textContent = 'Entrar';
+  if (botaoEntrar) botaoEntrar.textContent = '⚙ Configurações';
   atualizarAtalhoJogador(session);
 }
 
-settingsTab?.addEventListener('click', () => botaoEntrar?.click());
 accountAvatar?.addEventListener('click', async () => {
   try { await window.abrirPerfilRCPV(); }
   catch (error) { console.error('Não foi possível abrir o perfil:', error); }
@@ -66,7 +64,7 @@ botaoEntrar?.addEventListener('click', async () => {
   } else {
     form.hidden = false;
     dica.hidden = false;
-    titulo.textContent = 'Entrar na RCPV 7 Rising';
+    titulo.textContent = 'Acesse sua conta';
     botaoSair.hidden = true;
   }
 });
@@ -103,16 +101,8 @@ async function auth(mode) {
       : 'Login realizado!';
 
   if (!result.error && mode === 'signin') {
-    atualizarEstadoLogin();
-
-async function restaurarCartaoJogador() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.user) return;
-  const carregou = await carregarPerfil();
-  if (carregou) atualizarCartaoJogador(session.user.user_metadata || {});
-}
-restaurarCartaoJogador();
-
+    await atualizarEstadoLogin();
+    await restaurarCartaoJogador();
   }
 }
 
@@ -137,8 +127,12 @@ document.getElementById('githubLogin').addEventListener('click', async () => {
 });
 
 supabase.auth.onAuthStateChange((_event, session) => {
-  if (botaoEntrar) {
-    botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+  atualizarAtalhoJogador(session);
+  if (session?.user) {
+    setTimeout(() => restaurarCartaoJogador(), 0);
+  } else {
+    if (playerProfileCard) playerProfileCard.hidden = true;
+    if (botaoCriarPerfil) botaoCriarPerfil.hidden = false;
   }
 });
 
@@ -238,9 +232,20 @@ async function carregarPerfil() {
 
   mostrarImagem();
   atualizarCartaoJogador(perfil);
+  atualizarAtalhoJogador({ user });
   mensagem.textContent = '';
 
   return true;
+}
+
+async function restaurarCartaoJogador() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return;
+  const carregou = await carregarPerfil();
+  if (carregou) {
+    atualizarCartaoJogador(session.user.user_metadata || {});
+    atualizarAtalhoJogador(session);
+  }
 }
 
 window.abrirPerfilRCPV = async function() {
@@ -370,6 +375,7 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
   }
 
   atualizarCartaoJogador(perfil);
+  atualizarAtalhoJogador({ user: { ...user, user_metadata: perfil } });
   mensagem.textContent = 'Perfil salvo com sucesso!';
   perfilModal.classList.remove('show');
   perfilModal.setAttribute('aria-hidden', 'true');
