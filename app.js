@@ -495,4 +495,78 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
   document.body.classList.remove('perfil-aberto');
 });
 
+ 
+// PAINEL ADMINISTRATIVO — cargos validados no Supabase
+let papelAdministrativo = null;
+let painelAdminModal = null;
+function prepararPainelAdmin(){
+  const menu=document.getElementById('accountMenu');
+  if(!menu||document.getElementById('openAdminPanel'))return;
+  const divider=document.createElement('div');divider.className='account-menu-divider';divider.id='adminMenuDivider';divider.hidden=true;
+  const button=document.createElement('button');button.type='button';button.id='openAdminPanel';button.textContent='Painel administrativo';button.hidden=true;
+  menu.append(divider,button);button.addEventListener('click',async()=>{menu.hidden=true;await abrirPainelAdmin();});
+}
+function prepararJanelaAdmin(){
+  if(painelAdminModal)return;
+  const style=document.createElement('style');
+  style.textContent=`.admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;padding:14px;background:#020503ed;backdrop-filter:blur(10px)}.admin-modal.show{display:flex}.admin-dialog{width:min(100%,720px);max-height:94dvh;overflow:auto;background:#101812;border:1px solid #48644c;padding:22px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.admin-head h2{font-family:var(--display);font-size:36px;margin:0}.admin-sub{font-size:11px;line-height:1.7;color:#a5b1a7}.admin-role{display:inline-block;padding:7px 10px;border:1px solid #55785a;color:#a5d2aa;font-size:9px;font-weight:900;letter-spacing:1px}.admin-list{width:100%;border-collapse:collapse;margin:16px 0}.admin-list th,.admin-list td{padding:11px 8px;border-bottom:1px solid #2d4031;text-align:left;font-size:10px;overflow-wrap:anywhere}.admin-list th{color:#8fc197;font-size:8px;letter-spacing:1px}.admin-form{padding:16px;background:#0b130d;border:1px solid #304635;margin-top:16px}.admin-form label{display:block;margin:10px 0 6px;color:#c4d0c6;font-size:10px}.admin-form input{width:100%;padding:11px;background:#080e0a;border:1px solid #3b513e;color:#fff}.admin-form button,.admin-remove{padding:9px 12px;background:#263b2b;border:1px solid #54765a;color:#fff;font-size:10px;font-weight:800}.admin-remove{background:#351b1d;border-color:#8b4848}.admin-status{min-height:18px;color:#d9b76b;font-size:10px;line-height:1.6}.admin-close{width:38px;height:38px;background:#1e2d22;border:1px solid #4b654f;color:white;font-size:24px}`;
+  document.head.appendChild(style);
+  const modal=document.createElement('div');modal.className='admin-modal';modal.id='adminPanelModal';
+  modal.innerHTML=`<section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle"><div class="admin-head"><div><p class="eyebrow">RCPV 7 RISING / CONTROLE DE ACESSO</p><h2 id="adminPanelTitle">Painel administrativo</h2></div><button class="admin-close" id="closeAdminPanel" type="button" aria-label="Fechar">×</button></div><p class="admin-sub">Área restrita. As permissões são conferidas pelo Supabase.</p><span class="admin-role" id="adminCurrentRole">VERIFICANDO ACESSO...</span><div id="adminListArea"></div><div id="adminFormArea"></div><p class="admin-status" id="adminPanelStatus" role="status"></p></section>`;
+  document.body.appendChild(modal);painelAdminModal=modal;
+  modal.querySelector('#closeAdminPanel').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+}
+async function consultarPapelAdmin(){
+  const {data:{user},error:userError}=await supabase.auth.getUser();
+  if(userError||!user)return null;
+  const {data,error}=await supabase.rpc('current_admin_role');
+  if(error){console.error('Falha ao verificar cargo administrativo:',error);return null;}
+  return data==='owner'||data==='admin'?data:null;
+}
+async function atualizarAcessoAdmin(){
+  prepararPainelAdmin();
+  papelAdministrativo=await consultarPapelAdmin();
+  const button=document.getElementById('openAdminPanel'),divider=document.getElementById('adminMenuDivider');
+  if(button)button.hidden=!papelAdministrativo;
+  if(divider)divider.hidden=!papelAdministrativo;
+  return papelAdministrativo;
+}
+async function carregarListaAdmins(){
+  const area=document.getElementById('adminListArea');if(!area)return;
+  area.textContent='Carregando administradores...';
+  const {data,error}=await supabase.from('admins').select('user_id,email,role,created_at').order('created_at',{ascending:true});
+  if(error){area.textContent='Não foi possível carregar: '+error.message;return;}
+  const escapeHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  area.innerHTML=`<table class="admin-list"><thead><tr><th>CONTA</th><th>CARGO</th><th>AÇÃO</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${escapeHtml(x.email)}</td><td>${x.role==='owner'?'OWNER':'ADMIN'}</td><td>${x.role==='admin'&&papelAdministrativo==='owner'?'<button class="admin-remove" type="button" data-remove-admin="'+x.user_id+'">Remover</button>':'—'}</td></tr>`).join('')||'<tr><td colspan="3">Nenhum administrador cadastrado.</td></tr>'}</tbody></table>`;
+  area.querySelectorAll('[data-remove-admin]').forEach(button=>button.addEventListener('click',async()=>{
+    if(papelAdministrativo!=='owner'||!confirm('Remover este administrador?'))return;
+    const {error:err}=await supabase.from('admins').delete().eq('user_id',button.dataset.removeAdmin).eq('role','admin');
+    document.getElementById('adminPanelStatus').textContent=err?'Erro ao remover: '+err.message:'Administrador removido.';
+    if(!err)await carregarListaAdmins();
+  }));
+}
+async function abrirPainelAdmin(){
+  prepararJanelaAdmin();painelAdminModal.classList.add('show');
+  const status=document.getElementById('adminPanelStatus');status.textContent='Validando permissões...';
+  const role=await atualizarAcessoAdmin();
+  if(!role){status.textContent='Acesso negado.';painelAdminModal.classList.remove('show');return;}
+  document.getElementById('adminCurrentRole').textContent=role==='owner'?'OWNER / DONO DO CAMPEONATO':'ADMINISTRADOR';
+  const formArea=document.getElementById('adminFormArea');
+  formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><button type="submit">Conceder acesso de admin</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
+  if(role==='owner')document.getElementById('addAdminForm').addEventListener('submit',async event=>{
+    event.preventDefault();const id=document.getElementById('newAdminId').value.trim(),email=document.getElementById('newAdminEmail').value.trim();
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){status.textContent='Informe um UUID válido.';return;}
+    status.textContent='Adicionando administrador...';
+    const {error}=await supabase.from('admins').upsert({user_id:id,email,role:'admin'},{onConflict:'user_id'});
+    status.textContent=error?'Não foi possível adicionar: '+error.message:'Administrador adicionado com sucesso.';
+    if(!error){event.target.reset();await carregarListaAdmins();}
+  });
+  status.textContent='';await carregarListaAdmins();
+}
+prepararPainelAdmin();
+supabase.auth.onAuthStateChange(()=>{setTimeout(()=>atualizarAcessoAdmin(),0);});
+atualizarAcessoAdmin();
+
+
 mostrarImagem();
