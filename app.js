@@ -81,6 +81,15 @@ async function auth(mode) {
 
   if (!result.error && mode === 'signin') {
     atualizarEstadoLogin();
+
+async function restaurarCartaoJogador() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) return;
+  const carregou = await carregarPerfil();
+  if (carregou) atualizarCartaoJogador(session.user.user_metadata || {});
+}
+restaurarCartaoJogador();
+
   }
 }
 
