@@ -231,31 +231,50 @@ async function carregarPerfil() {
 }
 
 window.abrirPerfilRCPV = async function() {
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) {
-    modal.classList.add('show');
-    message.textContent = 'Faça login para acessar seu perfil.';
+  const { data: { session }, error: erroSessao } = await supabase.auth.getSession();
+  if (erroSessao) throw erroSessao;
+  if (!session?.user) {
+    if (modal) modal.classList.add('show');
+    if (message) message.textContent = 'Faça login para acessar seu perfil.';
     return;
   }
-
   const carregou = await carregarPerfil();
-
-  if (carregou) {
-    const escolha = obter('modoEscolha');
-    const area = obter('areaPersonalizacao');
-    if (escolha) escolha.hidden = false;
-    if (area) area.hidden = true;
-    perfilModal.classList.add('show');
-    document.body.classList.add('perfil-aberto');
+  if (!carregou) {
+    if (modal) modal.classList.add('show');
+    if (message) message.textContent = 'Sua sessão expirou. Entre novamente para acessar seu perfil.';
+    return;
   }
+  if (!perfilModal) throw new Error('Janela do perfil não encontrada.');
+  if (modoEscolha) modoEscolha.hidden = false;
+  if (areaPersonalizacao) areaPersonalizacao.hidden = true;
+  perfilModal.classList.add('show');
+  perfilModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('perfil-aberto');
 };
 
-document.getElementById('abrirMeuPerfil')
-  ?.addEventListener('click', window.abrirPerfilRCPV);
+// Delegação do clique: mantém o botão funcional mesmo após atualizações da interface.
+document.addEventListener('click', async event => {
+  const botaoPerfil = event.target.closest('#abrirMeuPerfil');
+  if (!botaoPerfil) return;
+  event.preventDefault();
+  botaoPerfil.disabled = true;
+  try {
+    await window.abrirPerfilRCPV();
+  } catch (erro) {
+    console.error('Falha ao abrir perfil:', erro);
+    if (mensagem) mensagem.textContent = 'Não foi possível abrir o perfil. Atualize a página e tente novamente.';
+    if (modal) {
+      modal.classList.add('show');
+      if (message) message.textContent = 'Entre novamente na sua conta para acessar seu perfil.';
+    }
+  } finally {
+    botaoPerfil.disabled = false;
+  }
+});
 
 document.getElementById('fecharPerfil')?.addEventListener('click', () => {
   perfilModal.classList.remove('show');
+  perfilModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('perfil-aberto');
 });
 perfilModal?.addEventListener('click', event => {
