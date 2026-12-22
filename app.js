@@ -100,24 +100,51 @@ document.querySelector('[data-account-action="profile"]')?.addEventListener('cli
   try { await window.abrirPerfilRCPV(); }
   catch (error) { console.error('Não foi possível abrir o perfil:', error); }
 });
-document.querySelector('[data-account-action="settings"]')?.addEventListener('click', async () => {
-  if (accountMenu) accountMenu.hidden = true;
+const accountModal = document.getElementById('accountManagementModal');
+const formatarDataConta = value => value ? new Date(value).toLocaleString('pt-BR',{dateStyle:'medium',timeStyle:'short'}) : 'Não disponível';
+async function abrirGerenciamentoConta() {
   const { data: { session } } = await supabase.auth.getSession();
-  const form = document.getElementById('authForm');
-  const titulo = document.querySelector('#loginModal .dialog h2');
-  const dica = document.querySelector('.hint');
-  modal.classList.add('show');
-  if (session) {
-    form.hidden = true; dica.hidden = true;
-    titulo.textContent = 'Configurações da conta';
-    message.textContent = 'Conta conectada: ' + (session.user.email || 'usuário GitHub') + '.';
-    botaoSair.hidden = false;
-  } else {
-    form.hidden = false; dica.hidden = false;
-    titulo.textContent = 'Acesse sua conta';
-    message.textContent = 'Entre com GitHub ou e-mail para acessar sua conta.';
-    botaoSair.hidden = true;
+  if (!session?.user) {
+    accountModal?.classList.remove('show');
+    modal?.classList.add('show');
+    document.querySelector('#loginModal .dialog h2').textContent = 'Acesse sua conta';
+    message.textContent = 'Entre com GitHub ou e-mail para consultar o gerenciamento da conta.';
+    return;
   }
+  const user = session.user;
+  const providers = [...new Set([...(user.app_metadata?.providers || []), ...(user.identities || []).map(identity => identity.provider)].filter(Boolean))];
+  const providerNames = providers.map(provider => provider === 'github' ? 'GitHub' : provider === 'email' ? 'E-mail e senha' : provider).join(' + ') || 'Login conectado';
+  document.getElementById('accountLoginProvider').textContent = providerNames;
+  document.getElementById('accountLoginEmail').textContent = user.email || 'O provedor não disponibilizou um e-mail';
+  document.getElementById('accountLoginId').textContent = user.id;
+  document.getElementById('accountCreatedAt').textContent = formatarDataConta(user.created_at);
+  document.getElementById('accountLastSignIn').textContent = formatarDataConta(user.last_sign_in_at);
+  document.getElementById('accountPasswordMessage').textContent = '';
+  document.getElementById('accountPasswordForm').reset();
+  accountModal?.classList.add('show');
+}
+document.querySelector('[data-account-action="account"]')?.addEventListener('click', async () => {
+  if (accountMenu) accountMenu.hidden = true;
+  await abrirGerenciamentoConta();
+});
+document.getElementById('closeAccountManagement')?.addEventListener('click', () => accountModal?.classList.remove('show'));
+accountModal?.addEventListener('click', event => { if (event.target === accountModal) accountModal.classList.remove('show'); });
+document.getElementById('accountPasswordForm')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const password = document.getElementById('newAccountPassword').value;
+  const confirmation = document.getElementById('confirmAccountPassword').value;
+  const status = document.getElementById('accountPasswordMessage');
+  if (password.length < 6) { status.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  if (password !== confirmation) { status.textContent = 'As senhas não coincidem.'; return; }
+  status.textContent = 'Atualizando senha...';
+  const { error } = await supabase.auth.updateUser({ password });
+  status.textContent = error ? 'Não foi possível atualizar: ' + error.message : 'Senha atualizada com sucesso.';
+  if (!error) event.target.reset();
+});
+document.getElementById('accountSignOut')?.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) { document.getElementById('accountPasswordMessage').textContent = error.message; return; }
+  location.reload();
 });
 function abrirPaginaAtual() {
   const page = location.hash.replace('#','') || 'inicio';
