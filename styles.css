@@ -40,3 +40,15 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 #cropZoom{flex:1;accent-color:var(--green)}.crop-actions{display:flex;gap:10px;margin-top:16px}.crop-actions button{flex:1;padding:13px;border:1px solid #49624c;background:#1a2b1e;color:white;font-size:10px;font-weight:800}.crop-actions #cropConfirm{background:var(--red);border-color:var(--red)}
 
 .avatar-maker-intro{color:#aab6ac;font-size:12px;line-height:1.7;margin:12px 0}.avatar-maker-frame{display:block;width:100%;height:1180px;border:1px solid #304635;border-radius:16px;background:#080d0a}.avatar-maker-credit{font-size:10px;color:#87968b;margin:8px 0 0}@media(max-width:700px){.avatar-maker-frame{height:1320px}}
+
+
+/* Perfil simplificado: somente foto da galeria */
+.profile-photo-section{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:28px 26px 22px}
+.profile-photo-section .avatar-preview{width:210px;height:250px;max-width:100%;margin:0 auto;border-radius:8px;background:linear-gradient(145deg,#1b2b1e,#0a100c);border:1px solid #49624c;overflow:hidden;display:grid;place-items:center}
+.profile-photo-section .preview-copy h3{font-family:var(--display);font-size:30px;margin:9px 0}
+.profile-photo-section .preview-copy p{font-size:11px;color:#a5b1a7;line-height:1.7;max-width:340px}
+.photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#aab9ad;text-align:center;padding:18px}
+.photo-placeholder span{width:54px;height:54px;display:grid;place-items:center;border:1px dashed #66836a;border-radius:50%;font-size:30px;color:var(--green)}
+.photo-placeholder b{font-size:10px;letter-spacing:2px}
+.photo-placeholder small{font-size:9px;color:#849488;line-height:1.5}
+@media(max-width:680px){.profile-photo-section{grid-template-columns:1fr;gap:14px;text-align:center;padding:20px 18px}.profile-photo-section .avatar-preview{width:190px;height:225px}.profile-photo-section .preview-copy p{margin:8px auto}.profile-photo-section .upload-photo{justify-content:center}}
