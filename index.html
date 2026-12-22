@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 <header class="site-header">
@@ -24,8 +24,13 @@
       <button type="button" data-page-link="noticias">Notícias</button>
       <button type="button" data-page-link="comunidade">Comunidade</button>
       <button type="button" data-page-link="hall">Hall da Fama</button>
+      <button type="button" data-page-link="funcionamento">Como funciona o campeonato</button>
+      <button type="button" data-page-link="organizacao">Dono e moderação</button>
+      <button type="button" data-page-link="participantes">Participantes e equipes</button>
+      <button type="button" data-page-link="depoimentos">Depoimentos</button>
+      <button type="button" data-page-link="confianca">Organização e transparência</button>
       <div class="account-menu-divider"></div>
-      <button type="button" data-account-action="profile">Editar perfil do jogador</button>
+      <button type="button" data-account-action="profile">Editar meu personagem</button>
       <button type="button" data-account-action="settings">⚙ Configurações da conta</button>
     </div>
   </div>
@@ -47,7 +52,7 @@
   <div class="hero-index">RCPV <b>7</b> / 2026</div>
 </section>
 
-<section class="home-intro app-page" data-page="inicio" aria-label="Conheça o campeonato">
+<section class="home-intro app-page" id="apresentacao" data-page="apresentacao" hidden aria-label="Conheça o campeonato">
   <div class="home-section-heading"><p class="eyebrow">CONHEÇA A RCPV 7 RISING</p><h2>MAIS QUE UM CAMPEONATO.<br><span>UMA COMUNIDADE.</span></h2><p>Um espaço para competir, evoluir e construir uma história dentro do eFootball.</p></div>
   <div class="home-trust-grid">
     <article class="home-info-card"><span class="info-icon">◷</span><small>TRAJETÓRIA</small><h3>Uma história em construção</h3><p>Espaço para apresentar desde quando a organização existe e os marcos de cada temporada.</p><b class="info-placeholder">TEMPO DE HISTÓRIA A INFORMAR</b></article>
@@ -55,7 +60,7 @@
     <article class="home-info-card"><span class="info-icon">♧</span><small>COMUNIDADE</small><h3>Jogadores em primeiro lugar</h3><p>Uma área para apresentar os participantes, equipes e a comunidade que faz o campeonato acontecer.</p><b class="info-placeholder">PARTICIPANTES E EQUIPES</b></article>
   </div>
 </section>
-<section class="home-how app-page" data-page="inicio">
+<section class="home-how app-page" id="funcionamento" data-page="funcionamento" hidden>
   <div class="home-section-heading compact"><p class="eyebrow">ENTENDA A COMPETIÇÃO</p><h2>COMO <span>FUNCIONA?</span></h2><p>As etapas do campeonato serão explicadas aqui com clareza, para todo participante saber como entrar em campo.</p></div>
   <div class="how-grid">
     <article><span>01</span><h3>Inscrição e participação</h3><p>Quem pode participar, como garantir uma vaga e como confirmar a equipe.</p><small>INFORMAÇÕES A DEFINIR</small></article>
@@ -64,7 +69,7 @@
     <article><span>04</span><h3>Regras e moderação</h3><p>Critérios de pontuação, conduta, atrasos, penalidades e análise de ocorrências.</p><small>INFORMAÇÕES A DEFINIR</small></article>
   </div>
 </section>
-<section class="home-people app-page" data-page="inicio">
+<section class="home-people app-page" id="organizacao" data-page="organizacao" hidden>
   <div class="home-section-heading compact"><p class="eyebrow">QUEM FAZ ACONTECER</p><h2>DIREÇÃO <span>& MODERAÇÃO.</span></h2><p>Conheça as pessoas responsáveis pela organização e pelo bom andamento da competição.</p></div>
   <div class="people-grid">
     <article class="person-card"><div class="person-photo-placeholder">＋</div><div><small>FUNDADOR / DONO</small><h3>Nome do responsável</h3><p>Apresentação do responsável pelo RCPV 7 Rising.</p><span>FOTO E BIOGRAFIA A ADICIONAR</span></div></article>
@@ -72,11 +77,11 @@
     <article class="person-card"><div class="person-photo-placeholder">＋</div><div><small>MODERAÇÃO</small><h3>Moderador(a)</h3><p>Responsável por auxiliar os participantes e acompanhar a competição.</p><span>FOTO E BIOGRAFIA A ADICIONAR</span></div></article>
   </div>
 </section>
-<section class="home-participants app-page" data-page="inicio">
+<section class="home-participants app-page" id="participantes" data-page="participantes" hidden>
   <div class="home-section-heading compact"><p class="eyebrow">NOSSA COMUNIDADE</p><h2>PARTICIPANTES <span>& EQUIPES.</span></h2><p>Um espaço para destacar os jogadores, suas equipes e os integrantes de cada temporada.</p></div>
   <div class="participants-placeholder"><span>♧</span><div><h3>OS PARTICIPANTES DO RCPV 7 RISING</h3><p>A lista de jogadores e equipes será exibida aqui quando os dados forem definidos.</p></div><b>ELENCO DA TEMPORADA</b></div>
 </section>
-<section class="home-testimonials app-page" data-page="inicio">
+<section class="home-testimonials app-page" id="depoimentos" data-page="depoimentos" hidden>
   <div class="home-section-heading compact"><p class="eyebrow">QUEM VIVE O CAMPEONATO</p><h2>PALAVRAS DE <span>QUEM PARTICIPA.</span></h2><p>Depoimentos reais de jogadores sobre a organização, a experiência e a comunidade.</p></div>
   <div class="testimonial-grid">
     <article class="testimonial-card"><div class="testimonial-photo-placeholder">FOTO DO PARTICIPANTE</div><div class="testimonial-copy"><span>DEPOIMENTO • PARTICIPANTE</span><blockquote>“Espaço reservado para o depoimento de um jogador sobre sua experiência no campeonato.”</blockquote><b>Nome do participante</b><small>Equipe / temporada</small></div></article>
@@ -85,7 +90,7 @@
   </div>
   <p class="testimonials-note">Os espaços serão preenchidos com fotos e depoimentos autorizados por cada participante.</p>
 </section>
-<section class="home-commitment app-page" data-page="inicio"><p class="eyebrow">COMPROMISSO COM A COMUNIDADE</p><h2>TRANSPARÊNCIA EM<br><span>CADA TEMPORADA.</span></h2><p>Regras acessíveis, informações atualizadas e canais claros para os participantes acompanharem a competição.</p><div class="commitment-points"><span>REGRAS CLARAS</span><span>CALENDÁRIO ORGANIZADO</span><span>ACOMPANHAMENTO</span><span>COMUNIDADE RESPEITADA</span></div></section>
+<section class="home-commitment app-page" id="confianca" data-page="confianca" hidden><p class="eyebrow">COMPROMISSO COM A COMUNIDADE</p><h2>TRANSPARÊNCIA EM<br><span>CADA TEMPORADA.</span></h2><p>Regras acessíveis, informações atualizadas e canais claros para os participantes acompanharem a competição.</p><div class="commitment-points"><span>REGRAS CLARAS</span><span>CALENDÁRIO ORGANIZADO</span><span>ACOMPANHAMENTO</span><span>COMUNIDADE RESPEITADA</span></div></section>
 <section class="section-block app-page" id="campeonatos" data-page="campeonatos" hidden>
   <div class="section-heading"><div><p class="eyebrow">DISPUTE • CONQUISTE • EVOLUA</p><h2>CAMPEONATOS <span>EM DESTAQUE</span></h2></div><span class="section-count">01 / COMPETIÇÕES</span></div>
   <div class="competition-grid">
@@ -108,5 +113,5 @@
   <div class="profile-fields"><div class="field-pair"><label for="nomePerfil">Nome do jogador<input id="nomePerfil" placeholder="Seu nome"></label><label for="apelidoPerfil">Apelido no jogo<input id="apelidoPerfil" placeholder="Seu apelido"></label></div><div class="field-pair"><label for="paisPerfil">País<input id="paisPerfil" placeholder="Ex.: Brasil"></label><label for="equipePerfil">Equipe<input id="equipePerfil" placeholder="Sua equipe"></label></div><label for="bioPerfil">Biografia<textarea id="bioPerfil" placeholder="Conte um pouco sobre você"></textarea></label><button type="button" id="salvarPerfil" class="save-profile">Salvar perfil <b>↗</b></button><p id="mensagemPerfil" role="status"></p></div>
 </div></div>
 <div class="crop-modal" id="cropModal" aria-hidden="true"><div class="crop-dialog"><div class="crop-head"><div><p class="eyebrow">AJUSTE SUA FOTO</p><h3>Enquadrar imagem</h3></div><button type="button" id="cropCancel" class="close" aria-label="Cancelar">×</button></div><p class="crop-help">Arraste a foto para posicionar. Use o zoom para aproximar ou afastar.</p><canvas id="cropCanvas" width="600" height="750"></canvas><label class="crop-zoom-label" for="cropZoom">ZOOM <input id="cropZoom" type="range" min="1" max="3" step=".01" value="1"></label><div class="crop-actions"><button type="button" id="cropReset">Reiniciar</button><button type="button" id="cropConfirm">Usar esta foto</button></div></div></div>
-<script type="module" src="app.js?v=27"></script>
+<script type="module" src="app.js?v=28"></script>
 </body></html>
