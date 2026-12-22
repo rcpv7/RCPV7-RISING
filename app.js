@@ -556,7 +556,7 @@ async function abrirPainelAdmin(){
   formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><button type="submit">Conceder acesso de admin</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
   if(role==='owner')document.getElementById('addAdminForm').addEventListener('submit',async event=>{
     event.preventDefault();const id=document.getElementById('newAdminId').value.trim(),email=document.getElementById('newAdminEmail').value.trim();
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){status.textContent='Informe um UUID válido.';return;}
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){status.textContent='Informe um UUID válido.';return;}const {data:{user:loggedUser}}=await supabase.auth.getUser();if(id===loggedUser?.id){status.textContent='Sua conta owner não pode ser alterada por este formulário.';return;}
     status.textContent='Adicionando administrador...';
     const {error}=await supabase.from('admins').upsert({user_id:id,email,role:'admin'},{onConflict:'user_id'});
     status.textContent=error?'Não foi possível adicionar: '+error.message:'Administrador adicionado com sucesso.';
