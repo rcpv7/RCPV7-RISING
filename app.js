@@ -146,59 +146,31 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function desenharAvatar() {
   if (!preview) return;
   const c = avatarConfig, back = avatarView === 'costas';
-  const skin = c.pele || '#d9a17d';
-  const hair = c.corCabelo || '#171717';
-  const shirt = c.corCamisa || c.blusa || '#e33e43';
-  const shorts = c.short || '#202a35';
-  const socks = c.meiao || '#f4f4ed';
-  const boots = c.chuteira || '#171717';
-  const eyes = c.olhos || '#29201c';
-  const num = esc(c.numero || '7');
-  const name = esc((c.nomeCamisa || 'RISING').toUpperCase().slice(0,12));
-  const bodyWidth = c.corpo === 'forte' ? 1.09 : c.corpo === 'magro' ? .92 : 1;
-  const heightScale = c.corpo === 'alto' ? 1.035 : 1;
-  const hairBack = c.cabelo === 'careca' ? '' :
-    c.cabelo === 'cacheado' || c.cabelo === 'crespo'
-    ? '<path d="M116 112 Q103 75 120 57 Q119 31 143 43 Q158 17 177 40 Q205 24 214 58 Q232 78 204 117 L195 78 Q160 56 126 80Z" fill="' + hair + '"/>'
-    : c.cabelo === 'moicano'
-    ? '<path d="M121 112 Q119 71 140 61 Q144 18 162 23 Q181 14 187 62 Q207 69 199 112 L190 82 Q160 65 130 84Z" fill="' + hair + '"/>'
-    : c.cabelo === 'longo'
-    ? '<path d="M113 111 Q105 48 160 39 Q215 48 207 111 L220 205 L198 210 L194 83 Q160 60 126 83 L122 210 L100 205Z" fill="' + hair + '"/>'
-    : '<path d="M113 111 Q105 47 160 39 Q215 47 207 111 L194 83 Q160 61 126 83Z" fill="' + hair + '"/>';
+  const skin = c.pele || '#d9a17d', hair = c.corCabelo || '#171717';
+  const shirt = c.corCamisa || c.blusa || '#e33e43', shorts = c.short || '#202a35';
+  const socks = c.meiao || '#f4f4ed', boots = c.chuteira || '#171717';
+  const num = esc(c.numero || '7'), name = esc((c.nomeCamisa || 'RISING').toUpperCase().slice(0,12));
+  const wide = c.corpo === 'forte' ? 1.08 : c.corpo === 'magro' ? .94 : 1;
+  const hairShape = c.cabelo === 'careca' ? '' : (c.cabelo === 'cacheado' || c.cabelo === 'crespo')
+    ? '<path d="M116 116 Q104 76 122 53 Q137 27 160 42 Q186 23 204 52 Q222 80 204 119 L193 83 Q160 61 128 84Z" fill="'+hair+'"/><g fill="'+hair+'"><circle cx="122" cy="62" r="10"/><circle cx="140" cy="46" r="10"/><circle cx="162" cy="40" r="10"/><circle cx="184" cy="43" r="10"/><circle cx="202" cy="59" r="10"/></g>'
+    : c.cabelo === 'moicano' ? '<path d="M120 116 Q117 75 139 60 L151 24 Q161 10 171 25 L185 61 Q205 72 200 116 L188 83 Q160 65 131 84Z" fill="'+hair+'"/>'
+    : c.cabelo === 'longo' ? '<path d="M112 116 Q103 51 143 38 Q183 24 207 60 Q218 86 207 124 L216 218 L194 222 L190 90 Q160 62 130 90 L126 222 L102 218Z" fill="'+hair+'"/>'
+    : '<path d="M114 116 Q105 55 143 39 Q182 24 205 57 Q218 82 207 116 L194 84 Q160 61 128 85Z" fill="'+hair+'"/>';
   let beard = '';
-  if (!back) {
-    if (c.barba === 'sombra') beard = '<path d="M119 132 Q160 158 201 132 L192 165 Q160 181 128 165Z" fill="' + hair + '" opacity=".35"/>';
-    if (c.barba === 'bigode') beard = '<path d="M139 126 Q150 117 160 126 Q171 117 181 126 Q176 139 160 135 Q144 139 139 126Z" fill="' + hair + '"/>';
-    if (c.barba === 'cavanhaque') beard = '<path d="M139 126 Q150 117 160 126 Q171 117 181 126 Q176 139 160 135 Q144 139 139 126Z M143 143 Q160 153 177 143 L171 170 Q160 179 149 170Z" fill="' + hair + '"/>';
-    if (['barba-curta','barba-cheia','barba-longa'].includes(c.barba)) beard = '<path d="M116 120 Q124 153 143 158 Q160 168 177 158 Q196 151 204 120 L198 157 Q185 184 160 187 Q135 184 122 157Z" fill="' + hair + '"/>' + (c.barba === 'barba-longa' ? '<path d="M130 158 Q160 181 190 158 L180 198 Q160 216 140 198Z" fill="' + hair + '"/>' : '');
-  }
-  const pattern = c.detalhe === 'listras'
-    ? '<path d="M127 203 L141 198 L151 376 L136 376Z M209 203 L195 198 L185 376 L200 376Z" fill="#fff" opacity=".2"/>'
-    : c.detalhe === 'faixa' ? '<path d="M157 190 H173 L178 376 H152Z" fill="#fff" opacity=".23"/>'
-    : c.detalhe === 'diagonal' ? '<path d="M91 230 L112 201 L239 344 L218 365Z" fill="#fff" opacity=".2"/>'
-    : c.detalhe === 'mangas' ? '<path d="M76 226 L116 192 L133 224 L94 252Z M244 226 L204 192 L187 224 L226 252Z" fill="#fff" opacity=".32"/>'
-    : '';
-  const accessories = c.acessorio === 'corrente'
-    ? '<path d="M137 187 Q160 225 183 187" fill="none" stroke="#e8c66d" stroke-width="4"/>'
-    : c.acessorio === 'brinco' ? '<circle cx="207" cy="126" r="5" fill="#e8c66d"/>'
-    : c.acessorio === 'munhequeira' ? '<path d="M51 337 L79 344 M241 344 L269 337" stroke="#f3f1e8" stroke-width="12"/>'
-    : c.acessorio === 'faixa' ? '<path d="M113 68 Q160 45 207 68" stroke="#e33e43" stroke-width="10" fill="none"/>'
-    : c.acessorio === 'tatuagem' ? '<g fill="none" stroke="#26332b" stroke-width="4"><path d="M245 274 l-13 14 13 14 -13 14 13 14"/></g>'
-    : c.acessorio === 'oculos' ? '<g fill="none" stroke="#171717" stroke-width="5"><rect x="121" y="105" width="31" height="21" rx="7"/><rect x="168" y="105" width="31" height="21" rx="7"/><path d="M152 112 H168"/></g>' : '';
-  const face = back
-    ? '<ellipse cx="160" cy="112" rx="48" ry="59" fill="url(#skin)"/>'
-    : '<ellipse cx="160" cy="112" rx="48" ry="59" fill="url(#skin)"/><path d="M128 115 Q141 108 151 115 M169 115 Q180 108 192 115" fill="none" stroke="' + hair + '" stroke-width="' + (c.sobrancelha === 'grossa' ? 6 : c.sobrancelha === 'fina' ? 2 : 4) + '" stroke-linecap="round"/><ellipse cx="142" cy="128" rx="4.5" ry="5.5" fill="' + eyes + '"/><ellipse cx="178" cy="128" rx="4.5" ry="5.5" fill="' + eyes + '"/><circle cx="143" cy="126" r="1.5" fill="#fff"/><circle cx="179" cy="126" r="1.5" fill="#fff"/><path d="M160 130 L154 148 Q160 152 166 148" fill="none" stroke="#9a624d" stroke-width="2.5" stroke-linecap="round"/><path d="M149 162 Q160 168 171 162" fill="none" stroke="#82483f" stroke-width="2.8" stroke-linecap="round"/>' + beard;
-  const torso = '<path d="M133 174 L111 188 L83 211 L58 316 L82 328 L112 245 L111 401 Q160 416 209 401 L208 245 L238 328 L262 316 L237 211 L209 188 L187 174Z" fill="url(#jersey)" stroke="#111" stroke-opacity=".35" stroke-width="2"/>' + pattern +
-    '<path d="M137 177 Q160 202 183 177" fill="none" stroke="#e9eee8" stroke-width="7" opacity=".85"/><path d="M112 245 L127 257 M208 245 L193 257" stroke="#fff" stroke-opacity=".2" stroke-width="3"/><path d="M112 400 Q160 410 208 400" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>';
-  const arms = '<path d="M88 215 Q72 252 62 303 L48 351 Q45 369 59 373 Q73 375 81 355 L105 291 L124 238Z M232 215 Q248 252 258 303 L272 351 Q275 369 261 373 Q247 375 239 355 L215 291 L196 238Z" fill="url(#skin)" stroke="#000" stroke-opacity=".13" stroke-width="2"/><path d="M48 351 Q65 358 81 351 L77 378 Q62 385 47 374Z M239 351 Q255 358 272 351 L273 374 Q258 385 243 378Z" fill="url(#skin)"/>';
-  const shortsSvg = '<path d="M111 398 Q160 410 209 398 L218 467 L170 473 L160 446 L150 473 L102 467Z" fill="url(#shorts)" stroke="#090d0a" stroke-opacity=".5" stroke-width="2"/><path d="M160 414 L160 450" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>';
-  const legs = '<path d="M106 463 L151 467 L146 565 L108 565Z M169 467 L214 463 L212 565 L174 565Z" fill="url(#skin)"/><path d="M108 518 L146 518 L144 564 L108 564Z M174 518 L212 518 L212 564 L174 564Z" fill="' + socks + '"/><path d="M105 555 Q126 550 146 559 L152 581 L96 587 Q91 575 105 555Z M174 559 Q194 550 215 555 L224 587 L168 581Z" fill="' + boots + '"/><path d="M100 579 Q125 586 150 578 M170 578 Q195 586 220 579" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>';
-  const jerseyText = back
-    ? '<text x="160" y="270" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" letter-spacing="2" fill="#fff">' + name + '</text><text x="160" y="350" text-anchor="middle" font-family="Arial" font-weight="900" font-size="58" fill="#fff">' + num + '</text>'
-    : '<text x="160" y="318" text-anchor="middle" font-family="Arial" font-weight="900" font-size="49" fill="#fff" stroke="#000" stroke-opacity=".16" stroke-width="1">' + num + '</text><text x="160" y="340" text-anchor="middle" font-family="Arial" font-weight="800" font-size="8" letter-spacing="2" fill="#fff" opacity=".9">RCPV 7 RISING</text>';
-  const defs = '<defs><linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".4" stop-color="' + shirt + '"/><stop offset="1" stop-color="#080b09" stop-opacity=".3"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="' + skin + '"/><stop offset="1" stop-color="#58372b" stop-opacity=".22"/></linearGradient><linearGradient id="shorts" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="' + shorts + '"/></linearGradient><filter id="softShadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
-  const view = '<ellipse cx="160" cy="594" rx="77" ry="9" fill="#000" opacity=".38" filter="url(#softShadow)"/><g transform="translate(0 1) scale(' + bodyWidth + ' 1)">' + legs + arms + '<path d="M145 158 H175 V190 H145Z" fill="url(#skin)"/>' + torso + shortsSvg + face + hairBack + jerseyText + accessories + '</g>';
-  preview.innerHTML = '<svg viewBox="0 0 320 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Avatar de jogador em ' + (back ? 'vista traseira' : 'vista frontal') + '" xmlns="http://www.w3.org/2000/svg">' + defs + '<path d="M160 18 V590" stroke="#fff" opacity=".025" stroke-width="1"/>' + '<g transform="translate(0 0) scale(1 ' + heightScale + ')">' + view + '</g></svg>';
+  if (!back && c.barba === 'sombra') beard = '<path d="M119 134 Q160 159 201 134 L193 168 Q160 184 127 168Z" fill="'+hair+'" opacity=".32"/>';
+  if (!back && c.barba === 'bigode') beard = '<path d="M139 132 Q150 121 160 131 Q170 121 181 132 Q175 145 160 139 Q145 145 139 132Z" fill="'+hair+'"/>';
+  if (!back && c.barba === 'cavanhaque') beard = '<path d="M139 132 Q150 121 160 131 Q170 121 181 132 Q175 145 160 139 Q145 145 139 132Z M143 148 Q160 160 177 148 L171 177 Q160 188 149 177Z" fill="'+hair+'"/>';
+  if (!back && ['barba-curta','barba-cheia','barba-longa'].includes(c.barba)) beard = '<path d="M115 126 Q120 164 142 174 Q160 183 178 174 Q200 163 205 126 L198 164 Q185 194 160 197 Q135 194 122 164Z" fill="'+hair+'"/>' + (c.barba === 'barba-longa' ? '<path d="M130 169 Q160 190 190 169 L180 207 Q160 224 140 207Z" fill="'+hair+'"/>' : '');
+  const face = back ? '<path d="M113 83 Q160 48 207 83 L199 151 Q190 178 160 184 Q130 178 121 151Z" fill="url(#skin)"/>' :
+    '<path d="M114 88 Q119 57 160 55 Q201 57 206 88 L198 145 Q190 176 160 184 Q130 176 122 145Z" fill="url(#skin)" stroke="#59392d" stroke-opacity=".25" stroke-width="2"/><path d="M129 119 Q141 112 152 119 M168 119 Q179 112 191 119" fill="none" stroke="'+hair+'" stroke-width="'+(c.sobrancelha === 'grossa' ? 6 : c.sobrancelha === 'fina' ? 2 : 4)+'" stroke-linecap="round"/><ellipse cx="142" cy="134" rx="4.5" ry="5.5" fill="'+(c.olhos || '#29201c')+'"/><ellipse cx="178" cy="134" rx="4.5" ry="5.5" fill="'+(c.olhos || '#29201c')+'"/><path d="M160 137 L154 153 Q160 157 166 153 M149 168 Q160 174 171 168" fill="none" stroke="#82483f" stroke-width="2.5" stroke-linecap="round"/>' + beard;
+  const jersey = '<path d="M137 188 L112 201 L88 224 L69 286 L104 301 L124 257 L119 408 Q160 420 201 408 L196 257 L216 301 L251 286 L232 224 L208 201 L183 188 Q160 209 137 188Z" fill="url(#jersey)" stroke="#101811" stroke-width="3"/><path d="M137 190 Q160 218 183 190" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>' +
+    (c.detalhe === 'listras' ? '<path d="M132 207 L146 204 L153 390 L139 390Z M214 207 L200 204 L193 390 L207 390Z" fill="#fff" opacity=".2"/>' : c.detalhe === 'faixa' ? '<path d="M153 200 H174 L181 389 H149Z" fill="#fff" opacity=".22"/>' : c.detalhe === 'diagonal' ? '<path d="M91 236 L112 207 L239 350 L217 371Z" fill="#fff" opacity=".2"/>' : '');
+  const arms = '<path d="M92 222 Q76 258 67 307 L54 355 Q50 375 66 381 Q82 384 90 362 L116 291 L132 238Z M228 222 Q244 258 253 307 L266 355 Q270 375 254 381 Q238 384 230 362 L204 291 L188 238Z" fill="url(#skin)" stroke="#34231d" stroke-opacity=".2" stroke-width="2"/><path d="M54 353 Q72 360 90 353 L86 380 Q70 389 54 377Z M266 353 Q248 360 230 353 L234 380 Q250 389 266 377Z" fill="url(#skin)"/>';
+  const lower = '<path d="M119 406 Q160 420 201 406 L216 478 L171 484 L160 453 L149 484 L104 478Z" fill="url(#shorts)" stroke="#101811" stroke-width="3"/><path d="M108 477 L151 481 L146 552 L110 552Z M169 481 L212 477 L210 552 L174 552Z" fill="url(#skin)"/><path d="M110 520 L146 520 L144 555 L109 555Z M174 520 L210 520 L211 555 L174 555Z" fill="'+socks+'"/><path d="M106 548 Q126 542 147 552 L153 575 L96 581 Q91 566 106 548Z M173 552 Q194 542 214 548 L224 581 L167 575Z" fill="'+boots+'"/>';
+  const jerseyText = back ? '<text x="160" y="277" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">'+name+'</text><text x="160" y="356" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">'+num+'</text>' : '<text x="160" y="326" text-anchor="middle" font-size="49" font-weight="900" fill="#fff">'+num+'</text><text x="160" y="350" text-anchor="middle" font-size="8" letter-spacing="2" font-weight="800" fill="#fff">RCPV 7 RISING</text>';
+  const defs = '<defs><linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="'+(c.corCamisa || '#e33e43')+'"/><stop offset="1" stop-color="#080b09" stop-opacity=".3"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="'+(c.pele || '#d9a17d')+'"/><stop offset="1" stop-color="#58372b" stop-opacity=".2"/></linearGradient><linearGradient id="shorts"><stop stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="'+shorts+'"/></linearGradient></defs>';
+  const jewelry = c.acessorio === 'corrente' ? '<path d="M135 194 Q160 231 185 194" fill="none" stroke="#e6c46c" stroke-width="4"/>' : c.acessorio === 'brinco' ? '<circle cx="211" cy="130" r="5" fill="#e6c46c"/>' : c.acessorio === 'oculos' ? '<g fill="none" stroke="#171717" stroke-width="5"><rect x="121" y="111" width="31" height="21" rx="7"/><rect x="168" y="111" width="31" height="21" rx="7"/><path d="M152 118 H168"/></g>' : '';
+  preview.innerHTML = '<svg viewBox="0 0 320 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Avatar de jogador" xmlns="http://www.w3.org/2000/svg">'+defs+'<ellipse cx="160" cy="584" rx="72" ry="8" fill="#000" opacity=".35"/><g transform="translate('+(160-160*wide)+' 0) scale('+wide+' 1)">'+lower+arms+'<path d="M143 170 H177 V204 H143Z" fill="url(#skin)"/>'+jersey+ '<path d="M114 88 Q119 57 160 55 Q201 57 206 88 L198 145 Q190 176 160 184 Q130 176 122 145Z" fill="url(#skin)" opacity="0"/>'+face+hairShape+jerseyText+jewelry+'</g></svg>';
 }
 function mostrarImagem() {
   if (!preview) return;
