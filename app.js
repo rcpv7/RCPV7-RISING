@@ -101,7 +101,7 @@ document.querySelector('[data-account-action="settings"]')?.addEventListener('cl
 });
 function abrirPaginaAtual() {
   const page = location.hash.replace('#','') || 'inicio';
-  const known = ['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall'];
+  const known = ['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
   const selected = known.includes(page) ? page : 'inicio';
   document.querySelectorAll('.app-page').forEach(section => {
     const active = section.dataset.page === selected;
