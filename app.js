@@ -583,6 +583,8 @@ function coletarAlvosCms(){
       el.dataset.cmsImage=key;
       rcpvCmsTargets.push({key,type:'image',element:el,label:sectionKey+' / imagem '+imageIndex,value:el.currentSrc||el.src||''});
     });
+    const backgroundKey='background:'+sectionKey;
+    rcpvCmsTargets.push({key:backgroundKey,type:'background',element:section,label:sectionKey+' / imagem de fundo da página',value:''});
   });
 }
 async function carregarConteudoCms(){
@@ -597,6 +599,7 @@ function aplicarConteudoCms(){
     const value=rcpvCmsData[target.key];
     if(typeof value!=='string'||!value)return;
     if(target.type==='text')target.element.textContent=value;
+    else if(target.type==='background'){target.element.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+value.replace(/["\\]/g,'')+'")';target.element.style.backgroundSize='cover';target.element.style.backgroundPosition='center';}
     else target.element.src=value;
   });
 }
@@ -612,7 +615,7 @@ function renderizarEditorCms(){
     const targets=rcpvCmsTargets.filter(t=>t.key.split(':')[1]===id);
     fields.innerHTML=targets.length?targets.map((t,i)=>t.type==='text'
       ?'<label class="cms-field"><span>'+escapeCmsHtml(t.label)+'</span><textarea data-cms-input="'+escapeCmsHtml(t.key)+'" rows="2">'+escapeCmsHtml(rcpvCmsData[t.key]??t.value)+'</textarea></label>'
-      :'<label class="cms-field"><span>'+escapeCmsHtml(t.label)+'</span><img class="cms-thumb" src="'+escapeCmsHtml(rcpvCmsData[t.key]??t.value)+'" alt=""><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-cms-file="'+escapeCmsHtml(t.key)+'"></label>'
+      :'<label class="cms-field"><span>'+escapeCmsHtml(t.label)+'</span>'+(rcpvCmsData[t.key]||t.value?'<img class="cms-thumb" src="'+escapeCmsHtml(rcpvCmsData[t.key]??t.value)+'" alt="">':'<span class="cms-no-image">Nenhuma imagem definida</span>')+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-cms-file="'+escapeCmsHtml(t.key)+'"></label>'
     ).join(''):'<p class="admin-sub">Nenhum texto ou imagem editável foi encontrado nesta página.</p>';
   };
   select.addEventListener('change',renderFields);
