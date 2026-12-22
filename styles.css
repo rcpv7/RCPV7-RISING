@@ -90,3 +90,27 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .account-avatar img[hidden]{display:none}
 @media(max-width:900px){.site-header{gap:10px}.header-account{gap:7px}.nav-settings{padding:9px 10px;font-size:10px}}
 @media(max-width:680px){.site-header{flex-wrap:nowrap;gap:8px}.site-header nav{display:none}.header-account{margin-left:auto}.nav-settings{font-size:9px;padding:9px 10px}.account-avatar{width:40px;height:40px;flex-basis:40px}}
+
+
+/* Navegação por páginas e menu dentro do avatar */
+.app-page[hidden]{display:none!important}
+.app-page.page-active{animation:pageIn .22s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.site-header{position:sticky;top:0;z-index:80}
+.header-account{position:relative}
+.account-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;padding:0!important;overflow:hidden!important;display:grid!important;place-items:center!important;aspect-ratio:1/1}
+.account-avatar img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;border-radius:50%!important}
+.account-avatar img[hidden]{display:none!important}
+.account-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 28px));max-height:min(78dvh,620px);overflow:auto;padding:10px;background:#101a13;border:1px solid #48644c;box-shadow:0 18px 48px #000b;z-index:100}
+.account-menu[hidden]{display:none!important}
+.account-menu-heading{padding:12px 12px 14px;border-bottom:1px solid #2c4030;margin-bottom:6px;display:flex;flex-direction:column;gap:5px}
+.account-menu-heading span{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:1px;color:#eef4ef}
+.account-menu-heading small{font-size:8px;letter-spacing:2px;color:#84b98d}
+.account-menu>button{display:block;width:100%;padding:12px;text-align:left;border:0;border-radius:2px;background:transparent;color:#dce7dd;font:600 11px Inter,sans-serif;cursor:pointer}
+.account-menu>button:hover,.account-menu>button:focus{background:#203727;color:#fff;outline:1px solid #527b58}
+.account-menu-divider{height:1px;background:#2c4030;margin:7px 4px}
+.news-empty{min-height:260px;padding:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#17251a,#0d140f);border:1px solid #304635}
+.news-empty>span{font-size:30px;color:var(--green)}
+.news-empty h3{font-family:var(--display);font-size:30px;margin:14px 0 5px}
+.news-empty p{max-width:460px;color:#9eaca1;font-size:12px;line-height:1.8}
+@media(max-width:680px){.site-header{flex-wrap:nowrap!important}.account-avatar{width:44px!important;height:44px!important;flex-basis:44px!important}.account-menu{right:0;top:calc(100% + 9px)}}
