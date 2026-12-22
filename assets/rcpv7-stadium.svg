@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#030806"/><stop offset=".55" stop-color="#101913"/><stop offset="1" stop-color="#050a07"/></linearGradient>
+ <linearGradient id="flare"><stop stop-color="#e33e43" stop-opacity=".72"/><stop offset=".48" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#55bd70" stop-opacity=".72"/></linearGradient>
+ <linearGradient id="field" x2="0" y2="1"><stop stop-color="#17301d"/><stop offset="1" stop-color="#050d08"/></linearGradient>
+ <radialGradient id="red"><stop stop-color="#ed3039" stop-opacity=".48"/><stop offset="1" stop-color="#ed3039" stop-opacity="0"/></radialGradient>
+ <radialGradient id="green"><stop stop-color="#36b65d" stop-opacity=".42"/><stop offset="1" stop-color="#36b65d" stop-opacity="0"/></radialGradient>
+ <pattern id="crowd" width="17" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#dce8df" opacity=".32"/><circle cx="12" cy="9" r=".8" fill="#9bb5a0" opacity=".25"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="36"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<ellipse cx="80" cy="450" rx="440" ry="330" fill="url(#red)"/><ellipse cx="1510" cy="460" rx="450" ry="340" fill="url(#green)"/>
+<path d="M-50 330 Q800 -40 1650 330 L1650 610 Q800 390 -50 610Z" fill="#090f0b" stroke="#29372d" stroke-width="15"/>
+<path d="M-20 370 Q800 80 1620 370 L1620 575 Q800 380 -20 575Z" fill="#101812" stroke="#435347" stroke-width="5"/>
+<path d="M0 405 Q800 155 1600 405 L1600 590 Q800 405 0 590Z" fill="url(#crowd)" opacity=".75"/>
+<path d="M0 475 Q800 280 1600 475" fill="none" stroke="url(#flare)" stroke-width="14" opacity=".75"/>
+<path d="M0 520 Q800 350 1600 520" fill="none" stroke="#718276" stroke-width="3" opacity=".35"/>
+<g fill="#fff" filter="url(#blur)" opacity=".75"><ellipse cx="115" cy="300" rx="90" ry="22"/><ellipse cx="1485" cy="300" rx="90" ry="22"/><ellipse cx="800" cy="260" rx="120" ry="15"/></g>
+<g fill="#f5fff7"><path d="M35 290h180v9H35zM1385 290h180v9h-180zM690 245h220v8H690z"/></g>
+<g fill="#fff" opacity=".95"><circle cx="45" cy="294" r="7"/><circle cx="75" cy="294" r="7"/><circle cx="105" cy="294" r="7"/><circle cx="135" cy="294" r="7"/><circle cx="165" cy="294" r="7"/><circle cx="195" cy="294" r="7"/><circle cx="1405" cy="294" r="7"/><circle cx="1435" cy="294" r="7"/><circle cx="1465" cy="294" r="7"/><circle cx="1495" cy="294" r="7"/><circle cx="1525" cy="294" r="7"/><circle cx="1555" cy="294" r="7"/><circle cx="710" cy="249" r="6"/><circle cx="740" cy="249" r="6"/><circle cx="770" cy="249" r="6"/><circle cx="800" cy="249" r="6"/><circle cx="830" cy="249" r="6"/><circle cx="860" cy="249" r="6"/><circle cx="890" cy="249" r="6"/></g>
+<path d="M0 615 Q800 545 1600 615 L1600 900H0Z" fill="url(#field)"/>
+<path d="M0 675 Q800 625 1600 675M0 760 Q800 725 1600 760M0 850 Q800 820 1600 850" fill="none" stroke="#83a58a" stroke-opacity=".16" stroke-width="3"/>
+<path d="M690 610h220v112H690z" fill="none" stroke="#e8f1e9" stroke-opacity=".55" stroke-width="4"/>
+<path d="M800 615v285M0 900L800 615l800 285" fill="none" stroke="#dbe9dd" stroke-opacity=".09" stroke-width="2"/>
+<rect width="1600" height="900" fill="url(#flare)" opacity=".12"/>
+<rect width="1600" height="900" fill="#020604" opacity=".24"/>
+</svg>
