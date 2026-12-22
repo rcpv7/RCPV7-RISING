@@ -545,7 +545,7 @@ async function consultarPapelAdmin(){
   if(user.id==='4910ff91-e527-422e-a7ac-4ae2a0d057c1') return 'owner';
   const {data,error}=await supabase.rpc('current_admin_role');
   if(error){console.error('Falha ao verificar cargo administrativo:',error);return null;}
-  return data==='owner'||data==='admin'?data:null;
+  return ['owner','admin','moderator','moderador'].includes(String(data||'').toLowerCase())?String(data).toLowerCase():null;
 }
 async function atualizarAcessoAdmin(){
   prepararPainelAdmin();
@@ -632,8 +632,17 @@ function aplicarConteudoCms(){
 
 let rcpvInlineEditingSection=null;
 async function ativarEdicaoNasAbas(){
- const role=await consultarPapelAdmin().catch(()=>null);if(!role)return;
- document.querySelectorAll('main section[data-page]').forEach(section=>{if(section.querySelector('.inline-edit-trigger'))return;const b=document.createElement('button');b.type='button';b.className='inline-edit-trigger';b.textContent='✎ Editar esta aba';b.addEventListener('click',()=>abrirEdicaoInline(section));section.appendChild(b);});
+ const role=await consultarPapelAdmin().catch(()=>null);
+ const podeEditar=['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
+ document.querySelectorAll('main section[data-page]').forEach(section=>{
+   const existente=section.querySelector('.inline-edit-trigger');
+   if(!podeEditar){existente?.remove();return;}
+   if(existente)return;
+   const b=document.createElement('button');
+   b.type='button';b.className='inline-edit-trigger';b.textContent='✎ Editar esta aba';
+   b.addEventListener('click',()=>abrirEdicaoInline(section));
+   section.appendChild(b);
+ });
 }
 function fecharEdicaoInline(){
  if(!rcpvInlineEditingSection)return;
