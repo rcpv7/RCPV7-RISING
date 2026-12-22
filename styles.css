@@ -206,7 +206,7 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .account-menu #openAccountManagement:hover,.account-menu #openAccountManagement:focus{background:#27452e!important}
 
 /* Identidade visual oficial RCPV7 */
-.brand-mark{width:54px;gap:0;font-size:20px;letter-spacing:-2px;transform:skew(-7deg)}
+.brand-mark{display:flex;align-items:center;justify-content:center;width:54px;gap:0;font-size:20px;letter-spacing:-2px;transform:skew(-7deg)}
 .brand-mark b{color:#e33e43}.brand-mark i{color:#55bd70;font-style:normal}
 .brand-mark em{font-size:19px;letter-spacing:0;margin-left:2px;background:linear-gradient(90deg,#e33e43 0 50%,#55bd70 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-name{font-size:14px;letter-spacing:1.4px}.brand-name strong{color:#f4f7f3;font-size:9px;letter-spacing:3.4px}
@@ -226,3 +226,5 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .inline-editing-field:focus{outline:2px solid #e4c36f;background:#ffffff0b}
 .inline-editing-image{outline:2px dashed #e4c36f;outline-offset:3px;cursor:pointer}
 @media(max-width:680px){.brand-mark{width:50px;font-size:18px}.inline-tab-editor{align-items:flex-start}.inline-tab-editor>span{flex-basis:100%}.inline-tab-editor>div{width:100%}.inline-tab-editor button{flex:1}}
+
+.inline-bg-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px dashed #8b9e70;color:#f2d99a;font-size:10px;font-weight:800;cursor:pointer}.inline-bg-upload input{max-width:150px;color:#c4d0c6;font-size:9px}
