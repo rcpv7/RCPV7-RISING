@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
 <header class="site-header">
@@ -32,7 +32,7 @@
       <button type="button" data-page-link="confianca">Organização e transparência</button>
       <div class="account-menu-divider"></div>
       <button type="button" data-account-action="profile">Editar meu personagem</button>
-      <button type="button" data-account-action="settings">⚙ Configurações da conta</button>
+      <button type="button" data-account-action="account">▣ Gerenciamento da conta</button>
     </div>
   </div>
 </header>
@@ -113,6 +113,7 @@
   <div class="profile-photo-section"><div class="avatar-preview" id="avatarPreview" aria-label="Prévia da foto do jogador"><div class="photo-placeholder"><span>＋</span><b>SUA FOTO</b><small>Escolha uma imagem da galeria</small></div></div><div class="preview-copy"><span>FOTO DO JOGADOR</span><h3>Seu perfil, sua identidade.</h3><p>Escolha uma foto da galeria do celular e ajuste o enquadramento antes de salvar.</p><label class="upload-photo" for="fotoPerfil">＋ Escolher foto da galeria</label><input type="file" id="fotoPerfil" accept="image/*"></div></div>
   <div class="profile-fields"><div class="field-pair"><label for="nomePerfil">Nome do jogador<input id="nomePerfil" placeholder="Seu nome"></label><label for="apelidoPerfil">Apelido no jogo<input id="apelidoPerfil" placeholder="Seu apelido"></label></div><div class="field-pair"><label for="paisPerfil">País<input id="paisPerfil" placeholder="Ex.: Brasil"></label><label for="equipePerfil">Equipe<input id="equipePerfil" placeholder="Sua equipe"></label></div><label for="bioPerfil">Biografia<textarea id="bioPerfil" placeholder="Conte um pouco sobre você"></textarea></label><button type="button" id="salvarPerfil" class="save-profile">Salvar perfil <b>↗</b></button><p id="mensagemPerfil" role="status"></p></div>
 </div></div>
+<div class="modal account-modal" id="accountManagementModal" aria-hidden="true"><div class="dialog account-management-dialog"><div class="profile-modal-head"><div><p class="eyebrow">RCPV 7 RISING / SEGURANÇA</p><h2>Gerenciamento da conta<span>.</span></h2></div><button class="close" id="closeAccountManagement" type="button" aria-label="Fechar">×</button></div><div class="account-details"><div class="account-detail-row"><span>TIPO DE LOGIN</span><strong id="accountLoginProvider">—</strong></div><div class="account-detail-row"><span>E-MAIL CONECTADO</span><strong id="accountLoginEmail">—</strong></div><div class="account-detail-row"><span>IDENTIFICAÇÃO DA CONTA</span><strong id="accountLoginId">—</strong></div><div class="account-detail-row"><span>CONTA CRIADA EM</span><strong id="accountCreatedAt">—</strong></div><div class="account-detail-row"><span>ÚLTIMO ACESSO</span><strong id="accountLastSignIn">—</strong></div></div><div class="account-password-area"><h3>Senha da conta</h3><p id="accountPasswordHelp">Por segurança, a senha atual nunca é exibida. Você pode cadastrar ou trocar sua senha aqui.</p><form id="accountPasswordForm"><label for="newAccountPassword">Nova senha</label><input id="newAccountPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Digite uma nova senha" required><label for="confirmAccountPassword">Confirmar nova senha</label><input id="confirmAccountPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Repita a nova senha" required><button type="submit" class="save-profile">Salvar nova senha ↗</button></form><p id="accountPasswordMessage" role="status"></p></div><button type="button" id="accountSignOut" class="account-signout">Sair da conta</button></div></div>
 <div class="crop-modal" id="cropModal" aria-hidden="true"><div class="crop-dialog"><div class="crop-head"><div><p class="eyebrow">AJUSTE SUA FOTO</p><h3>Enquadrar imagem</h3></div><button type="button" id="cropCancel" class="close" aria-label="Cancelar">×</button></div><p class="crop-help">Arraste a foto para posicionar. Use o zoom para aproximar ou afastar.</p><canvas id="cropCanvas" width="600" height="750"></canvas><label class="crop-zoom-label" for="cropZoom">ZOOM <input id="cropZoom" type="range" min="1" max="3" step=".01" value="1"></label><div class="crop-actions"><button type="button" id="cropReset">Reiniciar</button><button type="button" id="cropConfirm">Usar esta foto</button></div></div></div>
-<script type="module" src="app.js?v=31"></script>
+<script type="module" src="app.js?v=32"></script>
 </body></html>
