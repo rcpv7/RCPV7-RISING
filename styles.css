@@ -346,3 +346,13 @@ body{
  .inline-tab-editor{width:calc(100vw - 16px)!important;max-height:84vh!important;padding:12px!important}
  .inline-tab-editor .inline-editor-actions button{flex:1 1 auto}
 }
+
+/* Cabeçalho do editor é a alça para mover a janela livremente */
+.inline-tab-editor>strong{
+ cursor:grab!important;
+ user-select:none!important;
+ touch-action:none!important;
+ padding:5px 2px 9px!important;
+ border-bottom:1px solid rgba(108,170,117,.45);
+}
+.inline-tab-editor>strong:active{cursor:grabbing!important}
