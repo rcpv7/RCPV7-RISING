@@ -309,3 +309,20 @@ body{overflow:auto!important}
  .editor-scroll .style-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))!important}
  .style-grid button{min-height:70px!important}
 }
+
+
+/* Ajuste do enquadramento: personagem inteiro, sem cortar cabeça ou pés */
+html,body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;background:#080d0a!important}
+.studio{min-height:100dvh!important;height:auto!important;overflow:visible!important}
+.studio>main{min-height:600px!important;align-items:stretch!important}
+.preview-pane{min-width:0!important;display:flex!important;flex-direction:column!important}
+.preview-pane>.stage{flex:1 1 auto!important;min-height:480px!important;overflow:hidden!important;padding:12px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.avatar-stage{width:auto!important;height:100%!important;max-height:570px!important;max-width:100%!important;aspect-ratio:500/912!important;flex:0 1 auto!important}
+.avatar-stage svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;overflow:visible!important}
+.editor-pane{min-width:0!important}
+@media(max-width:700px){
+ .studio>main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+ .preview-pane>.stage{min-height:430px!important;height:430px!important}
+ .avatar-stage{height:100%!important;max-height:400px!important;width:auto!important;max-width:100%!important}
+ .editor-pane{max-height:none!important}
+}
