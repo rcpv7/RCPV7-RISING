@@ -22,3 +22,13 @@
 .avatar-controls select{width:100%;min-width:0;padding:10px 8px;border:1px solid #536458;border-radius:5px;background:#0b100d;color:white}
 .avatar-tip{font-size:11px;color:var(--muted);margin-bottom:0}
 @media(max-width:420px){.avatar-controls{grid-template-columns:1fr}.avatar-editor-heading{align-items:flex-start;flex-direction:column}}
+
+body.perfil-aberto{overflow:hidden!important;position:fixed;width:100%;inset:0}
+#perfilDireto.show{display:flex!important;position:fixed;inset:0;z-index:9999;padding:0;background:#080d09;overflow:hidden;align-items:stretch;justify-content:center}
+#perfilDireto .perfil-dialog{width:100%;max-width:760px;height:100%;max-height:100%;border:0;border-radius:0;padding:60px 20px 40px;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(160deg,#17251b,#0b100d)}
+#perfilDireto .close{position:fixed;top:12px;right:16px;z-index:5;width:42px;height:42px;border-radius:50%;background:#26382b;border:1px solid #58715e;font-size:27px}
+#perfilDireto .avatar-preview{width:220px;height:270px;margin:8px auto 20px;border-radius:18px;background:radial-gradient(ellipse at 50% 38%,#34543b,#101811 72%);box-shadow:0 12px 32px #0008}
+#perfilDireto .avatar-editor{max-width:600px;margin:18px auto}
+#perfilDireto .perfil-dialog>label,#perfilDireto .perfil-dialog>input,#perfilDireto .perfil-dialog>textarea,#perfilDireto #salvarPerfil,#perfilDireto #mensagemPerfil{max-width:600px;margin-left:auto;margin-right:auto;display:block}
+#perfilDireto .perfil-dialog>input,#perfilDireto .perfil-dialog>textarea{width:100%}
+#perfilDireto #salvarPerfil{width:100%;margin-top:18px}
