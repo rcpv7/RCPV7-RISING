@@ -538,7 +538,7 @@ async function carregarListaAdmins(){
   const {data,error}=await supabase.from('admins').select('user_id,email,role,created_at').order('created_at',{ascending:true});
   if(error){area.textContent='Não foi possível carregar: '+error.message;return;}
   const escapeHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  area.innerHTML=`<table class="admin-list"><thead><tr><th>CONTA</th><th>CARGO</th><th>AÇÃO</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${escapeHtml(x.email)}</td><td>${x.role==='owner'?'OWNER':'ADMIN'}</td><td>${x.role==='admin'&&papelAdministrativo==='owner'?'<button class="admin-remove" type="button" data-remove-admin="'+x.user_id+'">Remover</button>':'—'}</td></tr>`).join('')||'<tr><td colspan="3">Nenhum administrador cadastrado.</td></tr>'}</tbody></table>`;
+  const body=(data||[]).map(x=>'<tr><td>'+escapeHtml(x.email)+'</td><td>'+(x.role==='owner'?'OWNER':'ADMIN')+'</td><td>'+(x.role==='admin'&&papelAdministrativo==='owner'?'<button class="admin-remove" type="button" data-remove-admin="'+x.user_id+'">Remover</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="3">Nenhum administrador cadastrado.</td></tr>'; area.innerHTML='<table class="admin-list"><thead><tr><th>CONTA</th><th>CARGO</th><th>AÇÃO</th></tr></thead><tbody>'+body+'</tbody></table>';
   area.querySelectorAll('[data-remove-admin]').forEach(button=>button.addEventListener('click',async()=>{
     if(papelAdministrativo!=='owner'||!confirm('Remover este administrador?'))return;
     const {error:err}=await supabase.from('admins').delete().eq('user_id',button.dataset.removeAdmin).eq('role','admin');
