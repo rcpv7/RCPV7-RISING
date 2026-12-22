@@ -308,36 +308,41 @@ body{
 .testimonial-photo-add{position:relative;z-index:1;display:block;padding:12px;text-align:center}
 
 
-/* Editor de aba flutuante no contexto da própria seção: não participa do grid/flex */
-main section[data-page]{position:relative}
-main section[data-page]>.inline-tab-editor{
- position:absolute!important;
- top:12px!important;
- left:12px!important;
- right:12px!important;
- width:auto!important;
- max-width:none!important;
- margin:0!important;
+/* Editor em camada modal: abre por cima da página sem alterar o layout ou deslocar conteúdo */
+.inline-tab-editor{
+ position:fixed!important;
+ top:50%!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(680px,calc(100vw - 24px))!important;
+ max-width:680px!important;
+ max-height:min(82vh,760px)!important;
+ overflow:auto!important;
+ overscroll-behavior:contain;
  display:flex!important;
  flex-direction:column!important;
  align-items:stretch!important;
- gap:9px!important;
- max-height:min(48vh,420px);
- overflow:auto;
- overscroll-behavior:contain;
- z-index:30;
+ gap:10px!important;
+ margin:0!important;
+ padding:16px!important;
+ z-index:99999!important;
  box-sizing:border-box;
- background:rgba(7,13,9,.97)!important;
- box-shadow:0 12px 34px rgba(0,0,0,.62)!important;
+ background:rgba(7,13,9,.985)!important;
+ border:1px solid #6caa75!important;
+ box-shadow:0 0 0 100vmax rgba(0,0,0,.58),0 16px 48px rgba(0,0,0,.72)!important;
 }
-main section[data-page]>.inline-tab-editor .inline-photo-list{
+.inline-tab-editor .inline-photo-list{
  display:grid!important;
- grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))!important;
  width:100%!important;
+ gap:9px!important;
 }
-main section[data-page]>.inline-tab-editor>span{flex:initial!important;min-width:0!important}
-main section[data-page]>.inline-tab-editor .inline-bg-upload{max-width:100%;flex-wrap:wrap}
-main section[data-page]>.inline-tab-editor .inline-editor-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap}
+.inline-tab-editor>span{flex:initial!important;min-width:0!important}
+.inline-tab-editor .inline-bg-upload{max-width:100%;flex-wrap:wrap}
+.inline-tab-editor .inline-editor-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap}
 @media(max-width:680px){
- main section[data-page]>.inline-tab-editor{left:8px!important;right:8px!important;top:8px!important;max-height:42vh;padding:11px!important}
+ .inline-tab-editor{width:calc(100vw - 16px)!important;max-height:84vh!important;padding:12px!important}
+ .inline-tab-editor .inline-editor-actions button{flex:1 1 auto}
 }
