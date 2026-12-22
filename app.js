@@ -647,7 +647,7 @@ function fecharEdicaoInline(){
  rcpvInlineEditingSection.querySelectorAll('[data-inline-editable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('data-inline-editable');el.classList.remove('inline-editing-field');});
  rcpvInlineEditingSection.querySelectorAll('[data-inline-image-input]').forEach(el=>el.remove());
  rcpvInlineEditingSection.querySelectorAll('.inline-editing-image').forEach(el=>el.classList.remove('inline-editing-image'));
- rcpvInlineEditingSection.querySelector('.inline-tab-editor')?.remove();rcpvInlineEditingSection=null;
+ document.querySelector('.inline-tab-editor')?.remove();rcpvInlineEditingSection=null;
 }
 
 async function abrirEdicaoInline(section){
