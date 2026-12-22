@@ -246,6 +246,10 @@ window.abrirPerfilRCPV = async function() {
   const carregou = await carregarPerfil();
 
   if (carregou) {
+    const escolha = obter('modoEscolha');
+    const area = obter('areaPersonalizacao');
+    if (escolha) escolha.hidden = false;
+    if (area) area.hidden = true;
     perfilModal.classList.add('show');
     document.body.classList.add('perfil-aberto');
   }
@@ -263,6 +267,25 @@ perfilModal?.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && perfilModal?.classList.contains('show')) { perfilModal.classList.remove('show'); document.body.classList.remove('perfil-aberto'); }
+});
+
+
+const modoEscolha = obter('modoEscolha');
+const areaPersonalizacao = obter('areaPersonalizacao');
+obter('escolherAvatar')?.addEventListener('click', () => {
+  imagemPerfil = '';
+  if (modoEscolha) modoEscolha.hidden = true;
+  if (areaPersonalizacao) areaPersonalizacao.hidden = false;
+  const editor = obter('avatarEditor');
+  if (editor) editor.hidden = false;
+  mostrarImagem();
+});
+obter('escolherFoto')?.addEventListener('click', () => {
+  if (modoEscolha) modoEscolha.hidden = true;
+  if (areaPersonalizacao) areaPersonalizacao.hidden = false;
+  const editor = obter('avatarEditor');
+  if (editor) editor.hidden = true;
+  fotoInput?.click();
 });
 
 document.querySelectorAll('.avatarChoice').forEach(botao => {
