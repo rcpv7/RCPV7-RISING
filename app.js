@@ -610,6 +610,12 @@ function aplicarConteudoCms(){
   coletarAlvosCms();
   rcpvCmsTargets.forEach(target=>{
     const value=rcpvCmsData[target.key];
+    if(target.type==='image'&&target.element.classList.contains('person-photo-image')){
+      const view=String(rcpvCmsData['photo-view:'+target.key]||'50,50,100').split(',').map(Number);
+      const x=Math.max(0,Math.min(100,view[0]||50)),y=Math.max(0,Math.min(100,view[1]||50)),zoom=Math.max(100,Math.min(180,view[2]||100));
+      target.element.style.objectPosition=x+'% '+y+'%';
+      target.element.style.transform='scale('+(zoom/100)+')';
+    }
     if(typeof value!=='string'||!value)return;
     if(target.type==='text')target.element.textContent=value;
     else if(target.type==='background'){target.element.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+value.replace(/["\\]/g,'')+'")';target.element.style.backgroundSize='cover';target.element.style.backgroundPosition='center';}
@@ -655,7 +661,12 @@ async function abrirEdicaoInline(section){
   }
  });
  const imageTargets=targets.filter(t=>t.type==='image');
- const imageInputs=imageTargets.map((t,i)=>'<label class="inline-photo-upload">Foto '+(i+1)+' — '+escapeCmsHtml(t.label)+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-image-input="'+escapeCmsHtml(t.key)+'"></label>').join('');
+ const imageInputs=imageTargets.map((t,i)=>{
+  const isPerson=t.element.classList.contains('person-photo-image');
+  const view=String(rcpvCmsData['photo-view:'+t.key]||'50,50,100').split(',');
+  const controls=isPerson?'<div class="photo-adjust-controls" data-photo-controls="'+escapeCmsHtml(t.key)+'"><label>Horizontal <input type="range" min="0" max="100" value="'+(Number(view[0])||50)+'" data-photo-axis="x"></label><label>Vertical <input type="range" min="0" max="100" value="'+(Number(view[1])||50)+'" data-photo-axis="y"></label><label>Zoom interno <input type="range" min="100" max="180" step="5" value="'+(Number(view[2])||100)+'" data-photo-axis="zoom"></label></div>':'';
+  return '<label class="inline-photo-upload">Foto '+(i+1)+' — '+escapeCmsHtml(t.label)+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-image-input="'+escapeCmsHtml(t.key)+'"></label>'+controls;
+ }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
  bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Altere os textos, escolha as fotos e salve para publicar.</span>'+
@@ -663,6 +674,12 @@ async function abrirEdicaoInline(section){
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
  section.prepend(bar);
+ bar.querySelectorAll('[data-photo-controls]').forEach(group=>{
+  const target=targets.find(t=>t.key===group.dataset.photoControls);if(!target)return;
+  const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
+  const update=()=>{target.element.style.objectPosition=val('x')+'% '+val('y')+'%';target.element.style.transform='scale('+(val('zoom')/100)+')';};
+  group.querySelectorAll('input[type=range]').forEach(input=>input.addEventListener('input',update));
+ });
  bar.querySelectorAll('[data-inline-image-input]').forEach(input=>{
   input.addEventListener('change',()=>{
    const file=input.files?.[0];if(!file)return;
@@ -700,7 +717,16 @@ async function abrirEdicaoInline(section){
   save.disabled=true;status.textContent='Salvando textos e enviando fotos...';
   try{
    const next={...rcpvCmsData};
-   targets.forEach(t=>{if(t.type==='text')next[t.key]=t.element.textContent.trim();});
+   targets.forEach(t=>{
+    if(t.type==='text')next[t.key]=t.element.textContent.trim();
+    if(t.type==='image'&&t.element.classList.contains('person-photo-image')){
+     const group=bar.querySelector('[data-photo-controls="'+t.key+'"]');
+     if(group){
+      const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
+      next['photo-view:'+t.key]=val('x')+','+val('y')+','+val('zoom');
+     }
+    }
+   });
    const ur=await supabase.auth.getUser();
    if(ur.error||!ur.data.user)throw new Error('Sua sessão expirou. Entre novamente.');
    const files=[...bar.querySelectorAll('[data-inline-image-input]')];
