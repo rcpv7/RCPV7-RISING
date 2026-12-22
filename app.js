@@ -676,38 +676,43 @@ async function abrirEdicaoInline(section){
  }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
- bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Altere os textos, escolha as fotos e salve para publicar.</span>'+
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITANDO ESTA ABA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover</button></div><span>Ative Mover e arraste esta faixa para posicionar o painel.</span>'+
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
  document.body.appendChild(bar);
- // Arraste o editor pela faixa do título; suporta mouse e toque.
- const dragHandle=bar.querySelector('strong');
- if(dragHandle){
-  dragHandle.title='Arraste para mover esta janela';
-  dragHandle.setAttribute('aria-label','Arraste para mover o editor');
-  let dragging=false,startX=0,startY=0,startLeft=0,startTop=0;
-  dragHandle.addEventListener('pointerdown',event=>{
-   if(event.button!==undefined&&event.button!==0)return;
-   const rect=bar.getBoundingClientRect();
-   dragging=true;startX=event.clientX;startY=event.clientY;
-   startLeft=rect.left;startTop=rect.top;
-   bar.style.left=startLeft+'px';bar.style.top=startTop+'px';
-   bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
-   dragHandle.setPointerCapture?.(event.pointerId);
-   event.preventDefault();
-  });
-  dragHandle.addEventListener('pointermove',event=>{
-   if(!dragging)return;
-   const rect=bar.getBoundingClientRect();
-   const left=Math.max(0,Math.min(window.innerWidth-rect.width,startLeft+event.clientX-startX));
-   const top=Math.max(0,Math.min(window.innerHeight-rect.height,startTop+event.clientY-startY));
-   bar.style.left=left+'px';bar.style.top=top+'px';
-  });
-  const stopDrag=()=>{dragging=false;};
-  dragHandle.addEventListener('pointerup',stopDrag);
-  dragHandle.addEventListener('pointercancel',stopDrag);
- }
+ // O botão Mover ativa/desativa o reposicionamento do painel.
+ const moveButton=bar.querySelector('[data-inline-move]');
+ const dragHandle=bar.querySelector('.inline-editor-topbar');
+ let moveMode=false,dragging=false,startX=0,startY=0,startLeft=0,startTop=0;
+ moveButton.addEventListener('click',()=>{
+  moveMode=!moveMode;
+  moveButton.setAttribute('aria-pressed',String(moveMode));
+  moveButton.textContent=moveMode?'✓ Mover ativado':'↔ Mover';
+  bar.classList.toggle('inline-editor-moving',moveMode);
+  bar.querySelector('[data-inline-status]').textContent=moveMode?'Modo mover ativo: arraste pela faixa superior e solte no local desejado.':'Modo mover desativado.';
+ });
+ dragHandle.addEventListener('pointerdown',event=>{
+  if(!moveMode||event.target.closest('button'))return;
+  if(event.button!==undefined&&event.button!==0)return;
+  const rect=bar.getBoundingClientRect();
+  dragging=true;startX=event.clientX;startY=event.clientY;
+  startLeft=rect.left;startTop=rect.top;
+  bar.style.left=startLeft+'px';bar.style.top=startTop+'px';
+  bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
+  dragHandle.setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+ });
+ dragHandle.addEventListener('pointermove',event=>{
+  if(!dragging)return;
+  const rect=bar.getBoundingClientRect();
+  const left=Math.max(0,Math.min(window.innerWidth-rect.width,startLeft+event.clientX-startX));
+  const top=Math.max(0,Math.min(window.innerHeight-rect.height,startTop+event.clientY-startY));
+  bar.style.left=left+'px';bar.style.top=top+'px';
+ });
+ const stopDrag=()=>{dragging=false;};
+ dragHandle.addEventListener('pointerup',stopDrag);
+ dragHandle.addEventListener('pointercancel',stopDrag);
  bar.querySelectorAll('[data-photo-controls]').forEach(group=>{
   const target=targets.find(t=>t.key===group.dataset.photoControls);if(!target)return;
   const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
