@@ -678,5 +678,7 @@ prepararPainelAdmin();
 supabase.auth.onAuthStateChange(()=>{setTimeout(()=>atualizarAcessoAdmin(),0);});
 atualizarAcessoAdmin();
 
+// Conteúdo público: todos os visitantes recebem as últimas alterações salvas pelo painel.
+carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));
 
 mostrarImagem();
