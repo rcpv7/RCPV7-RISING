@@ -189,7 +189,14 @@ async function prepararCenaAvatar() {
 function desenharAvatar() {
   prepararCenaAvatar().then(() => {
     if (!avatarRenderer) return;
-    const THREE = window.__RCPV_THREE;
+    if (avatarRenderer.domElement.parentElement !== preview) {
+      preview.innerHTML = '';
+      preview.appendChild(avatarRenderer.domElement);
+      const w = Math.max(1, preview.clientWidth), h = Math.max(1, preview.clientHeight);
+      avatarRenderer.setSize(w, h, false);
+      avatarCamera.aspect = w / h;
+      avatarCamera.updateProjectionMatrix();
+    }
     rebuildAvatarModel();
   }).catch(error => {
     console.error('Não foi possível iniciar o avatar 3D:', error);
