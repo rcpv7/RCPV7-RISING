@@ -52,3 +52,21 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 .photo-placeholder b{font-size:10px;letter-spacing:2px}
 .photo-placeholder small{font-size:9px;color:#849488;line-height:1.5}
 @media(max-width:680px){.profile-photo-section{grid-template-columns:1fr;gap:14px;text-align:center;padding:20px 18px}.profile-photo-section .avatar-preview{width:190px;height:225px}.profile-photo-section .preview-copy p{margin:8px auto}.profile-photo-section .upload-photo{justify-content:center}}
+
+
+/* Cartão público da área do jogador */
+.player-profile-card{margin-top:22px;padding:18px;background:linear-gradient(135deg,#142219,#0b120d);border:1px solid #3e5d43;box-shadow:0 14px 35px #0005;max-width:560px}
+.player-profile-card[hidden]{display:none!important}
+.player-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.player-card-top>span{font-size:8px;letter-spacing:2px;color:var(--green);font-weight:800}
+.player-card-top button,.player-card-edit-photo{background:#203727;border:1px solid #55765a;color:#fff;padding:9px 12px;font-size:9px;font-weight:800}
+.player-card-main{display:flex;align-items:center;gap:17px}
+.player-card-main img{width:104px;height:112px;object-fit:cover;border:1px solid #57765b;background:#0b120d;border-radius:4px}
+.player-card-main img[hidden]{display:none}
+.player-card-info{min-width:0}
+.player-card-team{font-size:8px;letter-spacing:2px;color:var(--green);font-weight:800;margin:0 0 7px}
+.player-card-info h3{font-family:var(--display);font-size:29px;line-height:1.05;margin:0 0 5px;color:#fff;overflow-wrap:anywhere}
+.player-card-info p{font-size:10px;color:#aab8ad;margin:4px 0;overflow-wrap:anywhere}
+.player-card-info .player-card-bio{color:#d0d9d1;line-height:1.5;margin-top:9px}
+.player-card-edit-photo{margin-top:14px;background:transparent}
+@media(max-width:680px){.player-profile-card{max-width:none;margin-top:18px;padding:14px}.player-card-main{gap:12px}.player-card-main img{width:88px;height:96px}.player-card-info h3{font-size:24px}.player-card-top button{font-size:8px;padding:8px}}
