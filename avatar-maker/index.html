@@ -4,25 +4,25 @@
     <title>RCPV 7 Rising | Criador de jogador</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content">
-    <meta name="description" content="Create and customize full-body flat vector characters. Free and open source.">
+    <meta name="description" content="Crie e personalize seu jogador para o RCPV 7 Rising.">
     <meta name="author" content="Michael Schwartz">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Flat Design Character Maker">
+    <meta name="application-name" content="Criador de Jogador RCPV 7 Rising">
     <meta name="theme-color" content="#13171f">
-    <meta name="apple-mobile-web-app-title" content="Flat Design Character Maker">
+    <meta name="apple-mobile-web-app-title" content="Criador de Jogador RCPV 7 Rising">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="msapplication-starturl" content="./index.html">
     <meta name="msapplication-navbutton-color" content="#13171f">
     <meta property="og:url" content="https://michaelsboost.com/Flat-Design-Character-Maker/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Flat Design Character Maker" />
-    <meta property="og:description" content="Create and customize full-body flat vector characters. Free and open source." />
+    <meta property="og:title" content="Criador de Jogador RCPV 7 Rising" />
+    <meta property="og:description" content="Crie e personalize seu jogador para o RCPV 7 Rising." />
     <link rel="shortcut icon" type="image/x-icon" href="imgs/logo.svg">
     <link rel="icon" type="image/svg+xml" href="imgs/logo.svg" />
     <link rel="apple-touch-icon" href="imgs/logo.svg">
-    <meta property="og:title" content="Flat Design Character Maker">
-<meta property="og:description" content="Create and customize full-body flat vector characters. Free and open source.">
+    <meta property="og:title" content="Criador de Jogador RCPV 7 Rising">
+<meta property="og:description" content="Crie e personalize seu jogador para o RCPV 7 Rising.">
 <meta property="og:image" content="https://michaelsboost.com/Flat-Design-Character-Maker/imgs/promo.png">
 <meta property="og:url" content="https://michaelsboost.com/Flat-Design-Character-Maker/">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
         <p class="text-xs text-slate-500">Personalize cabelo, rosto, corpo, roupas e acessórios.</p>
       </div>
     </div>
-    <button @click="left=!left;render()" class="text-xs p-2" aria-label="Switch handedness">⇄</button>
+    <button @click="left=!left;render()" class="text-xs p-2" aria-label="Alternar posição do editor">⇄</button>
     <button id="useAvatar" type="button" class="text-xs font-extrabold rounded-xl px-4 py-3 bg-emerald-600 text-white shadow">USAR ESTE JOGADOR ✓</button><button @click="reset()" class="text-sm font-semibold text-slate-500 p-2">Reiniciar</button>
   </header>
   <main class="grid lg:grid-cols-[0.9fr_1.1fr] gap-5 items-start">
@@ -50,18 +50,18 @@
       <div class="flex justify-between items-center mb-3">
         <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Prévia do jogador</span>
         <div class="flex gap-2">
-          <button aria-label="Undo" @click="undo()" :disabled="!history.length" class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↶</button>
-          <button aria-label="Redo" @click="redo()" :disabled="!future.length" class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↷</button>
+          <button aria-label="Desfazer" @click="undo()" :disabled="!history.length" class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↶</button>
+          <button aria-label="Refazer" @click="redo()" :disabled="!future.length" class="rounded-xl bg-slate-100 px-3 py-2 disabled:opacity-30">↷</button>
         </div>
       </div>
-      <div class="stage rounded-2xl flex justify-center p-5">
-        <div x-ref="stage" class="aspect-square w-full max-w-[330px] lg:max-w-[440px]">
+      <div class="stage rounded-2xl flex justify-center items-center p-4">
+        <div x-ref="stage" class="avatar-stage">
         </div>
       </div>
       <div class="export-bar">
         <button @click="random()" class="flex-1 bg-teal-50 text-teal-700 font-bold rounded-xl py-3">⚄
-          Random</button>
-        <select x-model="size" aria-label="Export resolution" class="rounded-xl bg-slate-100 px-2 text-sm">
+          Aleatório</button>
+        <select x-model="size" aria-label="Resolução da imagem" class="rounded-xl bg-slate-100 px-2 text-sm">
           <option value="512">512 px</option>
           <option value="1024">1024 px</option>
           <option value="2048">2048 px</option>
@@ -78,10 +78,10 @@
       <div class="editor-heading flex items-center justify-between">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-teal-600">
-            Customize</p>
+            PERSONALIZAÇÃO</p>
           <h2 class="text-2xl font-black mt-1">Seu personagem</h2>
         </div>
-        <button @click="left=!left;render()" class="text-xs text-slate-500" x-text="left?'Right-handed layout':'Left-handed layout'">
+        <button @click="left=!left;render()" class="text-xs text-slate-500" x-text="left?'Editor à direita':'Editor à esquerda'">
         </button>
       </div>
       <div class="category-bar" :dir="left?'rtl':'ltr'">
@@ -105,10 +105,10 @@
       <div class="editor-scroll">
         <div x-show="panel==='styles'">
           <p x-show="!options.length" class="text-sm text-slate-500 py-3">
-            Customize this part using the controls below.</p>
+            PERSONALIZAÇÃO this part using the controls below.</p>
           <div class="style-grid grid gap-2">
             <template x-for="(a,i) in options" :key="category+'-'+i">
-              <button @click="pick(i)" :aria-label="label+' style '+(i+1)" :class="selected[category]===i?'border-teal-600 ring-2 ring-teal-200 bg-teal-50':'border-slate-100 bg-slate-50'" class="aspect-square rounded-xl border-2 p-1 relative overflow-hidden">
+              <button @click="pick(i)" :aria-label="label+' modelo '+(i+1)" :class="selected[category]===i?'border-teal-600 ring-2 ring-teal-200 bg-teal-50':'border-slate-100 bg-slate-50'" class="aspect-square rounded-xl border-2 p-1 relative overflow-hidden">
                 <img :src="thumb(a)" alt="" class="w-full h-full object-contain">
                 <span class="absolute bottom-1 right-1 text-[9px] text-slate-500" x-text="i+1">
                 </span>
@@ -124,14 +124,14 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <template x-for="c in palette" :key="c">
-                <button @click="paint(c)" :aria-label="'Color '+c" :style="'background:'+c" :class="color===c?'ring-2 ring-teal-500 ring-offset-2':''" class="w-9 h-9 rounded-full border border-black/10">
+                <button @click="paint(c)" :aria-label="'Cor '+c" :style="'background:'+c" :class="color===c?'ring-2 ring-teal-500 ring-offset-2':''" class="w-9 h-9 rounded-full border border-black/10">
                 </button>
               </template>
             </div>
           </div>
         </div>
         <div x-show="panel==='adjust' &amp;&amp; canMove" class="space-y-5 py-3">
-          <template x-for="r in [['scale','Scale',0.4,1.8,0.01],['x','Horizontal',-250,250,1],['y','Vertical',-250,250,1]]" :key="r[0]">
+          <template x-for="r in [['scale','Tamanho',0.4,1.8,0.01],['x','Horizontal',-250,250,1],['y','Vertical',-250,250,1]]" :key="r[0]">
             <label class="block">
               <span class="flex justify-between text-sm font-semibold">
                 <span x-text="r[1]">
@@ -147,8 +147,7 @@
       </div>
     </section>
   </main>
-  <footer class="text-center text-xs text-slate-400 py-6">Flat Design Character
-    Maker · Free &amp; open source</footer>
+  <footer class="text-center text-xs text-slate-400 py-6">RCPV 7 Rising · Criador de jogador</footer>
 </div>
 
 
