@@ -590,6 +590,14 @@ function coletarAlvosCms(){
       el.dataset.cmsKey=key;
       rcpvCmsTargets.push({key,type:'text',element:el,label:sectionKey+' / '+el.tagName.toLowerCase(),value:el.textContent.trim()});
     });
+    let layoutIndex=0;
+    section.querySelectorAll('h1,h2,h3,p,span,b,strong,small,a,button,td,th,li,label,article,div,img,figure,ul,ol').forEach(el=>{
+      if(el.closest('.inline-tab-editor,.inline-edit-trigger,.account-menu,.admin-modal,.modal,.crop-modal'))return;
+      if(!el.getBoundingClientRect().width&&!el.getBoundingClientRect().height)return;
+      const key='layout:'+sectionKey+':'+(layoutIndex++);
+      el.dataset.cmsLayout=key;
+      rcpvCmsTargets.push({key,type:'layout',element:el,label:sectionKey+' / '+el.tagName.toLowerCase(),value:''});
+    });
     let imageIndex=0;
     section.querySelectorAll('img').forEach(el=>{
       const key='image:'+sectionKey+':'+(imageIndex++);
@@ -606,9 +614,22 @@ async function carregarConteudoCms(){
   rcpvCmsData=data?.content_value&&typeof data.content_value==='object'?data.content_value:{};
   aplicarConteudoCms();
 }
+function aplicarLayoutCms(target){
+ const v=rcpvCmsData['layout:'+target.key]||rcpvCmsData[target.key];
+ if(!v||typeof v!=='object')return;
+ const el=target.element;
+ if(Number.isFinite(v.x))el.style.left=v.x+'px';
+ if(Number.isFinite(v.y))el.style.top=v.y+'px';
+ if(Number.isFinite(v.width)&&v.width>0)el.style.width=v.width+'px';
+ if(Number.isFinite(v.height)&&v.height>0)el.style.height=v.height+'px';
+ if(Number.isFinite(v.fontSize)&&v.fontSize>0)el.style.fontSize=v.fontSize+'px';
+ if(Number.isFinite(v.scale)&&v.scale>0)el.style.scale=String(v.scale);
+ if(v.position)el.style.position=v.position;
+}
 function aplicarConteudoCms(){
   coletarAlvosCms();
   rcpvCmsTargets.forEach(target=>{
+    if(target.type==='layout')aplicarLayoutCms(target);
     const value=rcpvCmsData[target.key];
     if(target.type==='image'&&target.element.classList.contains('person-photo-image')){
       const view=String(rcpvCmsData['photo-view:'+target.key]||'50,50,100').split(',').map(Number);
@@ -676,13 +697,53 @@ async function abrirEdicaoInline(section){
  }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
- bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITANDO ESTA ABA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover</button></div><span>Ative Mover e arraste esta faixa para posicionar o painel.</span>'+
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
  document.body.appendChild(bar);
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
+ const selectButton=bar.querySelector('[data-inline-select]');
+ const toolsBox=bar.querySelector('.inline-element-tools');
+ let selectedTarget=null,selectMode=false;
+ const controls=['x','y','width','height','fontSize','scale'];
+ const getLayout=target=>({...((rcpvCmsData['layout:'+target.key]&&typeof rcpvCmsData['layout:'+target.key]==='object')?rcpvCmsData['layout:'+target.key]:{})});
+ const updateControlValues=()=>{
+  if(!selectedTarget)return;
+  const el=selectedTarget.element, saved=getLayout(selectedTarget);
+  const values={x:saved.x??(parseFloat(el.style.left)||0),y:saved.y??(parseFloat(el.style.top)||0),width:saved.width??Math.round(el.getBoundingClientRect().width),height:saved.height??Math.round(el.getBoundingClientRect().height),fontSize:saved.fontSize??(parseFloat(getComputedStyle(el).fontSize)||16),scale:Math.round((saved.scale??parseFloat(el.style.scale)||1)*100)};
+  controls.forEach(k=>{const input=toolsBox.querySelector('[data-layout-control="'+k+'"]');if(input)input.value=String(values[k]);});
+ };
+ const applySelected=()=>{
+  if(!selectedTarget)return;
+  const el=selectedTarget.element;
+  const val=k=>Number(toolsBox.querySelector('[data-layout-control="'+k+'"]').value);
+  el.style.position='relative';el.style.left=val('x')+'px';el.style.top=val('y')+'px';
+  el.style.width=val('width')+'px';el.style.height=val('height')+'px';
+  el.style.fontSize=val('fontSize')+'px';el.style.scale=String(val('scale')/100);
+ };
+ selectButton.addEventListener('click',()=>{
+  selectMode=!selectMode;selectButton.setAttribute('aria-pressed',String(selectMode));
+  selectButton.textContent=selectMode?'✓ Toque no elemento':'▣ Selecionar elemento';
+  bar.classList.toggle('inline-editor-selecting',selectMode);
+  bar.querySelector('[data-inline-status]').textContent=selectMode?'Toque no texto, foto, botão ou bloco que deseja editar.':'Seleção desativada.';
+ });
+ section.addEventListener('click',event=>{
+  if(!selectMode||bar.contains(event.target))return;
+  const el=event.target.closest('[data-cms-layout]');
+  if(!el||!section.contains(el))return;
+  event.preventDefault();event.stopPropagation();
+  selectedTarget=targets.find(t=>t.element===el&&t.type==='layout')||{key:el.dataset.cmsLayout,type:'layout',element:el,label:el.tagName.toLowerCase()};
+  toolsBox.hidden=false;toolsBox.querySelector('[data-selected-name]').textContent='Selecionado: '+selectedTarget.label;
+  updateControlValues();
+ },true);
+ controls.forEach(k=>toolsBox.querySelector('[data-layout-control="'+k+'"]').addEventListener('input',applySelected));
+ toolsBox.querySelector('[data-layout-reset]').addEventListener('click',()=>{
+  if(!selectedTarget)return;
+  ['left','top','width','height','fontSize','scale','position'].forEach(p=>selectedTarget.element.style.removeProperty(p));
+  delete rcpvCmsData['layout:'+selectedTarget.key];updateControlValues();
+ });
  const dragHandle=bar.querySelector('.inline-editor-topbar');
  let moveMode=false,dragging=false,startX=0,startY=0,startLeft=0,startTop=0;
  moveButton.addEventListener('click',()=>{
@@ -755,6 +816,15 @@ async function abrirEdicaoInline(section){
   try{
    const next={...rcpvCmsData};
    targets.forEach(t=>{
+    if(t.type==='layout'){
+     const el=t.element;
+     const x=parseFloat(el.style.left),y=parseFloat(el.style.top),width=parseFloat(el.style.width),height=parseFloat(el.style.height),fontSize=parseFloat(el.style.fontSize),scale=parseFloat(el.style.scale);
+     const layout={};
+     if(Number.isFinite(x))layout.x=x;if(Number.isFinite(y))layout.y=y;
+     if(Number.isFinite(width)&&width>0)layout.width=width;if(Number.isFinite(height)&&height>0)layout.height=height;
+     if(Number.isFinite(fontSize)&&fontSize>0)layout.fontSize=fontSize;if(Number.isFinite(scale)&&scale>0)layout.scale=scale;
+     if(Object.keys(layout).length)next['layout:'+t.key]=layout;
+    }
     if(t.type==='text')next[t.key]=t.element.textContent.trim();
     if(t.type==='image'&&t.element.classList.contains('person-photo-image')){
      const group=bar.querySelector('[data-photo-controls="'+t.key+'"]');
