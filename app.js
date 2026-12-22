@@ -215,7 +215,8 @@ async function carregarPerfil() {
 
   avatarEscolhido = perfil.rcpv_avatar || 'personalizado';
   avatarConfig = {...avatarAllDefaults, ...(perfil.rcpv_avatar_config || {})};
-  preencherControlesAvatar();\n  avatarView = 'frente';
+  preencherControlesAvatar();
+  avatarView = 'frente';
 
   try {
     imagemPerfil = localStorage.getItem(chaveFoto()) || '';
@@ -291,56 +292,38 @@ document.querySelectorAll('.avatarChoice').forEach(botao => {
   });
 });
 
-fotoInput?.addEventListener('change', () => {
-  const arquivo = fotoInput.files && fotoInput.files[0];
-  if (!arquivo) return;
 
-  if (!arquivo.type.startsWith('image/')) {
-    mensagem.textContent = 'Escolha uma imagem JPG, PNG ou WEBP.';
-    fotoInput.value = '';
-    return;
-  }
-
-  if (arquivo.size > 8 * 1024 * 1024) {
-    mensagem.textContent = 'A foto deve ter no máximo 8 MB.';
-    fotoInput.value = '';
-    return;
-  }
-
-  mensagem.textContent = 'Carregando foto...';
-
-  // Mostra a foto imediatamente, sem esperar a conversão.
-  const urlTemporaria = URL.createObjectURL(arquivo);
-  const previa = new Image();
-
-  previa.onload = () => {
-    const limite = 480;
-    const escala = Math.min(1, limite / Math.max(previa.naturalWidth, previa.naturalHeight));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(previa.naturalWidth * escala));
-    canvas.height = Math.max(1, Math.round(previa.naturalHeight * escala));
-    const contexto = canvas.getContext('2d');
-
-    if (!contexto) {
-      mensagem.textContent = 'Não foi possível preparar a foto neste aparelho.';
-      URL.revokeObjectURL(urlTemporaria);
-      return;
-    }
-
-    contexto.drawImage(previa, 0, 0, canvas.width, canvas.height);
-    imagemPerfil = canvas.toDataURL('image/jpeg', 0.72);
-    mostrarImagem();
-    mensagem.textContent = 'Foto carregada! Agora toque em Salvar perfil.';
-    URL.revokeObjectURL(urlTemporaria);
-  };
-
-  previa.onerror = () => {
-    mensagem.textContent = 'Esse formato não abriu. Tente uma foto JPG ou PNG.';
-    URL.revokeObjectURL(urlTemporaria);
-  };
-
-  previa.src = urlTemporaria;
+// EDITOR DE ENQUADRAMENTO DA FOTO
+let cropImage = null, cropScale = 1, cropX = 0, cropY = 0, cropDragging = false, cropLastX = 0, cropLastY = 0;
+const cropModal = obter('cropModal'), cropCanvas = obter('cropCanvas'), cropCtx = cropCanvas?.getContext('2d');
+function desenharCrop(){
+ if(!cropImage || !cropCtx) return;
+ const w=cropCanvas.width,h=cropCanvas.height;
+ const base=Math.max(w/cropImage.naturalWidth,h/cropImage.naturalHeight);
+ const scale=base*cropScale, dw=cropImage.naturalWidth*scale, dh=cropImage.naturalHeight*scale;
+ cropX=Math.min(0,Math.max(w-dw,cropX)); cropY=Math.min(0,Math.max(h-dh,cropY));
+ cropCtx.clearRect(0,0,w,h); cropCtx.fillStyle='#080d0a'; cropCtx.fillRect(0,0,w,h);
+ cropCtx.drawImage(cropImage,cropX,cropY,dw,dh);
+}
+function abrirEditorCrop(file){
+ const url=URL.createObjectURL(file), img=new Image();
+ img.onload=()=>{cropImage=img;cropScale=1;const base=Math.max(cropCanvas.width/img.naturalWidth,cropCanvas.height/img.naturalHeight);cropX=(cropCanvas.width-img.naturalWidth*base)/2;cropY=(cropCanvas.height-img.naturalHeight*base)/2;obter('cropZoom').value='1';desenharCrop();cropModal.classList.add('show');URL.revokeObjectURL(url);};
+ img.onerror=()=>{mensagem.textContent='Não foi possível abrir essa imagem.';URL.revokeObjectURL(url);};
+ img.src=url;
+}
+fotoInput?.addEventListener('change',()=>{
+ const file=fotoInput.files?.[0]; if(!file)return;
+ if(!file.type.startsWith('image/')){mensagem.textContent='Escolha uma imagem JPG, PNG ou WEBP.';fotoInput.value='';return;}
+ if(file.size>12*1024*1024){mensagem.textContent='A foto deve ter no máximo 12 MB.';fotoInput.value='';return;}
+ abrirEditorCrop(file);
 });
+obter('cropZoom')?.addEventListener('input',e=>{const old=cropScale;cropScale=Number(e.target.value);const ratio=cropScale/old;cropX=cropCanvas.width/2-(cropCanvas.width/2-cropX)*ratio;cropY=cropCanvas.height/2-(cropCanvas.height/2-cropY)*ratio;desenharCrop();});
+cropCanvas?.addEventListener('pointerdown',e=>{cropDragging=true;cropLastX=e.clientX;cropLastY=e.clientY;cropCanvas.setPointerCapture(e.pointerId);});
+cropCanvas?.addEventListener('pointermove',e=>{if(!cropDragging)return;const r=cropCanvas.getBoundingClientRect();cropX+=(e.clientX-cropLastX)*cropCanvas.width/r.width;cropY+=(e.clientY-cropLastY)*cropCanvas.height/r.height;cropLastX=e.clientX;cropLastY=e.clientY;desenharCrop();});
+['pointerup','pointercancel'].forEach(type=>cropCanvas?.addEventListener(type,()=>cropDragging=false));
+obter('cropReset')?.addEventListener('click',()=>{if(!cropImage)return;cropScale=1;obter('cropZoom').value='1';const base=Math.max(cropCanvas.width/cropImage.naturalWidth,cropCanvas.height/cropImage.naturalHeight);cropX=(cropCanvas.width-cropImage.naturalWidth*base)/2;cropY=(cropCanvas.height-cropImage.naturalHeight*base)/2;desenharCrop();});
+obter('cropCancel')?.addEventListener('click',()=>{cropModal.classList.remove('show');fotoInput.value='';});
+obter('cropConfirm')?.addEventListener('click',()=>{if(!cropCanvas)return;imagemPerfil=cropCanvas.toDataURL('image/jpeg',.88);mostrarImagem();cropModal.classList.remove('show');mensagem.textContent='Enquadramento aplicado! Toque em Salvar perfil para guardar.';});
 
 // SALVAR PERFIL NA CONTA
 document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
