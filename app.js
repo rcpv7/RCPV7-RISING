@@ -1,10 +1,11 @@
-
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL = 'https://nkbgplqtcykfzdywhool.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0';
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+// LOGIN
 const modal = document.getElementById('loginModal');
 const message = document.getElementById('authMessage');
 const botaoEntrar = document.getElementById('openLogin');
@@ -13,15 +14,20 @@ const botaoSair = document.createElement('button');
 botaoSair.id = 'sairConta';
 botaoSair.textContent = 'Sair da conta';
 botaoSair.hidden = true;
+
 document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 
 async function atualizarEstadoLogin() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (botaoEntrar) botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+
+  if (botaoEntrar) {
+    botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+  }
 }
 
-botaoEntrar.addEventListener('click', async () => {
+botaoEntrar?.addEventListener('click', async () => {
   const { data: { session } } = await supabase.auth.getSession();
+
   const form = document.getElementById('authForm');
   const titulo = document.querySelector('#loginModal .dialog h2');
   const dica = document.querySelector('.hint');
@@ -44,20 +50,23 @@ botaoEntrar.addEventListener('click', async () => {
 
 botaoSair.addEventListener('click', async () => {
   const { error } = await supabase.auth.signOut();
+
   if (error) {
     message.textContent = error.message;
     return;
   }
+
   location.reload();
 });
 
-document.getElementById('closeLogin').addEventListener('click', () => {
+document.getElementById('closeLogin')?.addEventListener('click', () => {
   modal.classList.remove('show');
 });
 
 async function auth(mode) {
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
+
   message.textContent = 'Conectando...';
 
   const result = mode === 'signup'
@@ -69,6 +78,10 @@ async function auth(mode) {
     : mode === 'signup'
       ? 'Cadastro enviado. Confira seu e-mail.'
       : 'Login realizado!';
+
+  if (!result.error && mode === 'signin') {
+    atualizarEstadoLogin();
+  }
 }
 
 document.getElementById('authForm').addEventListener('submit', async (event) => {
@@ -80,15 +93,21 @@ document.getElementById('signUp').addEventListener('click', () => auth('signup')
 
 document.getElementById('githubLogin').addEventListener('click', async () => {
   message.textContent = 'Conectando ao GitHub...';
+
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'github',
-    options: { redirectTo: 'https://rcpv7.github.io/RCPV7-RISING/' }
+    options: {
+      redirectTo: 'https://rcpv7.github.io/RCPV7-RISING/'
+    }
   });
+
   if (error) message.textContent = error.message;
 });
 
 supabase.auth.onAuthStateChange((_event, session) => {
-  if (botaoEntrar) botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+  if (botaoEntrar) {
+    botaoEntrar.textContent = session ? 'Minha conta' : 'Entrar';
+  }
 });
 
 atualizarEstadoLogin();
@@ -108,46 +127,81 @@ const campos = {
 
 let imagemPerfil = '';
 let avatarEscolhido = '⚽';
+let usuarioAtual = null;
+
+function chaveFoto() {
+  return usuarioAtual ? 'rcpv7_foto_' + usuarioAtual.id : '';
+}
 
 function mostrarImagem() {
+  if (!preview) return;
+
+  preview.innerHTML = '';
+
   if (imagemPerfil) {
-    preview.innerHTML = '';
     const img = document.createElement('img');
     img.src = imagemPerfil;
     img.alt = 'Foto do jogador';
-    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+    img.style.cssText =
+      'width:100%;height:100%;object-fit:cover;border-radius:50%';
+
     preview.appendChild(img);
   } else {
     preview.textContent = avatarEscolhido;
   }
 }
 
-function carregarPerfil() {
-  const salvo = localStorage.getItem('rcpv7_perfil');
-  if (!salvo) return;
+async function carregarPerfil() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    mensagem.textContent = 'Entre na sua conta para acessar seu perfil.';
+    return false;
+  }
+
+  usuarioAtual = user;
+
+  const perfil = user.user_metadata || {};
+
+  campos.nome.value = perfil.rcpv_nome || '';
+  campos.apelido.value = perfil.rcpv_apelido || '';
+  campos.equipe.value = perfil.rcpv_equipe || '';
+  campos.bio.value = perfil.rcpv_bio || '';
+
+  avatarEscolhido = perfil.rcpv_avatar || '⚽';
 
   try {
-    const perfil = JSON.parse(salvo);
-    campos.nome.value = perfil.nome || '';
-    campos.apelido.value = perfil.apelido || '';
-    campos.equipe.value = perfil.equipe || '';
-    campos.bio.value = perfil.bio || '';
-    imagemPerfil = perfil.imagem || '';
-    avatarEscolhido = perfil.avatar || '⚽';
-    mostrarImagem();
+    imagemPerfil = localStorage.getItem(chaveFoto()) || '';
   } catch (erro) {
-    console.error('Não foi possível carregar o perfil:', erro);
+    imagemPerfil = '';
   }
+
+  mostrarImagem();
+  mensagem.textContent = '';
+
+  return true;
 }
 
-window.abrirPerfilRCPV = function() {
-  carregarPerfil();
-  perfilModal.style.display = 'flex';
+window.abrirPerfilRCPV = async function() {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    modal.classList.add('show');
+    message.textContent = 'Faça login para acessar seu perfil.';
+    return;
+  }
+
+  const carregou = await carregarPerfil();
+
+  if (carregou) {
+    perfilModal.style.display = 'flex';
+  }
 };
 
-document.querySelector('#comunidade article button')?.addEventListener('click', window.abrirPerfilRCPV);
+document.querySelector('#comunidade article button')
+  ?.addEventListener('click', window.abrirPerfilRCPV);
 
-document.getElementById('fecharPerfil').addEventListener('click', () => {
+document.getElementById('fecharPerfil')?.addEventListener('click', () => {
   perfilModal.style.display = 'none';
 });
 
@@ -159,8 +213,9 @@ document.querySelectorAll('.avatarChoice').forEach(botao => {
   });
 });
 
-fotoInput.addEventListener('change', () => {
+fotoInput?.addEventListener('change', () => {
   const arquivo = fotoInput.files[0];
+
   if (!arquivo) return;
 
   if (!arquivo.type.startsWith('image/')) {
@@ -175,30 +230,58 @@ fotoInput.addEventListener('change', () => {
   }
 
   const leitor = new FileReader();
+
   leitor.onload = () => {
     imagemPerfil = leitor.result;
     mostrarImagem();
     mensagem.textContent = 'Foto selecionada!';
   };
+
   leitor.readAsDataURL(arquivo);
 });
 
-document.getElementById('salvarPerfil').addEventListener('click', () => {
+// SALVAR PERFIL NA CONTA
+document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
+  mensagem.textContent = 'Salvando perfil...';
+
+  const { data: { user }, error: erroUsuario } = await supabase.auth.getUser();
+
+  if (erroUsuario || !user) {
+    mensagem.textContent = 'Você precisa entrar na sua conta.';
+    return;
+  }
+
   const perfil = {
-    nome: campos.nome.value.trim(),
-    apelido: campos.apelido.value.trim(),
-    equipe: campos.equipe.value.trim(),
-    bio: campos.bio.value.trim(),
-    imagem: imagemPerfil,
-    avatar: avatarEscolhido
+    rcpv_nome: campos.nome.value.trim(),
+    rcpv_apelido: campos.apelido.value.trim(),
+    rcpv_equipe: campos.equipe.value.trim(),
+    rcpv_bio: campos.bio.value.trim(),
+    rcpv_avatar: avatarEscolhido,
+    rcpv_perfil_iniciado: true
   };
 
-  try {
-    localStorage.setItem('rcpv7_perfil', JSON.stringify(perfil));
-    mensagem.textContent = 'Perfil salvo com sucesso!';
-  } catch (erro) {
-    mensagem.textContent = 'Não foi possível salvar. Tente uma foto menor.';
+  const { error } = await supabase.auth.updateUser({
+    data: perfil
+  });
+
+  if (error) {
+    mensagem.textContent = 'Erro ao salvar: ' + error.message;
+    return;
   }
+
+  try {
+    if (imagemPerfil) {
+      localStorage.setItem('rcpv7_foto_' + user.id, imagemPerfil);
+    } else {
+      localStorage.removeItem('rcpv7_foto_' + user.id);
+    }
+  } catch (erro) {
+    mensagem.textContent =
+      'Dados salvos, mas não foi possível guardar a foto neste aparelho.';
+    return;
+  }
+
+  mensagem.textContent = 'Perfil salvo com sucesso!';
 });
 
 mostrarImagem();
