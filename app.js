@@ -22,11 +22,12 @@ document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 
 function atualizarAtalhoJogador(session) {
   const logged = Boolean(session?.user);
-  if (accountAvatar) accountAvatar.hidden = !logged;
   if (botaoEntrar) botaoEntrar.hidden = false;
-  if (!logged) return;
+  if (!logged) { if (accountAvatar) accountAvatar.hidden = true; return; }
   const user = session.user;
   const meta = user.user_metadata || {};
+  const hasPlayerProfile = Boolean(meta.rcpv_perfil_iniciado && (meta.rcpv_nome || meta.rcpv_apelido));
+  if (accountAvatar) accountAvatar.hidden = !hasPlayerProfile;
   const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return ''; } })();
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
