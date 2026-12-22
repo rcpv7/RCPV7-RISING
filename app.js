@@ -636,7 +636,7 @@ async function abrirEdicaoInline(section){
  targets.forEach(t=>{if(t.type==='text'){t.element.setAttribute('contenteditable','true');t.element.dataset.inlineEditable='true';t.element.classList.add('inline-editing-field');}else if(t.type==='image'){
   const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp,image/gif';input.hidden=true;input.dataset.inlineImageInput=t.key;
   input.addEventListener('change',()=>{const file=input.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>{t.element.src=String(reader.result);};reader.readAsDataURL(file);}});
-  t.element.insertAdjacentElement('afterend',input);t.element.classList.add('inline-editing-image');t.element.addEventListener('click',()=>input.click(),{once:true});
+  t.element.insertAdjacentElement('afterend',input);t.element.classList.add('inline-editing-image');t.element.addEventListener('click',()=>input.click());
  }});
  const bar=document.createElement('div');bar.className='inline-tab-editor';bar.innerHTML='<strong>EDITANDO ESTA ABA</strong><span>Toque nos textos para alterar. Toque nas imagens para trocar.</span><div><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button></div><small data-inline-status></small>';section.prepend(bar);
  bar.querySelector('[data-inline-cancel]').addEventListener('click',()=>{fecharEdicaoInline();carregarConteudoCms().catch(()=>{});});
