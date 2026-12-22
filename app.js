@@ -31,3 +31,5 @@ document.getElementById('authForm').addEventListener('submit', async (event) => 
   await auth('signin');
 });
 document.getElementById('signUp').addEventListener('click', async () => auth('signup'));
+
+document.getElementById('githubLogin').addEventListener('click', async () => );
