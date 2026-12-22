@@ -24,7 +24,7 @@ function hasSavedProfile(meta = {}) { return Boolean(meta.rcpv_perfil_iniciado &
 
 function atualizarAtalhoJogador(session) {
   const logged = Boolean(session?.user);
-  if (botaoEntrar) botaoEntrar.hidden = false;
+  if (botaoEntrar) botaoEntrar.hidden = true;
   if (!logged) {
     if (accountAvatar) accountAvatar.hidden = false;
     if (accountAvatarImage) accountAvatarImage.hidden = true;
@@ -45,14 +45,72 @@ function atualizarAtalhoJogador(session) {
 }
 async function atualizarEstadoLogin() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (botaoEntrar) botaoEntrar.textContent = '⚙ Configurações';
+  if (botaoEntrar) botaoEntrar.hidden = true;
   atualizarAtalhoJogador(session);
 }
 
-accountAvatar?.addEventListener('click', async () => {
+const accountMenu = document.getElementById('accountMenu');
+accountAvatar?.addEventListener('click', () => {
+  if (!accountMenu) return;
+  accountMenu.hidden = !accountMenu.hidden;
+  accountAvatar.setAttribute('aria-expanded', String(!accountMenu.hidden));
+});
+document.addEventListener('click', event => {
+  if (accountMenu && !event.target.closest('.header-account')) {
+    accountMenu.hidden = true;
+    accountAvatar?.setAttribute('aria-expanded', 'false');
+  }
+});
+document.querySelectorAll('[data-page-link]').forEach(link => {
+  link.addEventListener('click', () => {
+    const page = link.dataset.pageLink;
+    document.querySelectorAll('.app-page').forEach(section => {
+      const active = section.dataset.page === page;
+      section.hidden = !active;
+      section.classList.toggle('page-active', active);
+    });
+    accountMenu && (accountMenu.hidden = true);
+    accountAvatar?.setAttribute('aria-expanded', 'false');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    history.replaceState(null, '', '#' + page);
+  });
+});
+document.querySelector('[data-account-action="profile"]')?.addEventListener('click', async () => {
+  if (accountMenu) accountMenu.hidden = true;
   try { await window.abrirPerfilRCPV(); }
   catch (error) { console.error('Não foi possível abrir o perfil:', error); }
 });
+document.querySelector('[data-account-action="settings"]')?.addEventListener('click', async () => {
+  if (accountMenu) accountMenu.hidden = true;
+  const { data: { session } } = await supabase.auth.getSession();
+  const form = document.getElementById('authForm');
+  const titulo = document.querySelector('#loginModal .dialog h2');
+  const dica = document.querySelector('.hint');
+  modal.classList.add('show');
+  if (session) {
+    form.hidden = true; dica.hidden = true;
+    titulo.textContent = 'Configurações da conta';
+    message.textContent = 'Conta conectada: ' + (session.user.email || 'usuário GitHub') + '.';
+    botaoSair.hidden = false;
+  } else {
+    form.hidden = false; dica.hidden = false;
+    titulo.textContent = 'Acesse sua conta';
+    message.textContent = 'Entre com GitHub ou e-mail para acessar sua conta.';
+    botaoSair.hidden = true;
+  }
+});
+function abrirPaginaAtual() {
+  const page = location.hash.replace('#','') || 'inicio';
+  const known = ['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall'];
+  const selected = known.includes(page) ? page : 'inicio';
+  document.querySelectorAll('.app-page').forEach(section => {
+    const active = section.dataset.page === selected;
+    section.hidden = !active;
+    section.classList.toggle('page-active', active);
+  });
+}
+window.addEventListener('hashchange', abrirPaginaAtual);
+abrirPaginaAtual();
 
 botaoEntrar?.addEventListener('click', async () => {
   const { data: { session } } = await supabase.auth.getSession();
