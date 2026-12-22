@@ -1,94 +1,69 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b100d"><title>RCPV 7 Rising</title><link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0a">
+<meta name="description" content="RCPV 7 Rising — plataforma de competições, jogos e comunidade eFootball.">
+<title>RCPV 7 Rising | Competições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
-<header><a class="brand" href="#inicio">RC<span>PV</span><b>7</b><small>RISING</small></a>
-<nav><a href="#inicio">Início</a><a href="#campeonatos">Campeonatos</a><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#comunidade">Comunidade</a><a href="#hall">Hall da Fama</a></nav>
-<button id="openLogin">Entrar</button></header>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="RCPV 7 Rising início"><span class="brand-mark"><b>R</b><i>C</i><em>7</em></span><span class="brand-name">RCPV 7 <strong>RISING</strong></span></a>
+  <nav aria-label="Navegação principal"><a href="#campeonatos">Campeonatos</a><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#comunidade">Comunidade</a><a href="#hall">Hall da Fama</a></nav>
+  <button id="openLogin" class="header-login">Entrar <span>↗</span></button>
+</header>
 <main>
-<section class="hero" id="inicio"><div><p class="eyebrow">A PLATAFORMA OFICIAL DE COMPETIÇÕES</p><h1>SEU JOGO.<br><em>SUA HISTÓRIA.</em></h1><p>Competições, rivalidade e comunidade em um só lugar. Entre em campo e conquiste seu espaço na RCPV 7 Rising.</p><a class="cta" href="#campeonatos">Explorar campeonatos →</a></div><div class="crest">R<span>7</span><small>RISING</small></div></section>
-<section id="campeonatos"><p class="eyebrow">DISPUTE • CONQUISTE • EVOLUA</p><h2>Campeonatos</h2><div class="cards"><article><b>🏆</b><small>COMPETIÇÃO PRINCIPAL</small><h3>Brasileirão Série A</h3><p>Uma nova temporada. Uma nova chance de fazer história.</p><label>EM PREPARAÇÃO</label></article><article><b>🌎</b><small>TORNEIO INTERNACIONAL</small><h3>Libertadores</h3><p>Os grandes clubes em busca da glória continental.</p><label>EM PREPARAÇÃO</label></article><article><b>⚡</b><small>FORMATOS ESPECIAIS</small><h3>Copas e desafios</h3><p>Novos torneios e oportunidades para todos.</p><label>EM PREPARAÇÃO</label></article></div></section>
-<section id="jogos"><p class="eyebrow">ACOMPANHE CADA CONFRONTO</p><h2>Jogos e resultados</h2><p class="muted">A agenda e os placares aparecerão aqui quando os campeonatos forem cadastrados.</p></section>
-<section id="classificacao"><p class="eyebrow">CADA PONTO CONTA</p><h2>Classificação</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Equipe</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody><tr><td colspan="8">A classificação será preenchida após o cadastro dos resultados.</td></tr></tbody></table></div></section>
-<section id="comunidade">
-  <p class="eyebrow">ÁREA DO JOGADOR</p>
-  <h2>Seu perfil. Suas conquistas.</h2>
-  <div class="cards">
-    <article>
-      <b>👤</b>
-      <h3>Perfil do jogador</h3>
-      <p>Personalize seu nome, apelido, foto e biografia.</p>
-      <button id="abrirMeuPerfil">Meu perfil</button>
-    </article>
-    <article>
-      <b>⚽</b>
-      <h3>Minha equipe</h3>
-      <p>Veja sua equipe e seus dados nas competições.</p>
-    </article>
-    <article>
-      <b>🏆</b>
-      <h3>Minhas conquistas</h3>
-      <p>Acompanhe seus títulos e estatísticas.</p>
-    </article>
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div><div class="hero-copy">
+    <p class="eyebrow"><span></span> A CASA DAS COMPETIÇÕES eFOOTBALL</p>
+    <h1>SEU JOGO.<br><span>SUA HISTÓRIA.</span></h1>
+    <p class="hero-desc">Entre em campo, dispute grandes campeonatos e construa seu legado na comunidade RCPV 7 Rising.</p>
+    <div class="hero-actions"><a class="cta-primary" href="#campeonatos">Explorar campeonatos <b>↗</b></a><a class="cta-quiet" href="#comunidade">Conhecer a comunidade</a></div>
+    <div class="hero-proof"><span><b>01</b> COMPETIÇÃO</span><span><b>02</b> COMUNIDADE</span><span><b>03</b> CONQUISTAS</span></div>
+  </div>
+  <div class="hero-art" aria-label="Identidade RCPV 7 Rising">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="eagle-emblem"><div class="wing wing-left"></div><div class="wing wing-right"></div><div class="eagle-head">R<span>7</span></div><div class="eagle-crown">♛</div><small>RISING</small></div>
+    <div class="art-caption">COMPETE <i>•</i> EVOLVE <i>•</i> CONQUISTA</div>
+  </div>
+  <div class="hero-index">RCPV <b>7</b> / 2026</div>
+</section>
+<section class="section-block" id="campeonatos">
+  <div class="section-heading"><div><p class="eyebrow">DISPUTE • CONQUISTE • EVOLUA</p><h2>CAMPEONATOS <span>EM DESTAQUE</span></h2></div><span class="section-count">01 / COMPETIÇÕES</span></div>
+  <div class="competition-grid">
+    <article class="competition-card featured"><div class="card-top"><span class="card-icon">🏆</span><span class="status">EM PREPARAÇÃO</span></div><p class="card-kicker">COMPETIÇÃO PRINCIPAL</p><h3>Brasileirão<br><em>Série A</em></h3><p>Uma nova temporada. Uma nova chance de fazer história.</p><a href="#jogos">Ver competição <b>↗</b></a><span class="card-watermark">A</span></article>
+    <article class="competition-card"><div class="card-top"><span class="card-icon">✦</span><span class="status">EM PREPARAÇÃO</span></div><p class="card-kicker">TORNEIO INTERNACIONAL</p><h3>Liberta<span>dores</span></h3><p>Os grandes clubes em busca da glória continental.</p><a href="#jogos">Ver competição <b>↗</b></a><span class="card-watermark">L</span></article>
+    <article class="competition-card"><div class="card-top"><span class="card-icon">⚡</span><span class="status">EM BREVE</span></div><p class="card-kicker">FORMATOS ESPECIAIS</p><h3>Copas &<br><span>Desafios</span></h3><p>Novos formatos e oportunidades para todos.</p><a href="#jogos">Ver novidades <b>↗</b></a><span class="card-watermark">C</span></article>
   </div>
 </section>
-<section id="hall"><p class="eyebrow">OS NOMES QUE FIZERAM HISTÓRIA</p><h2>Hall da Fama</h2><p class="muted">Campeões, vice-campeões, prêmios e recordes de cada temporada.</p></section>
+<section class="section-block split-section" id="jogos"><div><p class="eyebrow">ACOMPANHE CADA CONFRONTO</p><h2>O PRÓXIMO<br><span>CAPÍTULO.</span></h2><p class="section-copy">Fique por dentro da agenda, dos confrontos e dos resultados da temporada.</p></div><div class="empty-panel"><span class="panel-symbol">⌁</span><b>AGENDA DE JOGOS</b><p>Os próximos confrontos serão exibidos aqui assim que forem cadastrados.</p><small>AGUARDANDO ATUALIZAÇÃO</small></div></section>
+<section class="section-block" id="classificacao"><div class="section-heading"><div><p class="eyebrow">CADA PONTO CONTA</p><h2>TABELA <span>DE CLASSIFICAÇÃO</span></h2></div><span class="section-count">02 / TEMPORADA</span></div><div class="table-panel"><div class="table-title"><b>BRASILEIRÃO SÉRIE A</b><span>TEMPORADA ATUAL</span></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Equipe</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody><tr><td colspan="8">A classificação será preenchida após o cadastro dos resultados.</td></tr></tbody></table></div></div></section>
+<section class="community-section" id="comunidade"><div class="community-copy"><p class="eyebrow">SUA JORNADA COMEÇA AQUI</p><h2>FAÇA PARTE<br><span>DA ELITE.</span></h2><p>Crie seu perfil, represente sua equipe e registre cada conquista na comunidade.</p><button id="abrirMeuPerfil" class="cta-primary">Acessar meu perfil <b>↗</b></button></div><div class="community-features"><article><span>01</span><div><b>PERFIL DO JOGADOR</b><p>Mostre sua identidade, seu apelido e sua história.</p></div><i>↗</i></article><article><span>02</span><div><b>SUA EQUIPE</b><p>Tenha sua equipe representada na competição.</p></div><i>↗</i></article><article><span>03</span><div><b>SUAS CONQUISTAS</b><p>Construa seu histórico e deixe sua marca.</p></div><i>↗</i></article></div></section>
+<section class="hall-section" id="hall"><p class="eyebrow">OS NOMES QUE FIZERAM HISTÓRIA</p><h2>HALL DA <span>FAMA.</span></h2><p>Campeões, vice-campeões, prêmios e recordes de cada temporada.</p><div class="hall-line"></div></section>
 </main>
-<footer><b>RCPV 7 RISING</b><span>Competições • Comunidade • Conquistas</span></footer>
-<div class="modal" id="loginModal" aria-hidden="true"><div class="dialog"><button class="close" id="closeLogin">×</button><p class="eyebrow">ÁREA DO JOGADOR</p><h2>Acessar a RCPV 7 Rising</h2><form id="authForm">
- <button type="button" id="githubLogin" class="secondary">Entrar com GitHub</button> <label for="email">E-mail</label><input id="email" type="email" required placeholder="seuemail@exemplo.com"><label for="password">Senha</label><input id="password" type="password" required minlength="6" placeholder="Sua senha"><div class="actions"><button type="submit" id="signIn">Entrar</button><button type="button" id="signUp" class="secondary">Criar conta</button></div></form><p id="authMessage" role="status"></p><p class="hint">O acesso será habilitado quando a autenticação estiver configurada no Supabase.</p></div></div>
-<script type="module" src="app.js?v=9"></script>
-  
-<div class="modal" id="perfilDireto">
-  <div class="dialog perfil-dialog">
-    <p class="eyebrow">RCPV 7 RISING</p>
-    <h2>Meu perfil</h2>
-    <div class="perfil-topbar"><span>PERSONALIZE SUA CONTA</span><button class="close" id="fecharPerfil" type="button" aria-label="Fechar perfil">✕</button></div>
-    <div id="modoEscolha" class="modo-escolha">
-      <h3>Como quer aparecer na comunidade?</h3>
-      <p>Escolha uma opção para começar seu perfil.</p>
-      <button type="button" id="escolherAvatar" class="modo-card"><span>🧍</span><b>Criar meu avatar</b><small>Monte seu jogador com cabelo, barba e uniforme.</small></button>
-      <button type="button" id="escolherFoto" class="modo-card"><span>📷</span><b>Usar minha foto</b><small>Escolha uma imagem da galeria do celular.</small></button>
-    </div>
-    <div id="areaPersonalizacao" hidden>
-    <div class="avatar-preview" id="avatarPreview" aria-label="Prévia do seu boneco de jogador"></div>
-
-    <label for="fotoPerfil">Escolher foto do celular</label>
-    <input type="file" id="fotoPerfil" accept="image/*">
-
-    <div class="avatar-editor" id="avatarEditor">
-      <div class="avatar-editor-heading"><strong>Monte seu jogador</strong><span>PERSONALIZE SEU PERSONAGEM</span></div>
-      <div class="avatar-controls">
-        <label for="avPele">Tom de pele</label><select id="avPele"><option value="#f1c7a5">Claro</option><option value="#d99b72">Moreno claro</option><option value="#a96845">Moreno</option><option value="#70432f">Escuro</option></select>
-        <label for="avCabelo">Cabelo</label><select id="avCabelo"><option value="curto">Curto</option><option value="degrade">Degradê</option><option value="cacheado">Cacheado</option><option value="crespo">Crespo</option><option value="longo">Longo</option><option value="careca">Careca</option></select>
-        <label for="avCorCabelo">Cor do cabelo</label><select id="avCorCabelo"><option value="#171717">Preto</option><option value="#4b2b1d">Castanho</option><option value="#a96c32">Loiro</option><option value="#d8d8d8">Grisalho</option><option value="#c83b35">Vermelho</option></select>
-        <label for="avSobrancelha">Sobrancelha</label><select id="avSobrancelha"><option value="normal">Normal</option><option value="grossa">Grossa</option><option value="fina">Fina</option></select>
-        <label for="avBarba">Barba</label><select id="avBarba"><option value="nenhuma">Sem barba</option><option value="bigode">Bigode</option><option value="cavanhaque">Cavanhaque</option><option value="barba">Barba completa</option></select>
-        <label for="avBlusa">Blusa</label><select id="avBlusa"><option value="#e43e42">Vermelha</option><option value="#54b96b">Verde</option><option value="#f2f2f2">Branca</option><option value="#2457a6">Azul</option><option value="#171717">Preta</option><option value="#f0c342">Amarela</option></select>
-        <label for="avShort">Short</label><select id="avShort"><option value="#202a35">Preto</option><option value="#f2f2f2">Branco</option><option value="#2457a6">Azul</option><option value="#54b96b">Verde</option><option value="#e43e42">Vermelho</option></select>
-        <label for="avCalcado">Calçado</label><select id="avCalcado"><option value="tenis">Tênis</option><option value="chuteira">Chuteira</option><option value="chinelo">Chinelo</option></select>
-        <label for="avAcessorio">Acessório</label><select id="avAcessorio"><option value="nenhum">Nenhum</option><option value="relogio">Relógio</option><option value="corrente">Corrente</option><option value="oculos">Óculos</option><option value="brinco">Brinco</option><option value="bone">Boné</option></select>
-      </div>
-      <p class="avatar-tip">Escolha as opções e veja seu jogador mudar na hora.</p>
-    </div>
-
-    </div>
-    <label for="nomePerfil">Nome do jogador</label>
-    <input id="nomePerfil" placeholder="Seu nome">
-
-    <label for="apelidoPerfil">Apelido no jogo</label>
-    <input id="apelidoPerfil" placeholder="Seu apelido">
-
-    <label for="equipePerfil">Equipe</label>
-    <input id="equipePerfil" placeholder="Sua equipe">
-
-    <label for="bioPerfil">Biografia</label>
-    <textarea id="bioPerfil" placeholder="Fale sobre você"></textarea>
-
-    <button type="button" id="salvarPerfil">Salvar perfil</button>
-    <p id="mensagemPerfil"></p>
-  </div>
-</div>
+<footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark"><b>R</b><i>C</i><em>7</em></span><span class="brand-name">RCPV 7 <strong>RISING</strong></span></a><span>COMPETIÇÕES • COMUNIDADE • CONQUISTAS</span><small>© 2026 RCPV 7 RISING</small></footer>
+<div class="modal" id="loginModal" aria-hidden="true"><div class="dialog login-dialog"><button class="close" id="closeLogin" type="button" aria-label="Fechar">×</button><p class="eyebrow">ÁREA DO JOGADOR</p><h2>Acesse sua conta</h2><form id="authForm"><button type="button" id="githubLogin" class="github-button">Entrar com GitHub</button><div class="form-separator"><span>OU CONTINUE COM E-MAIL</span></div><label for="email">E-mail</label><input id="email" type="email" required placeholder="seuemail@exemplo.com"><label for="password">Senha</label><input id="password" type="password" required minlength="6" placeholder="Sua senha"><div class="actions"><button type="submit" id="signIn">Entrar</button><button type="button" id="signUp" class="secondary">Criar conta</button></div></form><p id="authMessage" role="status"></p><p class="hint">Entre ou crie sua conta para acessar a área do jogador.</p></div></div>
+<div class="modal profile-modal" id="perfilDireto" aria-hidden="true"><div class="dialog perfil-dialog">
+  <div class="profile-modal-head"><div><p class="eyebrow">RCPV 7 RISING / PLAYER AREA</p><h2>Seu perfil<span>.</span></h2></div><button class="close" id="fecharPerfil" type="button" aria-label="Fechar perfil">×</button></div>
+  <div id="modoEscolha" class="modo-escolha"><h3>Como você quer aparecer?</h3><p>Escolha sua identidade na comunidade.</p><div class="mode-grid"><button type="button" id="escolherAvatar" class="modo-card"><span class="mode-icon">◈</span><b>CRIAR AVATAR</b><small>Personalize seu jogador do seu jeito.</small><i>↗</i></button><button type="button" id="escolherFoto" class="modo-card"><span class="mode-icon">▧</span><b>USAR MINHA FOTO</b><small>Escolha uma imagem da galeria.</small><i>↗</i></button></div></div>
+  <div id="areaPersonalizacao" hidden><div class="profile-preview-row"><div class="avatar-preview" id="avatarPreview" aria-label="Prévia do seu jogador"></div><div class="preview-copy"><span>PLAYER IDENTITY</span><h3>Monte seu jogador</h3><p>As alterações aparecem na prévia em tempo real.</p><label class="upload-photo" for="fotoPerfil">＋ Escolher foto do celular</label><input type="file" id="fotoPerfil" accept="image/*"></div></div>
+  <div class="avatar-editor" id="avatarEditor"><div class="avatar-editor-heading"><strong>PERSONALIZAÇÃO</strong><span>APARÊNCIA DO JOGADOR</span></div><div class="avatar-controls">
+    <label for="avPele">Tom de pele</label><select id="avPele"><option value="#f1c7a5">Claro</option><option value="#d99b72">Moreno claro</option><option value="#a96845">Moreno</option><option value="#70432f">Escuro</option></select>
+    <label for="avCabelo">Cabelo</label><select id="avCabelo"><option value="curto">Curto</option><option value="degrade">Degradê</option><option value="cacheado">Cacheado</option><option value="crespo">Crespo</option><option value="longo">Longo</option><option value="careca">Careca</option></select>
+    <label for="avCorCabelo">Cor do cabelo</label><select id="avCorCabelo"><option value="#171717">Preto</option><option value="#4b2b1d">Castanho</option><option value="#a96c32">Loiro</option><option value="#d8d8d8">Grisalho</option><option value="#c83b35">Vermelho</option></select>
+    <label for="avSobrancelha">Sobrancelha</label><select id="avSobrancelha"><option value="normal">Normal</option><option value="grossa">Grossa</option><option value="fina">Fina</option></select>
+    <label for="avBarba">Barba</label><select id="avBarba"><option value="nenhuma">Sem barba</option><option value="bigode">Bigode</option><option value="cavanhaque">Cavanhaque</option><option value="barba">Barba completa</option></select>
+    <label for="avBlusa">Blusa</label><select id="avBlusa"><option value="#e43e42">Vermelha</option><option value="#54b96b">Verde</option><option value="#f2f2f2">Branca</option><option value="#2457a6">Azul</option><option value="#171717">Preta</option><option value="#f0c342">Amarela</option></select>
+    <label for="avShort">Short</label><select id="avShort"><option value="#202a35">Preto</option><option value="#f2f2f2">Branco</option><option value="#2457a6">Azul</option><option value="#54b96b">Verde</option><option value="#e43e42">Vermelho</option></select>
+    <label for="avCalcado">Calçado</label><select id="avCalcado"><option value="tenis">Tênis</option><option value="chuteira">Chuteira</option><option value="chinelo">Chinelo</option></select>
+    <label for="avAcessorio">Acessório</label><select id="avAcessorio"><option value="nenhum">Nenhum</option><option value="relogio">Relógio</option><option value="corrente">Corrente</option><option value="oculos">Óculos</option><option value="brinco">Brinco</option><option value="bone">Boné</option></select>
+  </div></div></div>
+  <div class="profile-fields"><div class="field-pair"><label for="nomePerfil">Nome do jogador<input id="nomePerfil" placeholder="Seu nome"></label><label for="apelidoPerfil">Apelido no jogo<input id="apelidoPerfil" placeholder="Seu apelido"></label></div><label for="equipePerfil">Equipe<input id="equipePerfil" placeholder="Sua equipe"></label><label for="bioPerfil">Biografia<textarea id="bioPerfil" placeholder="Conte um pouco sobre você"></textarea></label><button type="button" id="salvarPerfil" class="save-profile">Salvar perfil <b>↗</b></button><p id="mensagemPerfil" role="status"></p></div>
+</div></div>
+<script type="module" src="app.js?v=10"></script>
+</body></html>
