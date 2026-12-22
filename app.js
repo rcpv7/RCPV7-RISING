@@ -36,7 +36,10 @@ function atualizarAtalhoJogador(session) {
   if (accountAvatar) accountAvatar.hidden = false;
   const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return ''; } })();
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
-  if (accountAvatarInitial) accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
+  if (accountAvatarInitial) {
+    accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
+    accountAvatarInitial.hidden = Boolean(foto);
+  }
   if (accountAvatarImage) {
     accountAvatarImage.src = foto;
     accountAvatarImage.hidden = !foto;
