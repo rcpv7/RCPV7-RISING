@@ -214,29 +214,47 @@ document.querySelectorAll('.avatarChoice').forEach(botao => {
 });
 
 fotoInput?.addEventListener('change', () => {
-  const arquivo = fotoInput.files[0];
-
+  const arquivo = fotoInput.files && fotoInput.files[0];
   if (!arquivo) return;
 
   if (!arquivo.type.startsWith('image/')) {
     mensagem.textContent = 'Escolha um arquivo de imagem.';
-    return;
-  }
-
-  if (arquivo.size > 2 * 1024 * 1024) {
-    mensagem.textContent = 'A foto deve ter no máximo 2 MB.';
     fotoInput.value = '';
     return;
   }
 
+  if (arquivo.size > 8 * 1024 * 1024) {
+    mensagem.textContent = 'A foto deve ter no máximo 8 MB.';
+    fotoInput.value = '';
+    return;
+  }
+
+  mensagem.textContent = 'Preparando foto...';
   const leitor = new FileReader();
 
   leitor.onload = () => {
-    imagemPerfil = leitor.result;
-    mostrarImagem();
-    mensagem.textContent = 'Foto selecionada!';
+    const imagem = new Image();
+    imagem.onload = () => {
+      const limite = 480;
+      const escala = Math.min(1, limite / Math.max(imagem.width, imagem.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(imagem.width * escala));
+      canvas.height = Math.max(1, Math.round(imagem.height * escala));
+      const contexto = canvas.getContext('2d');
+      contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+      imagemPerfil = canvas.toDataURL('image/jpeg', 0.72);
+      mostrarImagem();
+      mensagem.textContent = 'Foto pronta! Toque em Salvar perfil.';
+    };
+    imagem.onerror = () => {
+      mensagem.textContent = 'Não foi possível abrir essa imagem.';
+    };
+    imagem.src = leitor.result;
   };
 
+  leitor.onerror = () => {
+    mensagem.textContent = 'Não foi possível ler essa foto.';
+  };
   leitor.readAsDataURL(arquivo);
 });
 
