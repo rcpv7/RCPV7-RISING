@@ -199,3 +199,8 @@ body.perfil-aberto{overflow:hidden}.perfil-dialog{overscroll-behavior:contain}
 #accountPasswordMessage{font-size:11px;color:#b8d6bb;min-height:16px}
 .account-signout{margin:0 26px 24px;padding:11px 15px;background:transparent;border:1px solid #8b4848;color:#f0b5b5;font-size:10px;font-weight:800;cursor:pointer}
 @media(max-width:580px){.account-details{padding:18px 18px 8px}.account-detail-row{flex-direction:column;gap:6px}.account-detail-row strong{text-align:left;max-width:100%}.account-password-area{margin:12px 18px 18px}.account-signout{margin-left:18px}}
+
+/* Destaque e garante a exibição do gerenciamento da conta no menu do perfil */
+.account-menu #openAccountManagement{display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:46px;margin-top:4px;padding:14px 12px!important;border:1px solid #527b58!important;background:#19291d!important;color:#f3fff4!important;font-size:12px!important;font-weight:800!important;position:relative;z-index:2}
+.account-menu #openAccountManagement::before{content:"▣";display:inline-block;margin-right:9px;color:#9bd6a4}
+.account-menu #openAccountManagement:hover,.account-menu #openAccountManagement:focus{background:#27452e!important}
