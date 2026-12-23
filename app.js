@@ -697,7 +697,7 @@ async function abrirEdicaoInline(section){
  }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
- bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
@@ -729,15 +729,59 @@ async function abrirEdicaoInline(section){
   bar.classList.toggle('inline-editor-selecting',selectMode);
   bar.querySelector('[data-inline-status]').textContent=selectMode?'Toque no texto, foto, botão ou bloco que deseja editar.':'Seleção desativada.';
  });
+ const moveElementButton=bar.querySelector('[data-inline-move-element]');
+ let moveElementMode=false,elementDragging=false,elementPointerId=null,elementStartX=0,elementStartY=0,elementStartLeft=0,elementStartTop=0;
+ const selectTargetFromEvent=event=>{
+  const hit=event.target.closest('[data-cms-layout]');
+  if(!hit||!section.contains(hit))return null;
+  return targets.find(t=>t.element===hit&&t.type==='layout')||{key:hit.dataset.cmsLayout,type:'layout',element:hit,label:hit.tagName.toLowerCase()};
+ };
+ const showSelectedTarget=target=>{
+  if(!target)return;
+  selectedTarget=target;toolsBox.hidden=false;
+  toolsBox.querySelector('[data-selected-name]').textContent='Selecionado: '+(target.label||target.element.tagName.toLowerCase());
+  updateControlValues();
+ };
+ selectButton.addEventListener('click',()=>{
+  moveElementMode=false;moveElementButton.setAttribute('aria-pressed','false');moveElementButton.textContent='↔ Mover elemento';
+  bar.classList.remove('inline-editor-moving-element');
+ });
+ moveElementButton.addEventListener('click',()=>{
+  moveElementMode=!moveElementMode;
+  moveElementButton.setAttribute('aria-pressed',String(moveElementMode));
+  moveElementButton.textContent=moveElementMode?'✓ Arraste o selecionado':'↔ Mover elemento';
+  selectMode=false;selectButton.setAttribute('aria-pressed','false');selectButton.textContent='▣ Selecionar elemento';
+  bar.classList.toggle('inline-editor-moving-element',moveElementMode);
+  bar.querySelector('[data-inline-status]').textContent=moveElementMode?(selectedTarget?'Arraste o elemento selecionado diretamente na página.':'Primeiro selecione um elemento; depois arraste-o.'):'Movimentação desativada.';
+ });
  section.addEventListener('click',event=>{
   if(!selectMode||bar.contains(event.target))return;
-  const el=event.target.closest('[data-cms-layout]');
-  if(!el||!section.contains(el))return;
-  event.preventDefault();event.stopPropagation();
-  selectedTarget=targets.find(t=>t.element===el&&t.type==='layout')||{key:el.dataset.cmsLayout,type:'layout',element:el,label:el.tagName.toLowerCase()};
-  toolsBox.hidden=false;toolsBox.querySelector('[data-selected-name]').textContent='Selecionado: '+selectedTarget.label;
-  updateControlValues();
+  const target=selectTargetFromEvent(event);if(!target)return;
+  event.preventDefault();event.stopPropagation();showSelectedTarget(target);
  },true);
+ section.addEventListener('pointerdown',event=>{
+  if(!moveElementMode||!selectedTarget||bar.contains(event.target)||!selectedTarget.element.contains(event.target))return;
+  if(event.button!==undefined&&event.button!==0)return;
+  const el=selectedTarget.element;
+  elementDragging=true;elementPointerId=event.pointerId;elementStartX=event.clientX;elementStartY=event.clientY;
+  elementStartLeft=parseFloat(el.style.left)||0;elementStartTop=parseFloat(el.style.top)||0;
+  el.style.position='relative';el.setPointerCapture?.(event.pointerId);
+  event.preventDefault();event.stopPropagation();
+ },true);
+ section.addEventListener('pointermove',event=>{
+  if(!elementDragging||event.pointerId!==elementPointerId)return;
+  const el=selectedTarget.element;
+  el.style.left=(elementStartLeft+event.clientX-elementStartX)+'px';
+  el.style.top=(elementStartTop+event.clientY-elementStartY)+'px';
+  updateControlValues();event.preventDefault();
+ },true);
+ const finishElementDrag=event=>{
+  if(!elementDragging||event.pointerId!==elementPointerId)return;
+  elementDragging=false;elementPointerId=null;
+  bar.querySelector('[data-inline-status]').textContent='Posição atualizada. Toque em Salvar alterações para publicar.';
+ };
+ section.addEventListener('pointerup',finishElementDrag,true);
+ section.addEventListener('pointercancel',finishElementDrag,true);
  controls.forEach(k=>toolsBox.querySelector('[data-layout-control="'+k+'"]').addEventListener('input',applySelected));
  toolsBox.querySelector('[data-layout-reset]').addEventListener('click',()=>{
   if(!selectedTarget)return;
