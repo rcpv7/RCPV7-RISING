@@ -1116,4 +1116,47 @@ document.querySelector('[data-page-link="editor"]')?.addEventListener('click',()
 // Conteúdo público e edição direta nas abas.
 (async()=>{await renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));await carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));await ativarEdicaoNasAbas();})();
 
+
+// Navegação com estado ativo e efeitos discretos de entrada (sem interferir no Editor Visual).
+(function iniciarExperienciaRolagemRcpv7(){
+  const nav=document.querySelector('.site-navigation');
+  const links=[...document.querySelectorAll('.site-navigation [data-page-link]')];
+  const atualizarNav=page=>{
+    links.forEach(link=>{
+      const active=link.dataset.pageLink===page;
+      if(active)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+      if(active&&nav){
+        const rail=link.parentElement;
+        const left=link.offsetLeft-(rail.clientWidth-link.offsetWidth)/2;
+        rail.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+      }
+    });
+  };
+  const paginaAtual=()=>document.querySelector('.app-page:not([hidden])')?.dataset.page||'inicio';
+  atualizarNav(paginaAtual());
+  links.forEach(link=>link.addEventListener('click',()=>atualizarNav(link.dataset.pageLink)));
+  const atualizarSombra=()=>nav?.classList.toggle('is-scrolled',window.scrollY>12);
+  window.addEventListener('scroll',atualizarSombra,{passive:true});
+  atualizarSombra();
+
+  const prepararRevelacoes=()=>{
+    const activePage=document.querySelector('.app-page:not([hidden])');
+    if(!activePage||activePage.closest('.visual-editor-preview'))return;
+    const targets=activePage.querySelectorAll('.competition-card,.home-info-card,.people-card,.testimonial-card,.how-card,.community-features article,.table-panel,.empty-panel');
+    if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+    }),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+    targets.forEach((el,index)=>{
+      if(el.closest('.visual-editor-preview')||el.closest('.inline-tab-editor'))return;
+      el.classList.add('scroll-reveal');
+      el.style.transitionDelay=(Math.min(index,5)*45)+'ms';
+      observer.observe(el);
+    });
+  };
+  document.querySelectorAll('[data-page-link]').forEach(link=>link.addEventListener('click',()=>setTimeout(prepararRevelacoes,80)));
+  prepararRevelacoes();
+})();
+
 mostrarImagem();
