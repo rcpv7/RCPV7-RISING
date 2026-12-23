@@ -161,7 +161,7 @@ document.getElementById('accountSignOut')?.addEventListener('click', async () =>
 });
 function abrirPaginaAtual() {
   const page = location.hash.replace('#','') || 'inicio';
-  const known = ['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
+  const known = ['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
   const selected = known.includes(page) ? page : 'inicio';
   document.querySelectorAll('.app-page').forEach(section => {
     const active = selected === 'inicio' ? !['campeonatos', 'jogos', 'classificacao', 'noticias', 'comunidade', 'hall'].includes(section.dataset.page) : section.dataset.page === selected;
@@ -653,24 +653,20 @@ function aplicarConteudoCms(){
 
 let rcpvInlineEditingSection=null;
 async function ativarEdicaoNasAbas(){
+ document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
- const podeEditar=['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
- document.querySelectorAll('main section[data-page]').forEach(section=>{
-   const existente=section.querySelector('.inline-edit-trigger');
-   if(!podeEditar){existente?.remove();return;}
-   if(existente)return;
-   const b=document.createElement('button');
-   b.type='button';b.className='inline-edit-trigger';b.textContent='✎ Editar esta aba';
-   b.addEventListener('click',()=>abrirEdicaoInline(section));
-   section.appendChild(b);
- });
+ const item=document.getElementById('openVisualEditor');
+ if(item)item.hidden=!['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
 }
+let rcpvEditorPlaceholder=null;
 function fecharEdicaoInline(){
  if(!rcpvInlineEditingSection)return;
  rcpvInlineEditingSection.querySelectorAll('[data-inline-editable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('data-inline-editable');el.classList.remove('inline-editing-field');});
  rcpvInlineEditingSection.querySelectorAll('[data-inline-image-input]').forEach(el=>el.remove());
  rcpvInlineEditingSection.querySelectorAll('.inline-editing-image').forEach(el=>el.classList.remove('inline-editing-image'));
- document.querySelector('.inline-tab-editor')?.remove();rcpvInlineEditingSection=null;
+ document.querySelector('.inline-tab-editor')?.remove();
+ if(rcpvEditorPlaceholder&&rcpvEditorPlaceholder.parentNode){rcpvEditorPlaceholder.parentNode.insertBefore(rcpvInlineEditingSection,rcpvEditorPlaceholder);rcpvEditorPlaceholder.remove();}
+ rcpvEditorPlaceholder=null;rcpvInlineEditingSection=null;
 }
 
 async function abrirEdicaoInline(section){
@@ -703,7 +699,8 @@ async function abrirEdicaoInline(section){
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- document.body.appendChild(bar);
+ const controlsHost=document.getElementById('visualEditorControls');
+ (controlsHost||document.body).appendChild(bar);
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
  const selectButton=bar.querySelector('[data-inline-select]');
@@ -1087,6 +1084,33 @@ async function abrirPainelAdmin(){
 prepararPainelAdmin();
 supabase.auth.onAuthStateChange(()=>{setTimeout(()=>{atualizarAcessoAdmin();ativarEdicaoNasAbas();},0);});
 atualizarAcessoAdmin();
+
+async function prepararEditorVisual(){
+ const status=document.getElementById('visualEditorAccessStatus'),select=document.getElementById('visualEditorPageSelect');
+ const role=await consultarPapelAdmin().catch(()=>null);
+ const allowed=['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
+ if(!allowed){if(status)status.textContent='Acesso restrito ao dono e aos administradores autorizados.';document.getElementById('visualEditorLaunch')?.setAttribute('hidden','');return;}
+ if(status)status.textContent='Acesso autorizado. Escolha uma página para começar.';
+ if(select&&!select.options.length)select.innerHTML=rcpvCmsSections.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
+}
+document.getElementById('visualEditorStart')?.addEventListener('click',async()=>{
+ const role=await consultarPapelAdmin().catch(()=>null);
+ if(!['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase())){alert('Acesso restrito ao dono e aos administradores.');return;}
+ const id=document.getElementById('visualEditorPageSelect')?.value,section=document.querySelector('main section[data-page="'+id+'"]');
+ if(!section)return;
+ await carregarConteudoCms().catch(()=>{});
+ const preview=document.getElementById('visualEditorPreview');
+ document.getElementById('visualEditorLaunch').hidden=true;document.getElementById('visualEditorWorkspace').hidden=false;
+ document.getElementById('visualEditorCurrentTitle').textContent='EDITANDO: '+(rcpvCmsSections.find(x=>x[0]===id)?.[1]||id).toUpperCase();
+ rcpvEditorPlaceholder=document.createComment('posição original da página '+id);
+ section.parentNode.insertBefore(rcpvEditorPlaceholder,section);preview.appendChild(section);section.hidden=false;
+ await abrirEdicaoInline(section);
+});
+document.getElementById('visualEditorBack')?.addEventListener('click',()=>{
+ if(rcpvInlineEditingSection)fecharEdicaoInline();
+ document.getElementById('visualEditorWorkspace').hidden=true;document.getElementById('visualEditorLaunch').hidden=false;
+});
+document.querySelector('[data-page-link="editor"]')?.addEventListener('click',()=>{setTimeout(prepararEditorVisual,0);});
 
 // Conteúdo público e edição direta nas abas.
 (async()=>{await renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));await carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));await ativarEdicaoNasAbas();})();
