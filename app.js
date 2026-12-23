@@ -325,6 +325,28 @@ function atualizarCartaoJogador(perfil = {}) {
   if (team) team.textContent = perfil.rcpv_equipe || 'EQUIPE NÃO INFORMADA';
   if (bio) bio.textContent = perfil.rcpv_bio || '';
 }
+function sincronizarPreviaEquipe(){
+  const rail=document.getElementById('homeTeamPreview');
+  const cards=[...document.querySelectorAll('#organizacao .person-card')];
+  if(!rail||!cards.length)return;
+  rail.replaceChildren();
+  cards.forEach((source,index)=>{
+    const card=document.createElement('article');
+    card.className='home-preview-card home-team-profile';
+    const role=source.querySelector('small')?.textContent?.trim()||'EQUIPE RCPV7';
+    const image=source.querySelector('.person-photo-image');
+    const name=source.querySelector('h3')?.textContent?.trim()||'Integrante da equipe';
+    const description=source.querySelector('p')?.textContent?.trim()||'Equipe responsável pela organização do campeonato.';
+    const tag=document.createElement('span');tag.textContent=String(index+1).padStart(2,'0')+' / '+role;
+    const photo=document.createElement('div');photo.className='home-team-profile-photo';
+    if(image?.getAttribute('src')){
+      const img=document.createElement('img');img.src=image.getAttribute('src');img.alt='Foto de '+name;photo.appendChild(img);
+    }else{photo.textContent='R7';}
+    const title=document.createElement('h3');title.textContent=name;
+    const bio=document.createElement('p');bio.textContent=description;
+    card.append(tag,photo,title,bio);rail.appendChild(card);
+  });
+}
 function aplicarFotoFundadorInicio(perfil = {}, fotoLocal = '') {
   const fotoPerfilPublica = perfil.rcpv_foto_url || '';
   const fotoCms = rcpvCmsData?.['image:organizacao:0'] || '';
@@ -652,6 +674,7 @@ async function carregarConteudoCms(){
   if(error)throw error;
   rcpvCmsData=data?.content_value&&typeof data.content_value==='object'?data.content_value:{};
   aplicarConteudoCms();
+  sincronizarPreviaEquipe();
 }
 function aplicarLayoutCms(target){
  const v=rcpvCmsData['layout:'+target.key]||rcpvCmsData[target.key];
@@ -941,6 +964,7 @@ async function abrirEdicaoInline(section){
    rcpvCmsData=next;
    files.forEach(input=>{if(input.files?.length)input.value='';});
    aplicarConteudoCms();
+   sincronizarPreviaEquipe();
    status.textContent='✓ Salvo com sucesso! Textos e fotos já estão publicados no site.';
    save.textContent='Salvo ✓';
    save.disabled=false;
@@ -990,7 +1014,7 @@ function renderizarEditorCms(){
       }
       const {error}=await supabase.from('site_content').upsert({content_key:RCPV_CMS_KEY,content_value:next,updated_at:new Date().toISOString(),updated_by:user?.id||null},{onConflict:'content_key'});
       if(error)throw error;
-      rcpvCmsData=next;aplicarConteudoCms();renderFields();status.textContent='Alterações publicadas e salvas!';
+      rcpvCmsData=next;aplicarConteudoCms();sincronizarPreviaEquipe();renderFields();status.textContent='Alterações publicadas e salvas!';
     }catch(error){status.textContent='Não foi possível salvar: '+error.message+' — confira se executou supabase/site_cms_setup.sql.';}
     finally{save.disabled=false;}
   });
