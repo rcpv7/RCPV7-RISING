@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "RCPV 7 Rising",
+  "short_name": "RCPV7",
+  "description": "Competições, jogos e comunidade eFootball da RCPV 7 Rising.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080d0a",
+  "theme_color": "#080d0a",
+  "icons": [
+    {
+      "src": "./icons/rcpv7-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/rcpv7-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
