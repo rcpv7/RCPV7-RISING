@@ -584,7 +584,8 @@ function coletarAlvosCms(){
     let index=0;
     section.querySelectorAll('h1,h2,h3,p,span,b,strong,small,a,button,td,th,li,label').forEach(el=>{
       const heading=el.matches('h1,h2,h3');
-      if((el.children.length&&!heading)||(!heading&&el.closest('h1,h2,h3'))||!el.textContent.trim()||el.closest('.account-menu,.admin-modal,.modal,.crop-modal,.inline-tab-editor'))return;
+      // Evita editar pais com filhos: textContent apagaria spans, ícones e estilos internos.
+      if(el.children.length||(!heading&&el.closest('h1,h2,h3'))||!el.textContent.trim()||el.closest('.account-menu,.admin-modal,.modal,.crop-modal,.inline-tab-editor'))return;
       if(el.matches('script,style'))return;
       const key='text:'+sectionKey+':'+(index++);
       el.dataset.cmsKey=key;
@@ -618,6 +619,7 @@ function aplicarLayoutCms(target){
  const v=rcpvCmsData['layout:'+target.key]||rcpvCmsData[target.key];
  if(!v||typeof v!=='object')return;
  const el=target.element;
+ if(Number.isFinite(v.x)||Number.isFinite(v.y))el.style.position=v.position||'relative';
  if(Number.isFinite(v.x))el.style.left=v.x+'px';
  if(Number.isFinite(v.y))el.style.top=v.y+'px';
  if(Number.isFinite(v.width)&&v.width>0)el.style.width=v.width+'px';
@@ -810,7 +812,7 @@ async function abrirEdicaoInline(section){
   dragHandle.setPointerCapture?.(event.pointerId);
   event.preventDefault();
  });
- dragHandle.addEventListener('pointermove',event=>{
+ document.addEventListener('pointermove',event=>{
   if(!dragging)return;
   const rect=bar.getBoundingClientRect();
   const left=Math.max(0,Math.min(window.innerWidth-rect.width,startLeft+event.clientX-startX));
@@ -867,6 +869,7 @@ async function abrirEdicaoInline(section){
      const x=parseFloat(el.style.left),y=parseFloat(el.style.top),width=parseFloat(el.style.width),height=parseFloat(el.style.height),fontSize=parseFloat(el.style.fontSize),scale=parseFloat(el.style.scale);
      const layout={};
      if(Number.isFinite(x))layout.x=x;if(Number.isFinite(y))layout.y=y;
+     if(Number.isFinite(x)||Number.isFinite(y))layout.position=el.style.position||'relative';
      if(Number.isFinite(width)&&width>0)layout.width=width;if(Number.isFinite(height)&&height>0)layout.height=height;
      if(Number.isFinite(fontSize)&&fontSize>0)layout.fontSize=fontSize;if(Number.isFinite(scale)&&scale>0)layout.scale=scale;
      if(Object.keys(layout).length)next['layout:'+t.key]=layout;
