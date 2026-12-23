@@ -98,7 +98,7 @@ document.querySelectorAll('[data-page-link]').forEach(link => {
   link.addEventListener('click', () => {
     const page = link.dataset.pageLink;
     document.querySelectorAll('.app-page').forEach(section => {
-      const active = page === 'inicio' ? !['campeonatos', 'jogos', 'classificacao', 'noticias', 'comunidade', 'hall'].includes(section.dataset.page) : section.dataset.page === page;
+      const active = section.dataset.page === page;
       section.hidden = !active;
       section.classList.toggle('page-active', active && page !== 'inicio');
     });
@@ -164,7 +164,7 @@ function abrirPaginaAtual() {
   const known = ['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
   const selected = known.includes(page) ? page : 'inicio';
   document.querySelectorAll('.app-page').forEach(section => {
-    const active = selected === 'inicio' ? !['campeonatos', 'jogos', 'classificacao', 'noticias', 'comunidade', 'hall'].includes(section.dataset.page) : section.dataset.page === selected;
+    const active = section.dataset.page === selected;
     section.hidden = !active;
     section.classList.toggle('page-active', active && selected !== 'inicio');
   });
