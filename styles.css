@@ -416,3 +416,81 @@ body{
 .brand-name strong{display:inline-block;width:max-content;margin-top:3px;padding:1px 5px 2px;background:linear-gradient(180deg,#f4f7f3,#cbd2cc);color:#080d0a;-webkit-text-fill-color:#080d0a;font-size:9px;line-height:1.05;letter-spacing:3px;text-shadow:none;}
 .footer-brand .brand-name strong{font-size:7px;padding:1px 4px 2px;}
 @media(max-width:520px){.brand-name strong{font-size:8px;letter-spacing:2.5px;}}
+
+
+/* Navegação principal separada do menu da conta */
+.site-navigation{
+  position:relative;
+  z-index:18;
+  width:100%;
+  background:rgba(10,17,12,.96);
+  border-bottom:1px solid rgba(116,153,122,.28);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.site-navigation-inner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 clamp(12px,3vw,42px);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.site-navigation-inner::-webkit-scrollbar{display:none}
+.site-navigation .nav-link{
+  flex:0 0 auto;
+  min-height:46px;
+  padding:0 12px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:#bdcabe;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.2px;
+  white-space:nowrap;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.site-navigation .nav-link:hover,
+.site-navigation .nav-link:focus-visible{
+  color:#fff;
+  border-bottom-color:var(--green);
+  background:rgba(85,189,112,.07);
+  outline:none;
+}
+.account-menu .account-menu-heading small{content:"";display:block}
+.account-menu button[data-account-action],
+.account-menu #openAdminPanel,
+.account-menu #openVisualEditor{
+  display:block;
+  width:100%;
+  min-height:43px;
+  padding:12px 14px;
+  border:0;
+  border-bottom:1px solid rgba(108,135,112,.18);
+  background:transparent;
+  color:#e8efe8;
+  text-align:left;
+  font-size:11px;
+  font-weight:700;
+}
+.account-menu button[data-account-action]:hover,
+.account-menu #openAdminPanel:hover,
+.account-menu #openVisualEditor:hover{background:#1a2b1e;color:#fff}
+@media(max-width:700px){
+  .site-navigation-inner{
+    justify-content:flex-start;
+    padding:0 10px;
+    gap:2px;
+    scroll-snap-type:x proximity;
+  }
+  .site-navigation .nav-link{
+    min-height:43px;
+    padding:0 11px;
+    font-size:10px;
+    scroll-snap-align:start;
+  }
+}
