@@ -578,3 +578,11 @@ body{
  .home-preview-heading button{align-self:flex-start}
  .home-preview-card{flex-basis:82vw}
 }
+
+
+/* Perfis reais da equipe na prévia horizontal da página inicial */
+.home-team-profile{display:flex;flex-direction:column;align-items:flex-start;min-height:245px}
+.home-team-profile-photo{width:76px;height:76px;margin:12px 0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#29442e,#101812);border:2px solid #78a27c;color:#d9e8da;font-family:var(--display);font-size:22px;font-weight:900}
+.home-team-profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.home-team-profile h3{margin:4px 0 7px}
+.home-team-profile p{margin:0}
