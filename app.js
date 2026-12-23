@@ -699,7 +699,7 @@ async function abrirEdicaoInline(section){
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- const controlsHost=document.getElementById('visualEditorControls');
+ const controlsHost=document.getElementById('visualEditorPreview');
  (controlsHost||document.body).appendChild(bar);
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
