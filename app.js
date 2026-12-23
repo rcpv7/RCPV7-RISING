@@ -325,6 +325,33 @@ function atualizarCartaoJogador(perfil = {}) {
   if (team) team.textContent = perfil.rcpv_equipe || 'EQUIPE NÃO INFORMADA';
   if (bio) bio.textContent = perfil.rcpv_bio || '';
 }
+function aplicarFotoFundadorInicio(perfil = {}, fotoLocal = '') {
+  const fotoPerfilPublica = perfil.rcpv_foto_url || '';
+  const fotoCms = rcpvCmsData?.['image:organizacao:0'] || '';
+  const foto = fotoCms || fotoPerfilPublica || fotoLocal || '';
+  const founderCard = document.querySelector('#organizacao .person-card');
+  const founderImage = founderCard?.querySelector('.person-photo-image');
+  const founderPlaceholder = founderCard?.querySelector('.person-photo-add');
+  const homeImage = document.getElementById('homeFounderPhoto');
+  const homePlaceholder = document.getElementById('homeFounderPhotoPlaceholder');
+  const nome = perfil.rcpv_nome || perfil.rcpv_apelido || '';
+  if (nome && founderCard?.querySelector('h3')) founderCard.querySelector('h3').textContent = nome;
+  [founderImage, homeImage].forEach(img => {
+    if (!img) return;
+    if (foto) {
+      img.onload = () => { img.hidden = false; };
+      img.onerror = () => { img.hidden = true; };
+      img.src = foto;
+      if (img.complete && img.naturalWidth > 0) img.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+    }
+  });
+  if (founderPlaceholder) founderPlaceholder.hidden = Boolean(foto);
+  if (homePlaceholder) homePlaceholder.hidden = Boolean(foto);
+}
+
 function abrirEdicaoPerfil() {
   window.abrirPerfilRCPV();
 }
@@ -360,6 +387,7 @@ async function carregarPerfil() {
   mostrarImagem();
   atualizarCartaoJogador(perfil);
   atualizarAtalhoJogador({ user });
+  aplicarFotoFundadorInicio(perfil, imagemPerfil);
   mensagem.textContent = '';
 
   return true;
@@ -480,29 +508,39 @@ document.getElementById('salvarPerfil')?.addEventListener('click', async () => {
     rcpv_perfil_iniciado: true
   };
 
-  const { error } = await supabase.auth.updateUser({
-    data: perfil
-  });
-
+  let fotoPublica = user.user_metadata?.rcpv_foto_url || '';
+  if (imagemPerfil) {
+    try {
+      const response = await fetch(imagemPerfil);
+      const fotoBlob = await response.blob();
+      const caminhoFoto = 'profiles/' + user.id + '/perfil.jpg';
+      const { error: uploadError } = await supabase.storage.from('rcpv7-assets').upload(caminhoFoto, fotoBlob, { upsert: true, contentType: 'image/jpeg', cacheControl: '3600' });
+      if (uploadError) throw uploadError;
+      fotoPublica = supabase.storage.from('rcpv7-assets').getPublicUrl(caminhoFoto).data.publicUrl;
+    } catch (erroFoto) {
+      mensagem.textContent = 'Não foi possível publicar sua foto: ' + erroFoto.message + '. Confira o armazenamento de imagens no Supabase.';
+      return;
+    }
+  } else {
+    fotoPublica = '';
+  }
+  const perfilCompleto = { ...perfil, rcpv_foto_url: fotoPublica };
+  const { error } = await supabase.auth.updateUser({ data: perfilCompleto });
   if (error) {
     mensagem.textContent = 'Erro ao salvar: ' + error.message;
     return;
   }
 
   try {
-    if (imagemPerfil) {
-      localStorage.setItem('rcpv7_foto_' + user.id, imagemPerfil);
-    } else {
-      localStorage.removeItem('rcpv7_foto_' + user.id);
-    }
+    if (imagemPerfil) localStorage.setItem('rcpv7_foto_' + user.id, imagemPerfil);
+    else localStorage.removeItem('rcpv7_foto_' + user.id);
   } catch (erro) {
-    mensagem.textContent =
-      'Dados salvos, mas não foi possível guardar a foto neste aparelho.';
-    return;
+    mensagem.textContent = 'Perfil salvo, mas não foi possível guardar uma cópia local da foto.';
   }
 
-  atualizarCartaoJogador(perfil);
-  atualizarAtalhoJogador({ user: { ...user, user_metadata: perfil } });
+  atualizarCartaoJogador(perfilCompleto);
+  atualizarAtalhoJogador({ user: { ...user, user_metadata: perfilCompleto } });
+  aplicarFotoFundadorInicio(perfilCompleto, imagemPerfil);
   mensagem.textContent = 'Perfil salvo com sucesso!';
   perfilModal.classList.remove('show');
   perfilModal.setAttribute('aria-hidden', 'true');
