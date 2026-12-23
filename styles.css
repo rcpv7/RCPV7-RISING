@@ -380,3 +380,27 @@ body{
 .rcpv-moving-target:active{cursor:grabbing!important}
 .inline-editor-moving-element{border-color:#e4c36f!important}
 .inline-editor-moving-element [data-inline-move-element][aria-pressed="true"]{background:#397b45!important;border-color:#a6d5a9!important}
+
+/* Correções de estabilidade do editor visual */
+.inline-tab-editor{
+ position:fixed!important;
+ z-index:99999!important;
+ left:8px;
+ right:auto;
+ bottom:8px;
+ top:auto;
+ width:min(920px,calc(100vw - 16px))!important;
+ max-height:78vh;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ touch-action:pan-y;
+}
+.inline-editor-topbar{
+ cursor:grab!important;
+ touch-action:none!important;
+ user-select:none!important;
+ -webkit-user-select:none!important;
+}
+.inline-tab-editor.inline-editor-moving .inline-editor-topbar{cursor:grabbing!important;touch-action:none!important}
+.inline-tab-editor .inline-editor-topbar [data-inline-move]{touch-action:manipulation!important}
+.inline-editing-field{display:inline-block;max-width:100%}
