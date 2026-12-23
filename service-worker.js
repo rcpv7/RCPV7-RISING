@@ -10,7 +10,7 @@ self.addEventListener("install", (event) => {
     const shell = [
       APP_SCOPE.href,
       new URL("manifest.webmanifest", APP_SCOPE).href,
-      new URL("icons/rcpv7-icon.svg", APP_SCOPE).href
+      new URL("icons/rcpv7-eagle-icon.svg", APP_SCOPE).href
     ];
     await Promise.all(shell.map(async (url) => {
       try {
