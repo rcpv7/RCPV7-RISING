@@ -665,7 +665,7 @@ function fecharEdicaoInline(){
  rcpvInlineEditingSection.querySelectorAll('[data-inline-image-input]').forEach(el=>el.remove());
  rcpvInlineEditingSection.querySelectorAll('.inline-editing-image').forEach(el=>el.classList.remove('inline-editing-image'));
  document.querySelector('.inline-tab-editor')?.remove();
- if(rcpvEditorPlaceholder&&rcpvEditorPlaceholder.parentNode){rcpvEditorPlaceholder.parentNode.insertBefore(rcpvInlineEditingSection,rcpvEditorPlaceholder);rcpvEditorPlaceholder.remove();}
+ if(rcpvEditorPlaceholder&&rcpvEditorPlaceholder.parentNode){rcpvEditorPlaceholder.parentNode.insertBefore(rcpvInlineEditingSection,rcpvEditorPlaceholder);rcpvInlineEditingSection.hidden=rcpvInlineEditingSection.dataset.editorWasHidden==='true';delete rcpvInlineEditingSection.dataset.editorWasHidden;rcpvEditorPlaceholder.remove();}
  rcpvEditorPlaceholder=null;rcpvInlineEditingSection=null;
 }
 
@@ -1102,6 +1102,7 @@ document.getElementById('visualEditorStart')?.addEventListener('click',async()=>
  const preview=document.getElementById('visualEditorPreview');
  document.getElementById('visualEditorLaunch').hidden=true;document.getElementById('visualEditorWorkspace').hidden=false;
  document.getElementById('visualEditorCurrentTitle').textContent='EDITANDO: '+(rcpvCmsSections.find(x=>x[0]===id)?.[1]||id).toUpperCase();
+ section.dataset.editorWasHidden=String(section.hidden);
  rcpvEditorPlaceholder=document.createComment('posição original da página '+id);
  section.parentNode.insertBefore(rcpvEditorPlaceholder,section);preview.appendChild(section);section.hidden=false;
  await abrirEdicaoInline(section);
