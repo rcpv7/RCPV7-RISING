@@ -745,11 +745,13 @@ async function abrirEdicaoInline(section){
  selectButton.addEventListener('click',()=>{
   moveElementMode=false;moveElementButton.setAttribute('aria-pressed','false');moveElementButton.textContent='↔ Mover elemento';
   bar.classList.remove('inline-editor-moving-element');
+  selectedTarget?.element.classList.remove('rcpv-moving-target');
  });
  moveElementButton.addEventListener('click',()=>{
   moveElementMode=!moveElementMode;
   moveElementButton.setAttribute('aria-pressed',String(moveElementMode));
   moveElementButton.textContent=moveElementMode?'✓ Arraste o selecionado':'↔ Mover elemento';
+  selectedTarget?.element.classList.toggle('rcpv-moving-target',moveElementMode);
   selectMode=false;selectButton.setAttribute('aria-pressed','false');selectButton.textContent='▣ Selecionar elemento';
   bar.classList.toggle('inline-editor-moving-element',moveElementMode);
   bar.querySelector('[data-inline-status]').textContent=moveElementMode?(selectedTarget?'Arraste o elemento selecionado diretamente na página.':'Primeiro selecione um elemento; depois arraste-o.'):'Movimentação desativada.';
