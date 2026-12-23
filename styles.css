@@ -373,3 +373,10 @@ body{
 .inline-tab-editor.inline-editor-selecting~*{cursor:crosshair}
 .inline-tab-editor.inline-editor-selecting{border-color:#e4c36f!important}
 @media(max-width:680px){.inline-element-tools{grid-template-columns:1fr 1fr}.inline-element-tools label{min-width:0}}
+
+
+/* Editor visual: arrastar elementos selecionados também funciona por toque */
+.rcpv-moving-target{touch-action:none!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+.rcpv-moving-target:active{cursor:grabbing!important}
+.inline-editor-moving-element{border-color:#e4c36f!important}
+.inline-editor-moving-element [data-inline-move-element][aria-pressed="true"]{background:#397b45!important;border-color:#a6d5a9!important}
