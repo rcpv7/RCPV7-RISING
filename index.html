@@ -16,35 +16,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=42">
+<link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#inicio" data-page-link="inicio" aria-label="RCPV 7 Rising início"><span class="brand-mark"><b>RC</b><i>PV</i><em>7</em></span><span class="brand-name">RCPV7 <strong>RISING</strong></span></a>
-  <div class="header-account"><button id="accountAvatar" class="account-avatar" type="button" aria-label="Abrir menu do jogador" title="Menu do jogador"><span id="accountAvatarInitial">＋</span><img id="accountAvatarImage" alt="Foto do jogador" hidden></button>
+  <div class="header-account"><button id="accountAvatar" class="account-avatar" type="button" aria-label="Abrir menu do jogador" title="Menu do jogador" aria-expanded="false"><span id="accountAvatarInitial">＋</span><img id="accountAvatarImage" alt="Foto do jogador" hidden></button>
     <div class="account-menu" id="accountMenu" hidden>
-      <div class="account-menu-heading"><span>RCPV 7 RISING</span><small>NAVEGAÇÃO</small></div>
-      <button type="button" data-page-link="inicio">Início</button>
-      <button type="button" data-page-link="apresentacao">Informações do campeonato</button>
-      <button type="button" data-page-link="campeonatos">Campeonatos</button>
-      <button type="button" data-page-link="jogos">Jogos</button>
-      <button type="button" data-page-link="classificacao">Tabela de classificação</button>
-      <button type="button" data-page-link="noticias">Notícias</button>
-      <button type="button" data-page-link="comunidade">Comunidade</button>
-      <button type="button" data-page-link="hall">Hall da Fama</button>
-      <button type="button" data-page-link="funcionamento">Como funciona o campeonato</button>
-      <button type="button" data-page-link="organizacao">Dono e moderação</button>
-      <button type="button" data-page-link="participantes">Participantes e equipes</button>
-      <button type="button" data-page-link="depoimentos">Depoimentos</button>
-      <button type="button" data-page-link="confianca">Organização e transparência</button>
-      <div class="account-menu-divider"></div>
-      <button type="button" data-account-action="profile">Editar jogador</button>
+      <div class="account-menu-heading"><span>RCPV 7 RISING</span><small>MINHA CONTA</small></div>
       <button type="button" id="openAccountManagement" class="account-management-menu-item" data-account-action="account">Gerenciar minha conta</button>
-      <div class="account-menu-divider"></div>
-      <button type="button" data-page-link="editor" id="openVisualEditor">Editor Visual</button><button type="button" id="openAdminPanel">Painel administrativo</button>
+      <button type="button" id="openAdminPanel">Painel administrativo</button>
+      <button type="button" data-page-link="editor" id="openVisualEditor">Editor visual</button>
+      <button type="button" data-account-action="profile">Editar jogador</button>
     </div>
   </div>
 </header>
+<nav class="site-navigation" aria-label="Navegação principal">
+  <div class="site-navigation-inner">
+    <button type="button" data-page-link="inicio" class="nav-link">Início</button>
+    <button type="button" data-page-link="apresentacao" class="nav-link">O campeonato</button>
+    <button type="button" data-page-link="campeonatos" class="nav-link">Campeonatos</button>
+    <button type="button" data-page-link="jogos" class="nav-link">Jogos</button>
+    <button type="button" data-page-link="classificacao" class="nav-link">Classificação</button>
+    <button type="button" data-page-link="noticias" class="nav-link">Notícias</button>
+    <button type="button" data-page-link="comunidade" class="nav-link">Comunidade</button>
+    <button type="button" data-page-link="hall" class="nav-link">Hall da Fama</button>
+    <button type="button" data-page-link="funcionamento" class="nav-link">Como funciona</button>
+    <button type="button" data-page-link="organizacao" class="nav-link">Direção e moderação</button>
+    <button type="button" data-page-link="participantes" class="nav-link">Participantes</button>
+    <button type="button" data-page-link="depoimentos" class="nav-link">Depoimentos</button>
+    <button type="button" data-page-link="confianca" class="nav-link">Transparência</button>
+  </div>
+</nav>
 <main>
 <section class="hero app-page" id="inicio" data-page="inicio">
   <div class="hero-glow"></div><div class="hero-copy">
