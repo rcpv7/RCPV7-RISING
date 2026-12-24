@@ -34,14 +34,15 @@ function atualizarAtalhoJogador(session) {
   const user = session.user;
   const meta = user.user_metadata || {};
   if (accountAvatar) accountAvatar.hidden = false;
-  const foto = (() => { try { return meta.rcpv_foto_url || localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return meta.rcpv_foto_url || ''; } })();
+  let foto = meta.rcpv_foto_url || '';
+  if (!foto) { try { foto = localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch {} }
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) {
     accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
     accountAvatarInitial.hidden = false;
   }
   if (accountAvatarImage) {
-    accountAvatarImage.onload = () => {
+    accountAvatarImage.onload = () => {\n      accountAvatarImage.hidden = false;
       accountAvatarImage.hidden = false;
       if (accountAvatarInitial) accountAvatarInitial.hidden = true;
     };
@@ -70,52 +71,59 @@ async function atualizarEstadoLogin() {
 }
 
 const accountMenu = document.getElementById('accountMenu');
-function alternarMenuJogador(event) {
+function fecharMenuJogador() {
+  if (!accountMenu) return;
+  accountMenu.hidden = true;
+  accountMenu.dataset.open = 'false';
+  accountMenu.setAttribute('aria-hidden','true');
+  accountAvatar?.setAttribute('aria-expanded','false');
+}
+function abrirOuFecharMenuJogador(event) {
   if (!accountMenu || !accountAvatar) return;
-  event?.preventDefault();
-  event?.stopPropagation();
-  accountMenu.hidden = false;
-  const abrir = accountMenu.dataset.open !== 'true';
-  accountMenu.dataset.open = String(abrir);
+  event.preventDefault();
+  event.stopPropagation();
+  const abrir = accountMenu.hidden || accountMenu.dataset.open !== 'true';
   accountMenu.hidden = !abrir;
-  accountAvatar.setAttribute('aria-expanded', String(abrir));
+  accountMenu.dataset.open = String(abrir);
+  accountMenu.setAttribute('aria-hidden',String(!abrir));
+  accountAvatar.setAttribute('aria-expanded',String(abrir));
   if (abrir) atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error));
 }
-// Um único evento click evita alternância dupla em alguns navegadores móveis.
-accountAvatar?.addEventListener('click', alternarMenuJogador);
+accountMenu?.setAttribute('aria-hidden','true');
+accountAvatar?.addEventListener('click', abrirOuFecharMenuJogador);
+accountMenu?.addEventListener('click', event => event.stopPropagation());
 document.addEventListener('click', event => {
-  const target = event.target;
-  if (accountMenu && !target.closest?.('.header-account')) {
-    accountMenu.hidden = true;
-    accountMenu.dataset.open = 'false';
-    accountAvatar?.setAttribute('aria-expanded', 'false');
-  }
-});
+  if (!event.target.closest?.('.header-account')) fecharMenuJogador();
+}, true);
+
+const paginasRcpv = new Set(['inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','depoimentos','participantes','confianca','editor']);
 function navegarParaPagina(page, atualizarEndereco = true) {
-  const paginas = new Set(['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','participantes','depoimentos','confianca']);
-  const selecionada = paginas.has(page) ? page : 'inicio';
-  document.querySelectorAll('.app-page').forEach(section => {
-    const active = (section.dataset.page || '').split(/\s+/).includes(selecionada);
-    section.hidden = !active;
-    section.classList.toggle('page-active', active && selecionada !== 'inicio');
+  const selecionada = paginasRcpv.has(page) ? page : 'inicio';
+  document.querySelectorAll('main .app-page').forEach(section => {
+    const destinos = (section.dataset.page || '').trim().split(/\\s+/).filter(Boolean);
+    const ativa = destinos.includes(selecionada);
+    section.hidden = !ativa;
+    section.classList.toggle('page-active', ativa);
+    section.setAttribute('aria-hidden',String(!ativa));
   });
-  document.querySelectorAll('[data-page-link]').forEach(link => {
-    if (link.classList.contains('nav-link')) {
-      if (link.dataset.pageLink === selecionada) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
-    }
+  document.querySelectorAll('.site-navigation [data-page-link]').forEach(link => {
+    if (link.dataset.pageLink === selecionada) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
   });
-  if (accountMenu) { accountMenu.hidden = true; accountMenu.dataset.open = 'false'; }
-  accountAvatar?.setAttribute('aria-expanded', 'false');
-  if (atualizarEndereco && location.hash !== '#' + selecionada) history.pushState(null, '', '#' + selecionada);
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  fecharMenuJogador();
+  if (atualizarEndereco && location.hash !== '#' + selecionada) history.pushState({page:selecionada},'', '#' + selecionada);
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.dispatchEvent(new CustomEvent('rcpv:pagechange',{detail:{page:selecionada}}));
+  return selecionada;
 }
+window.navegarParaPagina = navegarParaPagina;
 document.addEventListener('click', event => {
   const link = event.target.closest?.('[data-page-link]');
   if (!link) return;
   event.preventDefault();
+  event.stopPropagation();
   navegarParaPagina(link.dataset.pageLink);
-});
+}, true);
 document.querySelector('[data-account-action="profile"]')?.addEventListener('click', async () => {
   if (accountMenu) accountMenu.hidden = true;
   try { await window.abrirPerfilRCPV(); }
