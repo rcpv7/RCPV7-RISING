@@ -822,15 +822,17 @@ async function abrirEdicaoInline(section){
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
  // O editor fica fora do painel da bolha para não ser cortado pelo overflow do menu.
  bar.style.position='fixed';
- bar.style.left='12px';
+ bar.style.left='auto';
  bar.style.right='12px';
  bar.style.bottom='max(12px, env(safe-area-inset-bottom))';
  bar.style.top='auto';
- bar.style.width='auto';
- bar.style.maxWidth='760px';
- bar.style.maxHeight='min(58dvh, 560px)';
+ bar.style.width='min(440px, calc(100vw - 28px))';
+ bar.style.maxWidth='440px';
+ bar.style.maxHeight='min(52dvh, 460px)';
  bar.style.overflowY='auto';
  bar.style.zIndex='100600';
+  bar.style.boxSizing='border-box';
+  bar.classList.add('inline-editor-compact');
  document.body.appendChild(bar);
  const blockType=bar.querySelector('[data-add-block-type]');
  bar.querySelector('[data-add-block]').addEventListener('click',()=>{
