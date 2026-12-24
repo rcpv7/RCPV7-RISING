@@ -818,3 +818,59 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+
+/* SISTEMA DE FUNDOS EM CAMADAS
+   O fundo do site permanece único; cada área temática recebe sua própria identidade. */
+html,body{background-color:#080d0a!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(206,53,62,.09),transparent 34rem),
+  radial-gradient(ellipse at 92% 36%,rgba(64,145,79,.10),transparent 38rem),
+  linear-gradient(180deg,#080d0a 0%,#0b110d 52%,#080d0a 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{opacity:.12!important}
+main{background:transparent!important}
+.app-page{background-color:transparent}
+.app-page:not([hidden]){background-color:transparent}
+.section-block,.home-intro,.home-how,.home-people,.home-participants,.home-testimonials,
+.community-section,.home-commitment{
+ position:relative;isolation:isolate;
+ border-top:1px solid rgba(125,157,129,.2);
+ backdrop-filter:none!important;
+}
+/* Blocos institucionais: fundos próprios, sem trocar o fundo global */
+.home-intro{background:linear-gradient(135deg,rgba(24,43,29,.96),rgba(12,22,15,.96) 58%,rgba(35,28,27,.94))!important}
+.home-how{background:linear-gradient(120deg,rgba(26,34,47,.96),rgba(12,18,27,.97) 72%)!important}
+.home-people{background:linear-gradient(115deg,rgba(38,28,31,.97),rgba(20,17,21,.97) 58%,rgba(31,25,28,.96))!important}
+.home-participants{background:linear-gradient(120deg,rgba(20,38,43,.97),rgba(11,22,27,.97) 68%)!important}
+.home-testimonials{background:linear-gradient(120deg,rgba(39,34,23,.97),rgba(20,19,15,.97) 70%)!important}
+.community-section{background:linear-gradient(110deg,rgba(33,27,38,.97),rgba(15,17,24,.97) 65%,rgba(26,35,29,.96))!important}
+.home-commitment{background:linear-gradient(120deg,rgba(25,42,29,.98),rgba(10,18,13,.98))!important}
+.section-block{background:linear-gradient(120deg,rgba(19,31,23,.96),rgba(10,17,13,.97))!important}
+/* Hall da Fama: identidade própria, solene e de premiação */
+.hall-section{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(197,158,76,.19),transparent 42%),
+  radial-gradient(ellipse at 100% 100%,rgba(54,121,70,.14),transparent 40%),
+  linear-gradient(145deg,rgba(34,30,20,.98),rgba(13,17,13,.98) 60%,rgba(23,31,22,.98))!important;
+ border-top:1px solid rgba(207,174,103,.35);
+ border-bottom:1px solid rgba(207,174,103,.22);
+}
+.hall-feature-card{background:linear-gradient(145deg,rgba(50,44,29,.98),rgba(20,23,17,.98))!important;border-color:rgba(174,147,89,.4)!important}
+.honors-section{background:linear-gradient(135deg,rgba(54,46,29,.98),rgba(17,23,17,.98) 65%)!important}
+/* Os cartões internos mantêm contraste próprio em relação ao bloco que os contém */
+.home-info-card{background:linear-gradient(145deg,#263a2b,#142018)!important}
+.how-grid>article{background:linear-gradient(145deg,#273449,#151f2d)!important}
+.person-card{background:linear-gradient(145deg,#3b2b31,#211c22)!important;border-color:rgba(190,119,132,.35)!important}
+.participants-placeholder{background:linear-gradient(145deg,#1e3940,#12252c)!important;border-color:rgba(105,173,183,.38)!important}
+.testimonial-card{background:linear-gradient(145deg,#3b3526,#211f19)!important;border-color:rgba(194,164,105,.36)!important}
+.community-features article{border-color:rgba(154,133,176,.3)}
+.news-empty{background:linear-gradient(145deg,#26372b,#121b15)!important}
+.table-panel{background:linear-gradient(145deg,#1d3022,#101812)!important}
+@media(max-width:700px){
+ body{background-attachment:scroll!important}
+ .home-intro,.home-how,.home-people,.home-participants,.home-testimonials,.community-section,.home-commitment,.section-block,.hall-section{background-attachment:scroll!important}
+}
