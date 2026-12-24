@@ -756,7 +756,20 @@ function aplicarConteudoCms(){
     }
     if(typeof value!=='string'||!value)return;
     if(target.type==='text')target.element.textContent=value;
-    else if(target.type==='background'){target.element.style.backgroundImage='linear-gradient(rgba(5,10,7,.78),rgba(5,10,7,.88)),url("'+value.replace(/["\\]/g,'')+'")';target.element.style.backgroundSize='cover';target.element.style.backgroundPosition='center';}
+    else if(target.type==='background'){
+      // Fundos antigos de bancos externos não devem cobrir o fundo oficial do RCPV7.
+      // O valor permanece salvo no CMS para que o administrador possa substituí-lo pelo editor.
+      const legacyStock=/images\\.(?:unsplash|pexels)\\.com|source\\.unsplash\\.com/i.test(value);
+      if(legacyStock){
+        target.element.style.removeProperty('background-image');
+        target.element.style.removeProperty('background-size');
+        target.element.style.removeProperty('background-position');
+      }else{
+        target.element.style.backgroundImage='linear-gradient(rgba(5,10,7,.58),rgba(5,10,7,.72)),url("'+value.replace(/["\\]/g,'')+'")';
+        target.element.style.backgroundSize='cover';
+        target.element.style.backgroundPosition='center';
+      }
+    }
     else {
       target.element.src=value;
       target.element.hidden=false;
