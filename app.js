@@ -1309,7 +1309,7 @@ async function renderizarDadosPublicosRcpv(){
         const quote=document.createElement('blockquote');quote.textContent='“'+(r.data?.quote||r.data?.description||'')+'”';copy.appendChild(quote);
         const name=document.createElement('b');name.textContent=r.data?.name||r.title;copy.appendChild(name);
         const meta=document.createElement('small');meta.textContent=[r.data?.team,r.data?.season].filter(Boolean).join(' • ');copy.appendChild(meta);
-        if(r.data?.photo_url&&/^https?:\\/\\//i.test(r.data.photo_url)){
+        if(r.data?.photo_url&&/^https?:\/\//i.test(r.data.photo_url)){
           const photo=document.createElement('img');photo.src=r.data.photo_url;photo.alt='Foto de '+(r.data?.name||r.title);photo.loading='lazy';photo.className='testimonial-photo-image';article.appendChild(photo);
         }
         article.appendChild(copy);testimonialHost.appendChild(article);
