@@ -1370,6 +1370,6 @@ img[hidden]{display:none!important}
 }
 
 
-/* RCPV7 — mascote oficial de corpo inteiro */
-.hero-art{background:url("./assets/file_000000007cb8820eb34fd97c0692bc5d.png") center center/contain no-repeat!important}
-.hero-art>*{display:none!important}
+/* RCPV7 — preserva a arte original do herói até confirmar o arquivo correto do mascote */
+.hero-art{background:none!important}
+.hero-art>*{display:initial}
