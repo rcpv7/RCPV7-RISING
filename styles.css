@@ -1131,3 +1131,43 @@ main>.app-page:not([hidden]){display:block}
  .inline-tab-editor .inline-editor-actions button{flex:1 1 30%;min-height:42px}
  #rcpvAdminQuickPanel{max-height:62dvh!important}
 }
+
+
+/* RCPV7 — cabeçalho ampliado e título com as cores oficiais da marca */
+.site-header{min-height:94px;height:auto;padding:10px clamp(16px,4vw,58px);gap:18px}
+.site-header>.brand{gap:13px;min-width:0;flex:1 1 auto}
+.site-header .brand-mascot{width:clamp(112px,15vw,158px);height:68px;object-fit:cover;border-radius:7px}
+.site-header .brand-name{flex:0 0 auto}
+.site-header .brand-name-main{font-size:clamp(42px,5vw,58px);line-height:.86;letter-spacing:-2px}
+.site-header .brand-name strong{font-size:clamp(15px,1.8vw,20px);letter-spacing:5px;margin-top:5px}
+.rcpv-hub-hero{min-height:280px;padding:clamp(26px,4.5vw,52px);background:radial-gradient(circle at 82% 45%,rgba(32,190,89,.24),transparent 34%),linear-gradient(108deg,rgba(126,22,38,.48),rgba(8,52,29,.86) 62%,rgba(8,18,12,.92))}
+.rcpv-hub-copy{max-width:820px;flex:1 1 auto}
+.rcpv-hub-copy h1{font-size:clamp(48px,7vw,78px);line-height:.91;letter-spacing:-.025em}
+.rcpv-hub-copy h1 .welcome-brand{display:inline-block;white-space:nowrap;background:linear-gradient(100deg,#ff4c55 0 34%,#f7fff8 35% 38%,#35dc70 39% 76%,#f4fff6 77% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.rcpv-hub-copy h1 .welcome-brand b,.rcpv-hub-copy h1 .welcome-brand i,.rcpv-hub-copy h1 .welcome-brand strong,.rcpv-hub-copy h1 .welcome-brand em{font:inherit;font-style:normal}
+.rcpv-hub-copy h1 .welcome-brand b{color:#ff4b55}
+.rcpv-hub-copy h1 .welcome-brand i{color:#f7fff8}
+.rcpv-hub-copy h1 .welcome-brand strong{color:#42dc73}
+.rcpv-hub-copy h1 .welcome-brand em{color:#f7fff8}
+@media(max-width:680px){
+ .site-header{min-height:102px;padding:10px 13px;gap:8px}
+ .site-header>.brand{gap:9px;flex:1 1 auto}
+ .site-header .brand-mascot{width:clamp(100px,29vw,132px);height:65px}
+ .site-header .brand-name-main{font-size:clamp(36px,10vw,48px);letter-spacing:-1.8px}
+ .site-header .brand-name strong{font-size:clamp(14px,3.8vw,17px);letter-spacing:3.7px}
+ .site-header .header-account{margin-left:5px;padding-left:8px;flex:0 0 auto}
+ .site-header .account-avatar{width:52px;height:52px}
+ .rcpv-hub-hero{min-height:0;padding:25px 18px}
+ .rcpv-hub-copy{max-width:100%;width:100%}
+ .rcpv-hub-copy h1{font-size:clamp(44px,12.2vw,58px);line-height:.94;letter-spacing:-.03em}
+ .rcpv-hub-copy h1 .welcome-brand{font-size:clamp(39px,10.7vw,53px);letter-spacing:-.04em}
+}
+@media(max-width:390px){
+ .site-header .brand-mascot{width:94px;height:59px}
+ .site-header .brand-name-main{font-size:34px}
+ .site-header .brand-name strong{font-size:12px;letter-spacing:3px}
+ .site-header .header-account{margin-left:3px;padding-left:5px}
+ .site-header .account-avatar{width:46px;height:46px}
+ .rcpv-hub-copy h1{font-size:43px}
+ .rcpv-hub-copy h1 .welcome-brand{font-size:37px}
+}
