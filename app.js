@@ -794,8 +794,14 @@ async function abrirEdicaoInline(section){
    else {block.contentEditable='true';block.textContent='Clique aqui e escreva seu conteúdo.';}
    customHost.appendChild(block);
   }
-  customHost.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});
-  bar.querySelector('[data-inline-status]').textContent='Novo conteúdo adicionado. Edite diretamente na página e salve para publicar.';
+  const added=customHost.lastElementChild;
+  if(added){
+   const key='layout:'+(section.dataset.page||section.id||'pagina')+':custom:'+Date.now();
+   added.dataset.cmsLayout=key;
+   targets.push({key,type:'layout',element:added,label:(section.dataset.page||section.id)+' / novo bloco',value:''});
+  }
+  added?.scrollIntoView({behavior:'smooth',block:'center'});
+  bar.querySelector('[data-inline-status]').textContent='Novo conteúdo adicionado. Você pode editar, selecionar, mover e redimensionar o bloco antes de salvar.';
  });
  customHost.querySelectorAll('[data-custom-block]').forEach(block=>{
   block.querySelectorAll('h3,p,blockquote,div[contenteditable]').forEach(el=>el.setAttribute('contenteditable','true'));
