@@ -618,3 +618,35 @@ body{
 .rcpv-admin-edit-action{padding:12px;border:0;border-radius:6px;background:#d83d43;color:#fff;font-size:11px;font-weight:900}
 .rcpv-admin-quick-panel small{font-size:9px;color:#9eb4a1;line-height:1.5}
 @media(max-width:680px){.rcpv-admin-float{width:54px;height:54px;right:14px;bottom:18px}.rcpv-admin-bubble{width:54px;height:54px}.rcpv-admin-quick-panel{max-width:calc(100vw - 24px)}}
+
+
+/* Mais profundidade vertical e conteúdo expansível por página */
+main>.app-page{min-height:68vh;padding-bottom:clamp(76px,10vh,140px)}
+main>.app-page:not(.hero){padding-top:clamp(52px,8vh,100px)}
+.hall-section{min-height:100vh;padding-bottom:clamp(100px,14vh,180px)}
+.hall-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:42px 0 36px}
+.hall-feature-card{min-height:220px;padding:26px;border:1px solid #304635;background:linear-gradient(145deg,#17251a,#0e1510);display:flex;flex-direction:column;justify-content:flex-end}
+.hall-feature-card>span,.rcpv-added-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#d5bd7b}
+.hall-feature-card h3{font-family:var(--display);font-size:clamp(23px,3vw,34px);margin:16px 0 8px}
+.hall-feature-card p{font-size:12px;line-height:1.8;color:#aab8ac;margin:0;max-width:440px}
+.hall-custom-content,.rcpv-custom-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0 10px}
+.rcpv-added-block{min-width:0;padding:26px;border:1px solid #304635;background:linear-gradient(145deg,#17251a,#101712);color:#f5f7f3;line-height:1.8;overflow-wrap:anywhere}
+.rcpv-added-heading{grid-column:1/-1;background:transparent;border:0;padding:18px 0}
+.rcpv-added-heading h3{font-family:var(--display);font-size:clamp(28px,4vw,48px);margin:0}
+.rcpv-added-text{font-size:14px;color:#c3cec4}
+.rcpv-added-card h3{font-family:var(--display);font-size:27px;margin:12px 0}
+.rcpv-added-card p{font-size:12px;color:#b2c0b4}
+.rcpv-added-quote{grid-column:1/-1;border-left:3px solid #d34246;background:#142018;padding:30px;font-family:var(--display);font-size:clamp(21px,3vw,32px);color:#e5eee5}
+.rcpv-added-divider{grid-column:1/-1;height:1px;background:linear-gradient(90deg,transparent,#64866a,transparent);margin:12px 0}
+.inline-add-content{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid #38503d}
+.inline-add-content label{display:grid;gap:5px;font-size:10px;color:#d8e5d9}
+.inline-add-content select{padding:9px;background:#08100b;border:1px solid #435b47;color:#fff;border-radius:5px}
+.inline-add-content button{padding:10px;background:#26743c;color:white;border:0;border-radius:5px;font-size:10px;font-weight:800}
+.inline-tab-editor [contenteditable="true"]:focus{outline:2px dashed #9bc99f;outline-offset:3px}
+@media(max-width:680px){
+ main>.app-page{min-height:62vh;padding-bottom:88px}
+ .hall-feature-grid,.hall-custom-content,.rcpv-custom-content{grid-template-columns:1fr;gap:13px}
+ .hall-feature-card{min-height:190px;padding:22px}
+ .rcpv-added-block{padding:21px}
+ .inline-add-content{grid-template-columns:1fr}
+}
