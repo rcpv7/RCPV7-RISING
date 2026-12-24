@@ -1113,10 +1113,15 @@ async function iniciarCmsAdmin(){
 
 
 const RCPV_RECORD_TYPES={
-  equipes:{label:'Equipes',fields:[['name','Nome da equipe'],['badge_url','URL do escudo'],['manager','Responsável']]},
+  equipes:{label:'Equipes',fields:[['name','Nome da equipe'],['badge_url','URL do escudo'],['manager','Treinador / responsável']]},
   jogadores:{label:'Jogadores',fields:[['name','Nome do jogador'],['nickname','Apelido no jogo'],['team','Equipe'],['country','País'],['photo_url','URL da foto']]},
   campeonatos:{label:'Campeonatos',fields:[['name','Nome do campeonato'],['category','Categoria / formato'],['status','Status'],['description','Descrição']]},
-  partidas:{label:'Partidas e resultados',fields:[['competition','Campeonato'],['date','Data e horário'],['home','Equipe mandante'],['away','Equipe visitante'],['home_score','Gols do mandante'],['away_score','Gols do visitante'],['status','Status (agendada/finalizada)']]},
+  temporadas:{label:'Temporadas',fields:[['name','Nome da temporada'],['year','Ano'],['competition','Campeonato'],['start_date','Início'],['end_date','Encerramento'],['status','Status']]},
+  partidas:{label:'Partidas e resultados',fields:[['competition','Campeonato'],['date','Data e horário'],['round','Rodada / fase'],['home','Equipe mandante'],['away','Equipe visitante'],['home_score','Gols do mandante'],['away_score','Gols do visitante'],['status','Status (agendada/finalizada)']]},
+  artilharia:{label:'Artilharia e estatísticas',fields:[['name','Jogador'],['team','Equipe'],['competition','Campeonato'],['goals','Gols'],['assists','Assistências']]},
+  premiacoes:{label:'Premiações e campeões',fields:[['name','Título / premiação'],['recipient','Treinador / jogador'],['team','Equipe'],['competition','Campeonato'],['season','Temporada'],['description','Observações']]},
+  ocorrencias:{label:'Ocorrências e disciplina',fields:[['name','Título da ocorrência'],['date','Data'],['team','Equipe envolvida'],['category','Tipo'],['status','Situação'],['description','Relato / decisão']]},
+  regulamentos:{label:'Regras e regulamentos',fields:[['name','Título da regra'],['category','Categoria'],['description','Texto da regra']]},
   noticias:{label:'Notícias e comunicados',fields:[['name','Título'],['date','Data'],['description','Texto da notícia'],['photo_url','URL da imagem']]}
 };
 let rcpvRecords=[],rcpvEditingRecord=null;
@@ -1129,7 +1134,7 @@ function montarCampoRegistro(key,label,value=''){
   const isLong=['description'].includes(key);
   const field=isLong
     ? '<textarea data-record-field="'+key+'" rows="4">'+rcpvEscape(value)+'</textarea>'
-    : '<input data-record-field="'+key+'" value="'+rcpvEscape(value)+'" '+(['home_score','away_score'].includes(key)?'type="number" min="0" step="1"':'type="text"')+'>';
+    : '<input data-record-field="'+key+'" value="'+rcpvEscape(value)+'" '+(['home_score','away_score','goals','assists','year'].includes(key)?'type="number" min="0" step="1"':'type="text"')+'>';
   return '<label class="cms-field">'+rcpvEscape(label)+field+'</label>';
 }
 function renderizarGestaoAdmin(){
@@ -1154,7 +1159,7 @@ async function recarregarRegistrosRcpv(){
 }
 async function iniciarGestaoCampeonato(){
   const area=document.getElementById('adminDataArea');if(!area)return;
-  area.innerHTML='<div class="admin-cms"><div class="admin-cms-title"><div><strong>COMPETIÇÕES E TEMPORADAS</strong><p>Adicione uma nova competição e acompanhe as temporadas cadastradas.</p></div><button type="button" id="recordsReload">Atualizar</button></div><label class="cms-label">Competição</label><select id="recordType">'+[['campeonatos',RCPV_RECORD_TYPES.campeonatos]].map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><form id="recordForm"><h3 id="recordFormTitle">Novo registro</h3><div id="recordFields"></div><button class="cms-save" id="recordSave" type="submit">Cadastrar</button><button type="button" id="recordCancel" hidden>Cancelar edição</button></form><div id="recordList"></div><p id="recordStatus" class="admin-status" role="status"></p></div>';
+  area.innerHTML='<div class="admin-cms"><div class="admin-cms-title"><div><strong>COMPETIÇÕES E TEMPORADAS</strong><p>Adicione uma nova competição e acompanhe as temporadas cadastradas.</p></div><button type="button" id="recordsReload">Atualizar</button></div><label class="cms-label">Competição</label><select id="recordType">'+Object.entries(RCPV_RECORD_TYPES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><form id="recordForm"><h3 id="recordFormTitle">Novo registro</h3><div id="recordFields"></div><button class="cms-save" id="recordSave" type="submit">Cadastrar</button><button type="button" id="recordCancel" hidden>Cancelar edição</button></form><div id="recordList"></div><p id="recordStatus" class="admin-status" role="status"></p></div>';
   area.querySelector('#recordType').addEventListener('change',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
   area.querySelector('#recordsReload').addEventListener('click',recarregarRegistrosRcpv);
   area.querySelector('#recordCancel').addEventListener('click',()=>{rcpvEditingRecord=null;renderizarGestaoAdmin();});
@@ -1192,6 +1197,18 @@ async function renderizarDadosPublicosRcpv(){
   if(matches&&byType('partidas').length){matches.innerHTML='';const h=document.createElement('b');h.textContent='AGENDA E RESULTADOS';matches.appendChild(h);byType('partidas').forEach(r=>{const p=document.createElement('p');p.textContent=(r.data?.home||'?')+' '+(r.data?.home_score??'—')+' x '+(r.data?.away_score??'—')+' '+(r.data?.away||'?')+' • '+(r.data?.date||'');matches.appendChild(p);});}
   const news=document.querySelector('#noticias .news-empty');
   if(news&&byType('noticias').length){news.innerHTML='';byType('noticias').forEach(r=>news.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.date||'')));}
+  const addPublicGroup=(selector,heading,records,detail,meta)=>{
+    const host=document.querySelector(selector);if(!host||!records.length)return;
+    let wrap=host.querySelector('.rcpv-live-records');
+    if(!wrap){wrap=document.createElement('div');wrap.className='rcpv-live-records';const title=document.createElement('h3');title.className='rcpv-live-records-title';title.textContent=heading;wrap.appendChild(title);host.appendChild(wrap);}
+    wrap.querySelectorAll('.home-info-card').forEach(card=>card.remove());
+    records.forEach(record=>wrap.appendChild(rcpvPublicCard(record.title,detail(record),meta(record))));
+  };
+  addPublicGroup('#campeonatos','TEMPORADAS',byType('temporadas'),r=>[r.data?.competition,r.data?.year].filter(Boolean).join(' • '),r=>r.data?.status||'TEMPORADA');
+  addPublicGroup('#hall','ARTILHEIROS',byType('artilharia'),r=>'Gols: '+(r.data?.goals||0)+' • Assistências: '+(r.data?.assists||0),r=>[r.data?.team,r.data?.competition].filter(Boolean).join(' • '));
+  addPublicGroup('#hall','CAMPEÕES E PREMIAÇÕES',byType('premiacoes'),r=>[r.data?.recipient,r.data?.team].filter(Boolean).join(' • '),r=>[r.data?.competition,r.data?.season].filter(Boolean).join(' • '));
+  addPublicGroup('#confianca','REGRAS E REGULAMENTOS',byType('regulamentos'),r=>r.data?.description||'',r=>r.data?.category||'REGULAMENTO');
+  addPublicGroup('#confianca','REGISTRO DE OCORRÊNCIAS',byType('ocorrencias'),r=>r.data?.description||'',r=>[r.data?.team,r.data?.status,r.data?.date].filter(Boolean).join(' • '));
   const tbody=document.querySelector('#classificacao tbody');
   if(tbody){
     const stats={};const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
