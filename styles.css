@@ -966,3 +966,17 @@ footer a,footer button{position:relative;z-index:3;pointer-events:auto}
  .site-navigation .nav-link{padding:9px 11px;font-size:9px}
  .account-menu{position:fixed;top:72px;right:12px}
 }
+
+
+/* RCPV7 — correção definitiva do menu de perfil e das páginas independentes */
+.header-account{position:relative!important;z-index:500!important;display:flex;align-items:center}
+.account-avatar{position:relative!important;z-index:501!important;pointer-events:auto!important;touch-action:manipulation!important}
+.account-menu{z-index:1000!important;pointer-events:auto!important}
+.account-menu[hidden]{display:none!important}
+.account-menu:not([hidden]){display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.account-menu button{position:relative;z-index:1;pointer-events:auto;min-height:42px}
+.app-page[hidden]{display:none!important}
+main>.app-page:not([hidden]){display:block}
+.site-navigation{z-index:300!important}
+.site-navigation-inner{overscroll-behavior-x:contain;scrollbar-width:thin}
+.account-avatar img{object-fit:cover!important;object-position:center!important}
