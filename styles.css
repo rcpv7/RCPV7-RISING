@@ -1216,13 +1216,17 @@ main>.app-page:not([hidden]){display:block}
 }
 
 
-/* RCPV7 — atmosfera de estádio e páginas com película de vidro */
+/* RCPV7 — fundo de campo visível em todas as páginas, com conteúdo em vidro */
 body{position:relative;isolation:isolate;background:#050a07!important}
 body::before{
- content:"";position:fixed;inset:-3%;z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,rgba(3,8,5,.70),rgba(3,10,6,.55) 42%,rgba(3,8,5,.82)),linear-gradient(105deg,rgba(13,73,35,.35),transparent 44%,rgba(151,20,32,.24)),url("https://images.unsplash.com/photo-1676746424139-77f8bd8922a8?auto=format&fit=crop&fm=jpg&q=85&w=2400") center 48%/cover no-repeat;
- transform:scale(1.035);animation:rcpvStadiumDrift 34s ease-in-out infinite alternate;will-change:transform,background-position
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  linear-gradient(180deg,rgba(2,7,4,.48),rgba(2,8,5,.34) 42%,rgba(2,7,4,.62)),
+  linear-gradient(105deg,rgba(13,73,35,.28),transparent 44%,rgba(151,20,32,.22)),
+  url("https://images.unsplash.com/photo-1652541090220-c9a0d15edbe4?auto=format&fit=crop&fm=jpg&q=88&w=2400") center 52%/cover no-repeat;
+ transform:scale(1.025);animation:rcpvStadiumDrift 34s ease-in-out infinite alternate;will-change:transform,background-position
 }
+body>*{position:relative;z-index:1}
 @keyframes rcpvStadiumDrift{from{transform:scale(1.035) translate3d(-.35%,0,0);background-position:center 48%}to{transform:scale(1.10) translate3d(.35%,-.3%,0);background-position:center 54%}}
 .app-page:not([hidden]){
  position:relative;isolation:isolate;background-color:rgba(5,14,9,.52)!important;
