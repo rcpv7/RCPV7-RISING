@@ -121,7 +121,6 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('[data-page-link]');
   if (!link) return;
   event.preventDefault();
-  event.stopPropagation();
   navegarParaPagina(link.dataset.pageLink);
 }, true);
 document.querySelector('[data-account-action="profile"]')?.addEventListener('click', async () => {
@@ -794,6 +793,25 @@ async function abrirEdicaoInline(section){
  const customHost=section.querySelector('[data-custom-cms-host="'+(section.dataset.page||section.id)+'"]')||(()=>{
   const host=document.createElement('div');host.className='rcpv-custom-content';host.dataset.customCmsHost=section.dataset.page||section.id||'pagina';section.appendChild(host);return host;
  })();
+ customHost.querySelectorAll('[data-custom-block]').forEach(block=>{
+  block.querySelectorAll('h3,p,blockquote,div[contenteditable]').forEach(el=>el.setAttribute('contenteditable','true'));
+ });
+ const imageTargets=targets.filter(t=>t.type==='image');
+ const imageInputs=imageTargets.map((t,i)=>{
+  const isPerson=t.element.classList.contains('person-photo-image');
+  const view=String(rcpvCmsData['photo-view:'+t.key]||'50,50,100').split(',');
+  const controls=isPerson?'<div class="photo-adjust-controls" data-photo-controls="'+escapeCmsHtml(t.key)+'"><label>Horizontal <input type="range" min="0" max="100" value="'+(Number(view[0])||50)+'" data-photo-axis="x"></label><label>Vertical <input type="range" min="0" max="100" value="'+(Number(view[1])||50)+'" data-photo-axis="y"></label><label>Zoom interno <input type="range" min="100" max="180" step="5" value="'+(Number(view[2])||100)+'" data-photo-axis="zoom"></label></div>':'';
+  return '<label class="inline-photo-upload">Foto '+(i+1)+' — '+escapeCmsHtml(t.label)+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-image-input="'+escapeCmsHtml(t.key)+'"></label>'+controls;
+ }).join('');
+ const bar=document.createElement('div');
+ bar.className='inline-tab-editor';
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL • ESTILO CANVA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-add-content"><label>Adicionar conteúdo <select data-add-block-type><option value="heading">Título</option><option value="text">Texto</option><option value="card">Cartão</option><option value="quote">Destaque</option><option value="divider">Divisor</option></select></label><button type="button" data-add-block>＋ Adicionar à página</button></div><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><div class="rcpv-design-tools"><strong>APARÊNCIA DO ELEMENTO</strong><label>Cor do texto <input type="color" value="#ffffff" data-style-control="color"></label><label>Fundo <input type="color" value="#183522" data-style-control="backgroundColor"></label><label>Fonte <select data-style-control="fontFamily"><option value="inherit">Padrão do site</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option><option value="'Courier New', monospace">Courier New</option></select></label><label>Alinhamento <select data-style-control="textAlign"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option><option value="justify">Justificado</option></select></label><label>Arredondamento <input type="range" min="0" max="48" value="0" data-style-control="borderRadius"></label><label>Espaçamento interno <input type="range" min="0" max="48" value="0" data-style-control="padding"></label><label>Opacidade <input type="range" min="10" max="100" value="100" data-style-control="opacity" data-style-percent></label><div class="rcpv-format-buttons"><button type="button" data-format="bold"><b>N</b> Negrito</button><button type="button" data-format="italic"><i>I</i> Itálico</button><button type="button" data-format="underline"><u>S</u> Sublinhado</button></div><button type="button" data-layout-reset>Restaurar elemento</button></div></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
+  (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
+  '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
+  '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
+ const controlsHost=document.getElementById('rcpvAdminQuickPanel');
+ (controlsHost||document.body).appendChild(bar);
+ const configurarAdicionarBloco=()=>{
  const blockType=bar.querySelector('[data-add-block-type]');
  bar.querySelector('[data-add-block]').addEventListener('click',()=>{
   const type=blockType.value;
@@ -817,24 +835,7 @@ async function abrirEdicaoInline(section){
   added?.scrollIntoView({behavior:'smooth',block:'center'});
   bar.querySelector('[data-inline-status]').textContent='Novo conteúdo adicionado. Você pode editar, selecionar, mover e redimensionar o bloco antes de salvar.';
  });
- customHost.querySelectorAll('[data-custom-block]').forEach(block=>{
-  block.querySelectorAll('h3,p,blockquote,div[contenteditable]').forEach(el=>el.setAttribute('contenteditable','true'));
- });
- const imageTargets=targets.filter(t=>t.type==='image');
- const imageInputs=imageTargets.map((t,i)=>{
-  const isPerson=t.element.classList.contains('person-photo-image');
-  const view=String(rcpvCmsData['photo-view:'+t.key]||'50,50,100').split(',');
-  const controls=isPerson?'<div class="photo-adjust-controls" data-photo-controls="'+escapeCmsHtml(t.key)+'"><label>Horizontal <input type="range" min="0" max="100" value="'+(Number(view[0])||50)+'" data-photo-axis="x"></label><label>Vertical <input type="range" min="0" max="100" value="'+(Number(view[1])||50)+'" data-photo-axis="y"></label><label>Zoom interno <input type="range" min="100" max="180" step="5" value="'+(Number(view[2])||100)+'" data-photo-axis="zoom"></label></div>':'';
-  return '<label class="inline-photo-upload">Foto '+(i+1)+' — '+escapeCmsHtml(t.label)+'<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-image-input="'+escapeCmsHtml(t.key)+'"></label>'+controls;
- }).join('');
- const bar=document.createElement('div');
- bar.className='inline-tab-editor';
- bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL • ESTILO CANVA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-add-content"><label>Adicionar conteúdo <select data-add-block-type><option value="heading">Título</option><option value="text">Texto</option><option value="card">Cartão</option><option value="quote">Destaque</option><option value="divider">Divisor</option></select></label><button type="button" data-add-block>＋ Adicionar à página</button></div><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><div class="rcpv-design-tools"><strong>APARÊNCIA DO ELEMENTO</strong><label>Cor do texto <input type="color" value="#ffffff" data-style-control="color"></label><label>Fundo <input type="color" value="#183522" data-style-control="backgroundColor"></label><label>Fonte <select data-style-control="fontFamily"><option value="inherit">Padrão do site</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option><option value="'Courier New', monospace">Courier New</option></select></label><label>Alinhamento <select data-style-control="textAlign"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option><option value="justify">Justificado</option></select></label><label>Arredondamento <input type="range" min="0" max="48" value="0" data-style-control="borderRadius"></label><label>Espaçamento interno <input type="range" min="0" max="48" value="0" data-style-control="padding"></label><label>Opacidade <input type="range" min="10" max="100" value="100" data-style-control="opacity" data-style-percent></label><div class="rcpv-format-buttons"><button type="button" data-format="bold"><b>N</b> Negrito</button><button type="button" data-format="italic"><i>I</i> Itálico</button><button type="button" data-format="underline"><u>S</u> Sublinhado</button></div><button type="button" data-layout-reset>Restaurar elemento</button></div></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
-  (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
-  '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
-  '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- const controlsHost=document.getElementById('rcpvAdminQuickPanel');
- (controlsHost||document.body).appendChild(bar);
+ configurarAdicionarBloco();
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
  const selectButton=bar.querySelector('[data-inline-select]');
@@ -1386,4 +1387,5 @@ mostrarImagem();
  window.addEventListener('resize',()=>{if(!panel.hidden)placePanel()});
  refresh();
  supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
-})();
+})(); };
+
