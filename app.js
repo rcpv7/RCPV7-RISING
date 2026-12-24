@@ -689,7 +689,29 @@ function aplicarLayoutCms(target){
  if(Number.isFinite(v.scale)&&v.scale>0)el.style.scale=String(v.scale);
  if(v.position)el.style.position=v.position;
 }
+function renderizarBlocosCustomizadosCms(){
+ document.querySelectorAll('[data-custom-cms-host]').forEach(host=>{
+  const page=host.dataset.customCmsHost;
+  const blocks=rcpvCmsData['custom-blocks:'+page];
+  if(!Array.isArray(blocks))return;
+  host.replaceChildren();
+  blocks.forEach(item=>{
+   const type=item.type||'text';
+   if(type==='divider'){const line=document.createElement('div');line.className='rcpv-added-divider';line.dataset.customBlock='divider';host.appendChild(line);return;}
+   const block=document.createElement(type==='card'?'article':'div');
+   block.className='rcpv-added-block rcpv-added-'+type;block.dataset.customBlock=type;
+   const children=Array.isArray(item.html)?item.html:[];
+   if(children.length)children.forEach(child=>{
+    const tag=['h3','p','blockquote','span'].includes(child.tag)?child.tag:'p';
+    const el=document.createElement(tag);el.textContent=child.text||'';block.appendChild(el);
+   });
+   else {const el=document.createElement(type==='quote'?'blockquote':'p');el.textContent=item.text||'';block.appendChild(el);}
+   host.appendChild(block);
+  });
+ });
+}
 function aplicarConteudoCms(){
+  renderizarBlocosCustomizadosCms();
   coletarAlvosCms();
   rcpvCmsTargets.forEach(target=>{
     if(target.type==='layout')aplicarLayoutCms(target);
@@ -747,6 +769,29 @@ async function abrirEdicaoInline(section){
    t.element.classList.add('inline-editing-image');
   }
  });
+ const customHost=section.querySelector('[data-custom-cms-host="'+(section.dataset.page||section.id)+'"]')||(()=>{
+  const host=document.createElement('div');host.className='rcpv-custom-content';host.dataset.customCmsHost=section.dataset.page||section.id||'pagina';section.appendChild(host);return host;
+ })();
+ const blockType=bar.querySelector('[data-add-block-type]');
+ bar.querySelector('[data-add-block]').addEventListener('click',()=>{
+  const type=blockType.value;
+  if(type==='divider'){
+   const line=document.createElement('div');line.className='rcpv-added-divider';line.dataset.customBlock='divider';customHost.appendChild(line);
+  }else{
+   const block=document.createElement(type==='card'?'article':'div');
+   block.className='rcpv-added-block rcpv-added-'+type;block.dataset.customBlock=type;
+   if(type==='heading'){const h=document.createElement('h3');h.contentEditable='true';h.textContent='Novo título';block.appendChild(h);}
+   else if(type==='quote'){const q=document.createElement('blockquote');q.contentEditable='true';q.textContent='Escreva aqui uma frase ou destaque importante.';block.appendChild(q);}
+   else if(type==='card'){const tag=document.createElement('span');tag.className='rcpv-added-kicker';tag.textContent='RCPV 7 RISING';const h=document.createElement('h3');h.contentEditable='true';h.textContent='Novo destaque';const p=document.createElement('p');p.contentEditable='true';p.textContent='Clique neste texto para editar as informações.';block.append(tag,h,p);}
+   else {block.contentEditable='true';block.textContent='Clique aqui e escreva seu conteúdo.';}
+   customHost.appendChild(block);
+  }
+  customHost.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'});
+  bar.querySelector('[data-inline-status]').textContent='Novo conteúdo adicionado. Edite diretamente na página e salve para publicar.';
+ });
+ customHost.querySelectorAll('[data-custom-block]').forEach(block=>{
+  block.querySelectorAll('h3,p,blockquote,div[contenteditable]').forEach(el=>el.setAttribute('contenteditable','true'));
+ });
  const imageTargets=targets.filter(t=>t.type==='image');
  const imageInputs=imageTargets.map((t,i)=>{
   const isPerson=t.element.classList.contains('person-photo-image');
@@ -756,7 +801,7 @@ async function abrirEdicaoInline(section){
  }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
- bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL • ESTILO CANVA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-add-content"><label>Adicionar conteúdo <select data-add-block-type><option value="heading">Título</option><option value="text">Texto</option><option value="card">Cartão</option><option value="quote">Destaque</option><option value="divider">Divisor</option></select></label><button type="button" data-add-block>＋ Adicionar à página</button></div><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
@@ -941,6 +986,11 @@ async function abrirEdicaoInline(section){
      }
     }
    });
+   next['custom-blocks:'+(section.dataset.page||section.id||'pagina')]=[...customHost.children].map(block=>({
+    type:block.dataset.customBlock||'text',
+    html:[...block.children].map(child=>({tag:child.tagName.toLowerCase(),text:child.textContent.trim()})),
+    text:block.textContent.trim()
+   }));
    const ur=await supabase.auth.getUser();
    if(ur.error||!ur.data.user)throw new Error('Sua sessão expirou. Entre novamente.');
    const files=[...bar.querySelectorAll('[data-inline-image-input]')];
