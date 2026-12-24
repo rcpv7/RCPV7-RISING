@@ -34,7 +34,7 @@ function atualizarAtalhoJogador(session) {
   const user = session.user;
   const meta = user.user_metadata || {};
   if (accountAvatar) accountAvatar.hidden = false;
-  const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return ''; } })();
+  const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || meta.rcpv_foto_url || ''; } catch { return meta.rcpv_foto_url || ''; } })();
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) {
     accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
@@ -81,32 +81,40 @@ function alternarMenuJogador(event) {
   accountAvatar.setAttribute('aria-expanded', String(abrir));
   if (abrir) atualizarAcessoAdmin().catch(error => console.error('Erro ao atualizar acesso admin:', error));
 }
-// pointerup responde melhor ao toque no celular; click mantém suporte a teclado.
-accountAvatar?.addEventListener('pointerup', alternarMenuJogador);
-accountAvatar?.addEventListener('click', event => {
-  if (event.detail === 0) alternarMenuJogador(event);
-  else { event.preventDefault(); event.stopPropagation(); }
-});
+// Um único evento click evita alternância dupla em alguns navegadores móveis.
+accountAvatar?.addEventListener('click', alternarMenuJogador);
 document.addEventListener('click', event => {
-  if (accountMenu && !event.target.closest('.header-account')) {
+  const target = event.target;
+  if (accountMenu && !target.closest?.('.header-account')) {
     accountMenu.hidden = true;
     accountMenu.dataset.open = 'false';
     accountAvatar?.setAttribute('aria-expanded', 'false');
   }
 });
-document.querySelectorAll('[data-page-link]').forEach(link => {
-  link.addEventListener('click', () => {
-    const page = link.dataset.pageLink;
-    document.querySelectorAll('.app-page').forEach(section => {
-      const active = section.dataset.page === page;
-      section.hidden = !active;
-      section.classList.toggle('page-active', active && page !== 'inicio');
-    });
-    if (accountMenu) { accountMenu.hidden = true; accountMenu.dataset.open = 'false'; }
-    accountAvatar?.setAttribute('aria-expanded', 'false');
-    window.scrollTo({top: 0, behavior: 'smooth'});
-    history.replaceState(null, '', '#' + page);
+function navegarParaPagina(page, atualizarEndereco = true) {
+  const paginas = new Set(['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca']);
+  const selecionada = paginas.has(page) ? page : 'inicio';
+  document.querySelectorAll('.app-page').forEach(section => {
+    const active = section.dataset.page === selecionada;
+    section.hidden = !active;
+    section.classList.toggle('page-active', active && selecionada !== 'inicio');
   });
+  document.querySelectorAll('[data-page-link]').forEach(link => {
+    if (link.classList.contains('nav-link')) {
+      if (link.dataset.pageLink === selecionada) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+  });
+  if (accountMenu) { accountMenu.hidden = true; accountMenu.dataset.open = 'false'; }
+  accountAvatar?.setAttribute('aria-expanded', 'false');
+  if (atualizarEndereco && location.hash !== '#' + selecionada) history.pushState(null, '', '#' + selecionada);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest?.('[data-page-link]');
+  if (!link) return;
+  event.preventDefault();
+  navegarParaPagina(link.dataset.pageLink);
 });
 document.querySelector('[data-account-action="profile"]')?.addEventListener('click', async () => {
   if (accountMenu) accountMenu.hidden = true;
@@ -161,15 +169,10 @@ document.getElementById('accountSignOut')?.addEventListener('click', async () =>
 });
 function abrirPaginaAtual() {
   const page = location.hash.replace('#','') || 'inicio';
-  const known = ['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca'];
-  const selected = known.includes(page) ? page : 'inicio';
-  document.querySelectorAll('.app-page').forEach(section => {
-    const active = section.dataset.page === selected;
-    section.hidden = !active;
-    section.classList.toggle('page-active', active && selected !== 'inicio');
-  });
+  navegarParaPagina(page, false);
 }
 window.addEventListener('hashchange', abrirPaginaAtual);
+window.addEventListener('popstate', abrirPaginaAtual);
 abrirPaginaAtual();
 
 botaoEntrar?.addEventListener('click', async () => {
@@ -401,7 +404,7 @@ async function carregarPerfil() {
   campos.bio.value = perfil.rcpv_bio || '';
 
   try {
-    imagemPerfil = localStorage.getItem(chaveFoto()) || '';
+    imagemPerfil = localStorage.getItem(chaveFoto()) || perfil.rcpv_foto_url || '';
   } catch (erro) {
     imagemPerfil = '';
   }
@@ -471,7 +474,7 @@ document.getElementById('fecharPerfil')?.addEventListener('click', () => {
   document.body.classList.remove('perfil-aberto');
 });
 perfilModal?.addEventListener('click', event => {
-  if (event.target === perfilModal) { perfilModal.classList.remove('show'); document.body.classList.remove('perfil-aberto'); }
+  if (event.target === perfilModal) { perfilModal.classList.remove('show'); perfilModal.setAttribute('aria-hidden','true'); document.body.classList.remove('perfil-aberto'); }
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && perfilModal?.classList.contains('show')) { perfilModal.classList.remove('show'); document.body.classList.remove('perfil-aberto'); }
