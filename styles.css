@@ -1104,3 +1104,30 @@ main>.app-page:not([hidden]){display:block}
 .site-navigation .nav-link{border-radius:7px}
 @media(max-width:760px){.rcpv-hub{width:calc(100% - 20px);margin:12px auto 22px;padding:15px;border-radius:13px}.rcpv-hub-hero{min-height:0;margin:15px 0 23px;padding:22px 18px}.rcpv-hub-mark{flex-basis:112px;width:112px;height:112px}.rcpv-hub-mark-ring{font-size:12px;letter-spacing:3px}.rcpv-hub-mark strong{font-size:62px}.rcpv-hub-mark small{font-size:8px;letter-spacing:4px}.rcpv-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rcpv-section-card{min-height:137px;padding:15px 33px 14px 14px}.rcpv-section-card strong{font-size:20px}.rcpv-section-card small{font-size:9px}.rcpv-hub-topline,.rcpv-hub-foot{font-size:7px;letter-spacing:1px}}
 @media(max-width:480px){.rcpv-hub-hero{display:block}.rcpv-hub-copy h1{font-size:43px}.rcpv-hub-mark{position:absolute;right:12px;bottom:12px;width:76px;height:76px;opacity:.45}.rcpv-hub-mark-ring{font-size:8px;letter-spacing:2px}.rcpv-hub-mark strong{font-size:42px}.rcpv-hub-mark small{font-size:6px;letter-spacing:2px}.rcpv-hub-copy>p:not(.eyebrow){max-width:92%;font-size:11px}.rcpv-hub-section-head{align-items:start;flex-direction:column}.rcpv-hub-section-head>span{display:none}.rcpv-section-grid{grid-template-columns:1fr}.rcpv-section-card{min-height:112px}.rcpv-hub-foot{align-items:flex-start;flex-direction:column}}
+
+
+/* RCPV7 — editor flutuante sem cortes em telas pequenas */
+#rcpvAdminFloat{position:fixed!important;z-index:100500!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 24px)!important}
+#rcpvAdminQuickPanel{z-index:100501!important;max-width:calc(100vw - 24px)!important;max-height:min(68dvh,520px)!important;overflow:auto!important;overscroll-behavior:contain!important}
+.inline-tab-editor{
+ position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;
+ width:auto!important;max-width:760px!important;max-height:min(58dvh,560px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+ margin:0 auto!important;transform:none!important;z-index:100600!important;box-sizing:border-box!important;
+ padding:14px!important;border:1px solid rgba(115,205,133,.72)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(8,18,11,.98),rgba(15,29,19,.99))!important;
+ box-shadow:0 18px 60px rgba(0,0,0,.72)!important;overscroll-behavior:contain!important;
+}
+.inline-tab-editor *{max-width:100%;box-sizing:border-box}
+.inline-tab-editor input,.inline-tab-editor select,.inline-tab-editor button{touch-action:manipulation}
+.inline-tab-editor .inline-editor-actions{position:sticky;bottom:-14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(12,23,15,.94),#0c170f)}
+.inline-tab-editor [data-inline-save]{background:linear-gradient(100deg,#b92e38,#26743c)!important;color:#fff!important;font-weight:900!important}
+.inline-tab-editor button:disabled{opacity:.55;cursor:wait}
+.rcpv-moving-target{outline:2px dashed #82e59a!important;outline-offset:3px!important;cursor:move!important}
+.inline-editing-field{cursor:text}
+.inline-editing-image{outline:2px solid rgba(115,205,133,.65);outline-offset:2px}
+@media(max-width:680px){
+ .inline-tab-editor{left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;max-height:64dvh!important;padding:11px!important}
+ .inline-tab-editor .inline-editor-actions{bottom:-11px;gap:6px}
+ .inline-tab-editor .inline-editor-actions button{flex:1 1 30%;min-height:42px}
+ #rcpvAdminQuickPanel{max-height:62dvh!important}
+}
