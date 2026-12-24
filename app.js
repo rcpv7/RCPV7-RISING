@@ -1452,5 +1452,5 @@ mostrarImagem();
  window.addEventListener('resize',()=>{if(!panel.hidden)placePanel()});
  refresh();
  supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
-})(); };
+})();
 
