@@ -1222,3 +1222,86 @@ document.querySelector('[data-page-link="editor"]')?.addEventListener('click',()
 })();
 
 mostrarImagem();
+
+
+// PAINEL ADMINISTRATIVO FLUTUANTE — acesso restrito a cargos autorizados.
+(function iniciarPainelFlutuanteRCPV(){
+ const root=document.getElementById('rcpvAdminFloat');
+ if(!root||root.dataset.ready==='true')return;
+ root.dataset.ready='true';
+ const bubble=document.getElementById('rcpvAdminBubble');
+ const panel=document.getElementById('rcpvAdminQuickPanel');
+ const select=document.getElementById('rcpvAdminPage');
+ const status=document.getElementById('rcpvAdminFloatStatus');
+ const open=document.getElementById('rcpvAdminEditPage');
+ const close=document.getElementById('rcpvAdminFloatClose');
+ if(!bubble||!panel||!select||!open)return;
+ select.innerHTML=rcpvCmsSections.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
+ const allowed=role=>['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
+ const refresh=async()=>{
+  const role=await consultarPapelAdmin().catch(()=>null);
+  root.hidden=!allowed(role);
+  if(allowed(role))status.textContent=role==='owner'?'Acesso do proprietário liberado.':'Acesso administrativo liberado.';
+ };
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem('rcpv7_admin_float_position')||'null')}catch{return null}})();
+ if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+  root.style.left=Math.max(0,Math.min(innerWidth-64,saved.x))+'px';
+  root.style.top=Math.max(0,Math.min(innerHeight-64,saved.y))+'px';
+  root.style.right='auto';root.style.bottom='auto';
+ }
+ const placePanel=()=>{
+  const r=bubble.getBoundingClientRect(),w=Math.min(310,innerWidth-24);
+  panel.style.width=w+'px';
+  panel.style.left=Math.max(12,Math.min(innerWidth-w,r.left+r.width-w))+'px';
+  panel.style.top=(r.top>245?Math.max(12,r.top-220):Math.min(innerHeight-205,r.bottom+10))+'px';
+ };
+ bubble.addEventListener('click',event=>{
+  if(bubble.dataset.dragged==='true'){bubble.dataset.dragged='false';event.preventDefault();return;}
+  const opening=panel.hidden;panel.hidden=!opening;
+  bubble.setAttribute('aria-expanded',String(opening));
+  if(opening)placePanel();
+ });
+ let dragging=false,startX=0,startY=0,originX=0,originY=0,moved=false,pointerId=null;
+ bubble.addEventListener('pointerdown',event=>{
+  if(event.button!==undefined&&event.button!==0)return;
+  const r=root.getBoundingClientRect();dragging=true;moved=false;pointerId=event.pointerId;
+  startX=event.clientX;startY=event.clientY;originX=r.left;originY=r.top;
+  bubble.setPointerCapture?.(event.pointerId);event.preventDefault();
+ });
+ bubble.addEventListener('pointermove',event=>{
+  if(!dragging||event.pointerId!==pointerId)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+  if(!moved)return;
+  const x=Math.max(0,Math.min(innerWidth-root.offsetWidth,originX+dx));
+  const y=Math.max(0,Math.min(innerHeight-root.offsetHeight,originY+dy));
+  root.style.left=x+'px';root.style.top=y+'px';root.style.right='auto';root.style.bottom='auto';
+  if(!panel.hidden)placePanel();
+ });
+ const finish=event=>{
+  if(!dragging||event.pointerId!==pointerId)return;
+  dragging=false;pointerId=null;
+  if(moved){bubble.dataset.dragged='true';try{localStorage.setItem('rcpv7_admin_float_position',JSON.stringify({x:root.offsetLeft,y:root.offsetTop}))}catch{}}
+ };
+ bubble.addEventListener('pointerup',finish);bubble.addEventListener('pointercancel',finish);
+ close?.addEventListener('click',()=>{panel.hidden=true;bubble.setAttribute('aria-expanded','false')});
+ open.addEventListener('click',async()=>{
+  const role=await consultarPapelAdmin().catch(()=>null);
+  if(!allowed(role)){root.hidden=true;status.textContent='Acesso não autorizado.';return;}
+  const page=select.value;
+  const nav=document.querySelector('[data-page-link="'+page+'"]');
+  if(nav)nav.click();
+  await new Promise(resolve=>setTimeout(resolve,120));
+  const section=document.querySelector('main section[data-page="'+page+'"]:not([hidden])');
+  if(!section){status.textContent='Não foi possível localizar esta página.';return;}
+  try{
+   status.textContent='Preparando editor...';
+   await carregarConteudoCms();
+   await abrirEdicaoInline(section);
+   panel.hidden=true;bubble.setAttribute('aria-expanded','false');
+  }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message;}
+ });
+ window.addEventListener('resize',()=>{if(!panel.hidden)placePanel()});
+ refresh();
+ supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+})();
