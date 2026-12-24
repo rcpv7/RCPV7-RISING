@@ -1171,3 +1171,26 @@ main>.app-page:not([hidden]){display:block}
  .rcpv-hub-copy h1{font-size:43px}
  .rcpv-hub-copy h1 .welcome-brand{font-size:37px}
 }
+
+
+/* RCPV7 — painel/editor em tela cheia no celular para não cortar controles */
+@media(max-width:680px){
+ #rcpvAdminQuickPanel{
+  position:fixed!important;left:8px!important;right:8px!important;top:12px!important;bottom:auto!important;
+  width:auto!important;max-width:none!important;max-height:calc(100dvh - 24px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;
+ }
+ .inline-tab-editor{
+  position:fixed!important;left:8px!important;right:8px!important;top:10px!important;bottom:10px!important;
+  width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;
+  margin:0!important;transform:none!important;overflow-x:hidden!important;overflow-y:auto!important;
+  padding:12px!important;box-sizing:border-box!important;overscroll-behavior:contain!important;
+ }
+ .inline-tab-editor .inline-editor-topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .inline-tab-editor .inline-editor-topbar strong{font-size:clamp(15px,4.2vw,19px);line-height:1.25}
+ .inline-tab-editor label{display:block;min-width:0;overflow-wrap:anywhere}
+ .inline-tab-editor input,.inline-tab-editor select{width:100%;max-width:100%;min-width:0}
+ .inline-tab-editor .inline-editor-actions{position:sticky;bottom:-12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 max(10px,env(safe-area-inset-bottom));margin-top:12px}
+ .inline-tab-editor .inline-editor-actions [data-inline-save]{grid-column:1/-1}
+ .inline-tab-editor .inline-editor-actions button{min-height:44px;white-space:normal}
+}
