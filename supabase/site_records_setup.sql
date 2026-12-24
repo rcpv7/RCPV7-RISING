@@ -3,13 +3,16 @@
 
 create table if not exists public.site_records (
   id uuid primary key default gen_random_uuid(),
-  record_type text not null check (record_type in ('equipes','jogadores','campeonatos','partidas','noticias')),
+  record_type text not null check (record_type in ('equipes','jogadores','campeonatos','temporadas','partidas','artilharia','premiacoes','ocorrencias','regulamentos','noticias')),
   title text not null,
   data jsonb not null default '{}'::jsonb,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.site_records drop constraint if exists site_records_record_type_check;
+alter table public.site_records add constraint site_records_record_type_check check (record_type in ('equipes','jogadores','campeonatos','temporadas','partidas','artilharia','premiacoes','ocorrencias','regulamentos','noticias'));
 
 alter table public.site_records enable row level security;
 
@@ -25,18 +28,18 @@ to anon, authenticated using (true);
 create policy site_records_admin_insert
 on public.site_records for insert
 to authenticated
-with check (public.current_admin_role() in ('owner','admin'));
+with check (public.current_admin_role() in ('owner','admin','moderator','moderador'));
 
 create policy site_records_admin_update
 on public.site_records for update
 to authenticated
-using (public.current_admin_role() in ('owner','admin'))
-with check (public.current_admin_role() in ('owner','admin'));
+using (public.current_admin_role() in ('owner','admin','moderator','moderador'))
+with check (public.current_admin_role() in ('owner','admin','moderator','moderador'));
 
 create policy site_records_admin_delete
 on public.site_records for delete
 to authenticated
-using (public.current_admin_role() in ('owner','admin'));
+using (public.current_admin_role() in ('owner','admin','moderator','moderador'));
 
 grant select on public.site_records to anon, authenticated;
 grant insert, update, delete on public.site_records to authenticated;
