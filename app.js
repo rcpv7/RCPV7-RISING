@@ -820,8 +820,18 @@ async function abrirEdicaoInline(section){
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- const controlsHost=document.getElementById('rcpvAdminQuickPanel');
- (controlsHost||document.body).appendChild(bar);
+ // O editor fica fora do painel da bolha para não ser cortado pelo overflow do menu.
+ bar.style.position='fixed';
+ bar.style.left='12px';
+ bar.style.right='12px';
+ bar.style.bottom='max(12px, env(safe-area-inset-bottom))';
+ bar.style.top='auto';
+ bar.style.width='auto';
+ bar.style.maxWidth='760px';
+ bar.style.maxHeight='min(58dvh, 560px)';
+ bar.style.overflowY='auto';
+ bar.style.zIndex='100600';
+ document.body.appendChild(bar);
  const blockType=bar.querySelector('[data-add-block-type]');
  bar.querySelector('[data-add-block]').addEventListener('click',()=>{
   const type=blockType.value;
@@ -875,9 +885,18 @@ async function abrirEdicaoInline(section){
  const moveElementButton=bar.querySelector('[data-inline-move-element]');
  let moveElementMode=false,elementDragging=false,elementPointerId=null,elementStartX=0,elementStartY=0,elementStartLeft=0,elementStartTop=0;
  const selectTargetFromEvent=event=>{
+  // Escolhe o elemento visual mais próximo do toque; funciona em texto, imagem,
+  // cartões, botões, colunas e também em áreas maiores da seção.
   const hit=event.target.closest('[data-cms-layout]');
-  if(!hit||!section.contains(hit))return null;
-  return targets.find(t=>t.element===hit&&t.type==='layout')||{key:hit.dataset.cmsLayout,type:'layout',element:hit,label:hit.tagName.toLowerCase()};
+  if(hit&&section.contains(hit)){
+   const found=targets.find(t=>t.element===hit&&t.type==='layout');
+   if(found)return found;
+  }
+  const candidates=[...section.querySelectorAll('[data-cms-layout]')]
+   .filter(el=>{const r=el.getBoundingClientRect();return event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;})
+   .sort((a,b)=>(a.getBoundingClientRect().width*a.getBoundingClientRect().height)-(b.getBoundingClientRect().width*b.getBoundingClientRect().height));
+  const fallback=candidates[0];
+  return fallback?targets.find(t=>t.element===fallback&&t.type==='layout')||null:null;
  };
  const showSelectedTarget=target=>{
   if(!target)return;
@@ -1057,7 +1076,8 @@ async function abrirEdicaoInline(section){
    files.forEach(input=>{if(input.files?.length)input.value='';});
    aplicarConteudoCms();
    sincronizarPreviaEquipe();
-   status.textContent='✓ Salvo com sucesso! Textos e fotos já estão publicados no site.';
+   coletarAlvosCms();
+   status.textContent='✓ Salvo com sucesso! Textos, imagens e ajustes foram publicados no site.';
    save.textContent='Salvo ✓';
    save.disabled=false;
   }catch(error){
