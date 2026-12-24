@@ -874,3 +874,51 @@ main{background:transparent!important}
  body{background-attachment:scroll!important}
  .home-intro,.home-how,.home-people,.home-participants,.home-testimonials,.community-section,.home-commitment,.section-block,.hall-section{background-attachment:scroll!important}
 }
+
+
+/* RCPV7 — estádio permanente e paleta mais vibrante */
+:root{--red:#ff3948;--green:#20d66b;--gold:#ffc94a;--blue:#27baff;--purple:#b56bff}
+html,body{background-color:#050a13!important}
+body{
+ background-image:
+  linear-gradient(180deg,rgba(3,7,15,.58) 0%,rgba(3,8,15,.70) 42%,rgba(3,8,12,.84) 100%),
+  linear-gradient(90deg,rgba(255,38,56,.13),transparent 34%,transparent 66%,rgba(22,219,102,.14)),
+  url("https://images.unsplash.com/photo-1767916732786-a83902ffc25c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=2400")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ opacity:.16!important;
+ background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;
+}
+/* Mais cor e contraste nas áreas temáticas */
+.home-intro{background:linear-gradient(125deg,rgba(13,104,53,.94),rgba(8,48,31,.96) 58%,rgba(12,34,25,.96))!important}
+.home-how{background:linear-gradient(125deg,rgba(14,69,126,.96),rgba(8,29,58,.97) 70%)!important}
+.home-people{background:linear-gradient(125deg,rgba(132,26,48,.96),rgba(54,17,37,.97) 66%)!important}
+.home-participants{background:linear-gradient(125deg,rgba(0,104,117,.96),rgba(9,40,55,.97) 70%)!important}
+.home-testimonials{background:linear-gradient(125deg,rgba(128,81,13,.96),rgba(57,35,13,.97) 70%)!important}
+.community-section{background:linear-gradient(120deg,rgba(91,37,126,.96),rgba(26,22,61,.97) 66%,rgba(13,58,43,.96))!important}
+.home-commitment{background:linear-gradient(120deg,rgba(10,111,57,.97),rgba(8,35,24,.98))!important}
+.section-block{background:linear-gradient(120deg,rgba(20,64,42,.97),rgba(7,24,18,.98))!important}
+.hall-section{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,198,55,.28),transparent 45%),
+  linear-gradient(135deg,rgba(105,69,13,.97),rgba(37,29,13,.98) 58%,rgba(18,34,22,.98))!important;
+ border-color:rgba(255,207,83,.55)!important;
+}
+.hall-feature-card{background:linear-gradient(145deg,rgba(125,84,17,.98),rgba(42,33,14,.99))!important;border-color:rgba(255,201,74,.62)!important}
+.home-info-card{background:linear-gradient(145deg,#247a43,#123c27)!important;border-color:rgba(69,239,133,.5)!important}
+.how-grid>article{background:linear-gradient(145deg,#1766a8,#102e56)!important;border-color:rgba(67,181,255,.5)!important}
+.person-card{background:linear-gradient(145deg,#a22c4b,#4b1b36)!important;border-color:rgba(255,111,147,.55)!important}
+.participants-placeholder{background:linear-gradient(145deg,#087d8c,#123c50)!important;border-color:rgba(74,224,235,.5)!important}
+.testimonial-card{background:linear-gradient(145deg,#96621b,#4a3517)!important;border-color:rgba(255,206,103,.55)!important}
+.community-features article{border-color:rgba(196,139,255,.42)!important}
+.news-empty{background:linear-gradient(145deg,#6331a0,#291d59)!important;border-color:rgba(194,132,255,.55)!important}
+.table-panel{background:linear-gradient(145deg,#176b3c,#103b29)!important;border-color:rgba(75,230,135,.45)!important}
+.cta-primary{background:linear-gradient(105deg,#ff3547,#16b85c)!important;box-shadow:0 9px 30px rgba(255,48,69,.24),0 0 22px rgba(27,220,105,.15)!important}
+.cta-primary:hover{filter:brightness(1.16) saturate(1.15)}
+@media(max-width:700px){
+ body{background-attachment:scroll!important;background-position:center top!important}
+}
