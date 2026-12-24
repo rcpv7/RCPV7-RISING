@@ -759,7 +759,7 @@ function aplicarConteudoCms(){
     else if(target.type==='background'){
       // Fundos antigos de bancos externos não devem cobrir o fundo oficial do RCPV7.
       // O valor permanece salvo no CMS para que o administrador possa substituí-lo pelo editor.
-      const legacyStock=/images\\.(?:unsplash|pexels)\\.com|source\\.unsplash\\.com/i.test(value);
+      const legacyStock=/unsplash|pexels/i.test(value);
       if(legacyStock){
         target.element.style.removeProperty('background-image');
         target.element.style.removeProperty('background-size');
