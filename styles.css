@@ -650,3 +650,29 @@ main>.app-page:not(.hero){padding-top:clamp(52px,8vh,100px)}
  .rcpv-added-block{padding:21px}
  .inline-add-content{grid-template-columns:1fr}
 }
+
+
+/* Hierarquia oficial de honrarias no Hall da Fama */
+.honors-section{margin:clamp(42px,7vw,86px) 0 44px;padding:clamp(22px,4vw,42px);border:1px solid rgba(122,164,126,.42);background:linear-gradient(145deg,rgba(17,29,20,.96),rgba(8,14,10,.96));}
+.honors-heading{max-width:760px;margin-bottom:28px}
+.honors-heading h3{font-family:var(--display);font-size:clamp(28px,5vw,46px);line-height:1.02;margin:8px 0 12px;color:#f5f7f3}
+.honors-heading h3 span{color:#83c58d}
+.honors-heading>p:last-child{max-width:650px;color:#afbdaf;font-size:12px;line-height:1.8}
+.honors-ladder{display:grid;gap:12px}
+.honor-tier{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(190px,.9fr);align-items:center;gap:16px;padding:18px 20px;border:1px solid #304635;background:linear-gradient(100deg,#17241a,#101711);min-height:104px}
+.honor-tier-symbol{font-size:32px;text-align:center}
+.honor-tier-copy>span{font-size:8px;letter-spacing:1.4px;color:#a9b9aa;font-weight:900}
+.honor-tier-copy h4{font-family:var(--display);font-size:clamp(22px,3vw,30px);margin:4px 0 1px;color:#f4f6f2}
+.honor-tier-copy p{font-size:11px;color:#b8c7b9;margin:0}
+.honor-recipient{display:grid;gap:5px;padding-left:18px;border-left:1px solid #4d6a50}
+.honor-recipient b{font-size:11px;letter-spacing:.5px;color:#f3d58a}
+.honor-recipient span{font-size:10px;line-height:1.5;color:#d5dfd5}
+.honor-champion{border-color:#b49349;background:linear-gradient(100deg,rgba(82,62,24,.42),#111a12)}
+.honor-eternal{border-color:#8b7044;background:linear-gradient(100deg,rgba(78,59,27,.35),#101711)}
+.honor-eternal .honor-tier-copy h4{color:#e9d19a}
+@media(max-width:680px){
+ .honors-section{padding:20px 14px}
+ .honor-tier{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:15px 12px}
+ .honor-tier-symbol{font-size:27px}
+ .honor-recipient{grid-column:2;padding:10px 0 0;border-left:0;border-top:1px solid #4d6a50}
+}
