@@ -601,3 +601,20 @@ body{
  .player-card-main img{width:104px;height:104px;flex-basis:104px}
  .home-team-profile-photo{width:84px;height:84px;flex-basis:84px}
 }
+
+
+/* Painel administrativo independente em botão flutuante */
+.rcpv-admin-float{position:fixed;left:auto;right:18px;bottom:22px;z-index:100500;width:58px;height:58px}
+.rcpv-admin-float[hidden],.rcpv-admin-quick-panel[hidden]{display:none!important}
+.rcpv-admin-bubble{width:58px;height:58px;border:2px solid #a6d7a9;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e33e43 0 48%,#26743c 52% 100%);color:#fff;font-size:25px;font-weight:900;box-shadow:0 8px 28px #000b,0 0 0 4px #65b87522;touch-action:none;user-select:none;cursor:grab}
+.rcpv-admin-bubble:active{cursor:grabbing;transform:scale(.96)}
+.rcpv-admin-quick-panel{position:fixed;z-index:100501;padding:16px;background:#101a13;border:1px solid #628568;border-radius:12px;box-shadow:0 14px 45px #000c;color:#f3f7f2;display:grid;gap:10px;max-height:min(70vh,420px);overflow:auto}
+.rcpv-admin-float-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rcpv-admin-float-head strong{font-size:12px;letter-spacing:1.5px;color:#8fd49a}
+.rcpv-admin-float-head button{background:transparent;border:0;color:#fff;font-size:24px;padding:0 5px}
+.rcpv-admin-quick-panel p{margin:0;color:#aebcaf;font-size:11px;line-height:1.55}
+.rcpv-admin-quick-panel label{font-size:10px;font-weight:800;color:#d8e5d9}
+.rcpv-admin-quick-panel select{width:100%;padding:11px;background:#08100b;border:1px solid #435b47;color:#fff;border-radius:6px}
+.rcpv-admin-edit-action{padding:12px;border:0;border-radius:6px;background:#d83d43;color:#fff;font-size:11px;font-weight:900}
+.rcpv-admin-quick-panel small{font-size:9px;color:#9eb4a1;line-height:1.5}
+@media(max-width:680px){.rcpv-admin-float{width:54px;height:54px;right:14px;bottom:18px}.rcpv-admin-bubble{width:54px;height:54px}.rcpv-admin-quick-panel{max-width:calc(100vw - 24px)}}
