@@ -619,6 +619,17 @@ async function consultarPapelAdmin(){
 }
 async function atualizarAcessoAdmin(){
   prepararPainelAdmin();
+
+// Atualização em tempo real dos dados públicos após alterações no painel.
+let rcpvRealtimeChannel=null;
+function iniciarAtualizacaoTempoRealRcpv(){
+  if(rcpvRealtimeChannel)return;
+  rcpvRealtimeChannel=supabase.channel('rcpv7-site-records-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'site_records'},()=>{
+      renderizarDadosPublicosRcpv().catch(error=>console.warn('Atualização pública:',error.message));
+    }).subscribe();
+}
+
   papelAdministrativo=await consultarPapelAdmin();
   const adminButton=document.getElementById('openAdminPanel');
   if(adminButton)adminButton.hidden=!papelAdministrativo;
@@ -1187,41 +1198,79 @@ function rcpvPublicCard(title,detail,extra=''){
   return article;
 }
 async function renderizarDadosPublicosRcpv(){
-  const records=await buscarRegistrosRcpv().catch(()=>null);if(!records)return;
+  const records=await buscarRegistrosRcpv().catch(()=>null);
+  if(!records)return;
   const byType=type=>records.filter(r=>r.record_type===type);
-  const participants=document.querySelector('#participantes .participants-placeholder');
-  if(participants){const wrap=document.createElement('div');wrap.className='participants-placeholder';const items=[...byType('equipes'),...byType('jogadores')];if(items.length){wrap.innerHTML='';items.forEach(r=>wrap.appendChild(rcpvPublicCard(r.title,r.data?.nickname? r.data.nickname+' • '+(r.data.team||'Equipe não informada') : (r.data?.manager||r.data?.country||''),r.record_type==='equipes'?'EQUIPE':'JOGADOR')));participants.replaceWith(wrap);}}
-  const competitions=document.querySelector('#campeonatos .competition-grid');
-  if(competitions&&byType('campeonatos').length){competitions.innerHTML='';byType('campeonatos').forEach(r=>competitions.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.status||r.data?.category||'CAMPEONATO')));}
-  const matches=document.querySelector('#jogos .empty-panel');
-  if(matches&&byType('partidas').length){matches.innerHTML='';const h=document.createElement('b');h.textContent='AGENDA E RESULTADOS';matches.appendChild(h);byType('partidas').forEach(r=>{const p=document.createElement('p');p.textContent=(r.data?.home||'?')+' '+(r.data?.home_score??'—')+' x '+(r.data?.away_score??'—')+' '+(r.data?.away||'?')+' • '+(r.data?.date||'');matches.appendChild(p);});}
-  const news=document.querySelector('#noticias .news-empty');
-  if(news&&byType('noticias').length){news.innerHTML='';byType('noticias').forEach(r=>news.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.date||'')));}
-  const addPublicGroup=(selector,heading,records,detail,meta)=>{
-    const host=document.querySelector(selector);if(!host||!records.length)return;
-    const groupKey=heading.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-    let wrap=host.querySelector('.rcpv-live-records[data-live-group="'+groupKey+'"]');
-    if(!wrap){wrap=document.createElement('div');wrap.className='rcpv-live-records';wrap.dataset.liveGroup=groupKey;const title=document.createElement('h3');title.className='rcpv-live-records-title';title.textContent=heading;wrap.appendChild(title);host.appendChild(wrap);}
-    wrap.querySelectorAll('.home-info-card').forEach(card=>card.remove());
-    records.forEach(record=>wrap.appendChild(rcpvPublicCard(record.title,detail(record),meta(record))));
+  const card=(title,detail,meta,kind='')=>{
+    const el=document.createElement('article');el.className='rcpv-data-card '+kind;
+    const h=document.createElement('h3');h.textContent=title||'Registro';el.appendChild(h);
+    if(detail){const p=document.createElement('p');p.textContent=detail;el.appendChild(p);}
+    if(meta){const small=document.createElement('small');small.textContent=meta;el.appendChild(small);}
+    return el;
   };
-  addPublicGroup('#campeonatos','TEMPORADAS',byType('temporadas'),r=>[r.data?.competition,r.data?.year].filter(Boolean).join(' • '),r=>r.data?.status||'TEMPORADA');
-  addPublicGroup('#hall','ARTILHEIROS',byType('artilharia'),r=>'Gols: '+(r.data?.goals||0)+' • Assistências: '+(r.data?.assists||0),r=>[r.data?.team,r.data?.competition].filter(Boolean).join(' • '));
-  addPublicGroup('#hall','CAMPEÕES E PREMIAÇÕES',byType('premiacoes'),r=>[r.data?.recipient,r.data?.team].filter(Boolean).join(' • '),r=>[r.data?.competition,r.data?.season].filter(Boolean).join(' • '));
-  addPublicGroup('#confianca','REGRAS E REGULAMENTOS',byType('regulamentos'),r=>r.data?.description||'',r=>r.data?.category||'REGULAMENTO');
-  addPublicGroup('#confianca','REGISTRO DE OCORRÊNCIAS',byType('ocorrencias'),r=>r.data?.description||'',r=>[r.data?.team,r.data?.status,r.data?.date].filter(Boolean).join(' • '));
+  const renderGroup=(host,groupClass,title,items,mapper)=>{
+    if(!host)return;
+    let wrap=host.querySelector(':scope > .'+groupClass);
+    if(!wrap){wrap=document.createElement('div');wrap.className='rcpv-live-group '+groupClass;const heading=document.createElement('div');heading.className='rcpv-live-heading';const h=document.createElement('h3');h.textContent=title;heading.appendChild(h);wrap.appendChild(heading);host.appendChild(wrap);}
+    wrap.querySelectorAll('.rcpv-data-grid,.rcpv-data-empty').forEach(el=>el.remove());
+    const grid=document.createElement('div');grid.className='rcpv-data-grid';
+    if(!items.length){const empty=document.createElement('p');empty.className='rcpv-data-empty';empty.textContent='Nenhum registro publicado nesta área ainda.';grid.appendChild(empty);}
+    else items.forEach(item=>grid.appendChild(mapper(item)));
+    wrap.appendChild(grid);
+  };
+  const participantHost=document.querySelector('#participantes .participants-placeholder')||document.querySelector('#participantes .rcpv-participants-host');
+  renderGroup(participantHost,'rcpv-participants-live','JOGADORES E EQUIPES',[...byType('equipes'),...byType('jogadores')],r=>card(r.title,r.data?.nickname?[r.data.nickname,r.data.team].filter(Boolean).join(' • '):(r.data?.manager||r.data?.country||''),r.record_type==='equipes'?'EQUIPE':'JOGADOR'));
+  const competitionHost=document.querySelector('#campeonatos .competition-grid');
+  if(competitionHost){
+    const items=byType('campeonatos');
+    if(items.length){competitionHost.innerHTML='';items.forEach(r=>competitionHost.appendChild(card(r.title,r.data?.description,[r.data?.category,r.data?.status].filter(Boolean).join(' • '),'competition-live-card')));}
+  }
+  const seasonHost=document.querySelector('#campeonatos');
+  renderGroup(seasonHost,'rcpv-seasons-live','TEMPORADAS',byType('temporadas'),r=>card(r.title,[r.data?.competition,r.data?.year].filter(Boolean).join(' • '),[r.data?.start_date,r.data?.end_date,r.data?.status].filter(Boolean).join(' • ')));
+  const matchesHost=document.querySelector('#jogos .empty-panel');
+  if(matchesHost){
+    matchesHost.innerHTML='';
+    const heading=document.createElement('b');heading.textContent='AGENDA E RESULTADOS';matchesHost.appendChild(heading);
+    const matches=[...byType('partidas')].sort((a,b)=>String(a.data?.date||'').localeCompare(String(b.data?.date||'')));
+    if(!matches.length){const p=document.createElement('p');p.textContent='Os confrontos cadastrados pela organização aparecerão aqui.';matchesHost.appendChild(p);}
+    matches.forEach(r=>{
+      const d=r.data||{},finished=String(d.status||'').toLowerCase()==='finalizada';
+      const row=document.createElement('article');row.className='rcpv-match-row';
+      const meta=document.createElement('small');meta.textContent=[d.competition,d.round,d.date].filter(Boolean).join(' • ')||'PARTIDA';row.appendChild(meta);
+      const score=document.createElement('div');score.className='rcpv-match-score';
+      const home=document.createElement('strong');home.textContent=d.home||'Mandante';
+      const result=document.createElement('b');result.textContent=finished?(d.home_score+' × '+d.away_score):'VS';
+      const away=document.createElement('strong');away.textContent=d.away||'Visitante';
+      score.append(home,result,away);row.appendChild(score);
+      const status=document.createElement('small');status.className='rcpv-match-status';status.textContent=finished?'RESULTADO FINAL':(d.status||'AGENDADA').toUpperCase();row.appendChild(status);
+      matchesHost.appendChild(row);
+    });
+  }
   const tbody=document.querySelector('#classificacao tbody');
   if(tbody){
     const stats={};const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
     byType('partidas').filter(r=>String(r.data?.status||'').toLowerCase()==='finalizada'&&r.data?.home_score!==''&&r.data?.away_score!=='').forEach(r=>{
-      const d=r.data,hs=Number(d.home_score),as=Number(d.away_score);if(!d.home||!d.away||!Number.isFinite(hs)||!Number.isFinite(as))return;
+      const d=r.data||{},hs=Number(d.home_score),as=Number(d.away_score);
+      if(!d.home||!d.away||!Number.isFinite(hs)||!Number.isFinite(as))return;
       const home=ensure(d.home),away=ensure(d.away);home.j++;away.j++;home.gp+=hs;home.gc+=as;away.gp+=as;away.gc+=hs;
       if(hs>as){home.v++;home.pts+=3;away.d++;}else if(hs<as){away.v++;away.pts+=3;home.d++;}else{home.e++;away.e++;home.pts++;away.pts++;}
     });
     const ranking=Object.values(stats).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.team.localeCompare(b.team));
-    if(ranking.length){tbody.innerHTML='';ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});}
+    tbody.innerHTML='';
+    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='A tabela será calculada automaticamente quando houver partidas finalizadas.';tr.appendChild(td);tbody.appendChild(tr);}
+    else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
   }
+  const hall=document.querySelector('#hall .hall-custom-content');
+  const awards=byType('premiacoes');
+  renderGroup(hall,'rcpv-hall-awards','CAMPEÕES E CONQUISTAS',awards,r=>card(r.data?.recipient||r.title,[r.data?.team,r.data?.competition,r.data?.season].filter(Boolean).join(' • '),r.data?.description||'TÍTULO REGISTRADO'));
+  renderGroup(hall,'rcpv-hall-scorers','ARTILHARIA E ESTATÍSTICAS',byType('artilharia'),r=>card(r.data?.name||r.title,[r.data?.team,r.data?.competition].filter(Boolean).join(' • '),'⚽ '+(r.data?.goals||0)+' gols • '+(r.data?.assists||0)+' assistências'));
+  const newsHost=document.querySelector('#noticias .news-empty');
+  if(newsHost){newsHost.innerHTML='';const news=byType('noticias');if(!news.length){const p=document.createElement('p');p.textContent='Os comunicados oficiais serão publicados aqui.';newsHost.appendChild(p);}news.forEach(r=>newsHost.appendChild(card(r.title,r.data?.description,r.data?.date||'COMUNICADO OFICIAL')));}
+  const trust=document.querySelector('#confianca');
+  renderGroup(trust,'rcpv-rules-live','REGRAS E REGULAMENTOS',byType('regulamentos'),r=>card(r.title,r.data?.description,r.data?.category||'REGULAMENTO'));
+  renderGroup(trust,'rcpv-incidents-live','OCORRÊNCIAS E DISCIPLINA',byType('ocorrencias'),r=>card(r.title,r.data?.description,[r.data?.team,r.data?.status,r.data?.date].filter(Boolean).join(' • ')));
 }
+
 
 async function abrirPainelAdmin(){
   prepararJanelaAdmin();painelAdminModal.classList.add('show');
@@ -1275,7 +1324,7 @@ document.getElementById('visualEditorBack')?.addEventListener('click',()=>{
 document.querySelector('[data-page-link="editor"]')?.addEventListener('click',()=>{setTimeout(prepararEditorVisual,0);});
 
 // Conteúdo público e edição direta nas abas.
-(async()=>{await renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));await carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));await ativarEdicaoNasAbas();})();
+(async()=>{await renderizarDadosPublicosRcpv().catch(error=>console.warn('Dados públicos ainda não configurados:',error.message));await carregarConteudoCms().catch(error=>console.warn('Conteúdo do site ainda não configurado:',error.message));await ativarEdicaoNasAbas();iniciarAtualizacaoTempoRealRcpv();})();
 
 
 // Navegação com estado ativo e efeitos discretos de entrada (sem interferir no Editor Visual).
