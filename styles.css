@@ -1038,3 +1038,28 @@ main>.app-page:not([hidden]){display:block}
 #rcpvAdminFloat:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;z-index:1100!important}
 #rcpvAdminBubble{pointer-events:auto!important;touch-action:none!important}
 @media(max-width:680px){#accountMenu{position:fixed!important;top:72px!important;right:12px!important;left:auto!important;width:min(300px,calc(100vw - 24px))!important;max-height:calc(100dvh - 92px)!important}}
+
+
+/* RCPV7 — assinatura do cabeçalho ampliada, mantendo respiro até o perfil */
+.site-header{min-height:112px;padding-top:12px;padding-bottom:12px;gap:24px}
+.site-header>.brand{gap:18px;flex:1 1 auto;min-width:0}
+.site-header .brand-mascot{width:clamp(132px,14vw,178px);height:76px;object-fit:cover;object-position:center 43%}
+.site-header .brand-name-main{font-size:clamp(42px,4.8vw,58px);letter-spacing:-2px}
+.site-header .brand-name strong{font-size:clamp(18px,2vw,24px);letter-spacing:6px}
+.site-header .header-account{margin-left:18px;padding-left:18px;position:relative}
+.site-header .header-account:before{content:"";position:absolute;left:0;top:18%;height:64%;width:1px;background:linear-gradient(180deg,transparent,rgba(116,220,143,.65),rgba(255,75,85,.55),transparent)}
+@media(max-width:680px){
+ .site-header{min-height:88px;padding:8px 13px;gap:8px}
+ .site-header>.brand{gap:9px;flex:1 1 auto}
+ .site-header .brand-mascot{width:clamp(88px,25vw,112px);height:54px}
+ .site-header .brand-name-main{font-size:clamp(30px,8vw,40px);letter-spacing:-1.4px}
+ .site-header .brand-name strong{font-size:clamp(13px,3.5vw,16px);letter-spacing:3.4px}
+ .site-header .header-account{margin-left:7px;padding-left:9px}
+ .site-header .header-account:before{height:58%;top:21%}
+}
+@media(max-width:360px){
+ .site-header .brand-mascot{width:76px;height:48px}
+ .site-header .brand-name-main{font-size:27px}
+ .site-header .brand-name strong{font-size:12px;letter-spacing:2.8px}
+ .site-header .header-account{margin-left:4px;padding-left:6px}
+}
