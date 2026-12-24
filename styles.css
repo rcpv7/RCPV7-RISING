@@ -586,3 +586,18 @@ body{
 .home-team-profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .home-team-profile h3{margin:4px 0 7px}
 .home-team-profile p{margin:0}
+
+
+/* Ajuste fino da foto de perfil: enquadramento quadrado e avatar maior */
+.profile-photo-section .avatar-preview{width:230px;height:230px;border-radius:50%;border:2px solid #6a9b70;box-shadow:0 10px 28px #0006}
+.profile-photo-section .avatar-preview img{width:100%;height:100%;object-fit:cover;object-position:center center;border-radius:50%;display:block}
+.player-card-main img{width:116px;height:116px;flex:0 0 116px;object-fit:cover;object-position:center 38%;border-radius:50%;overflow:hidden}
+.home-team-profile-photo{width:88px;height:88px;flex:0 0 88px}
+.home-team-profile-photo img{object-fit:cover;object-position:center 38%}
+.home-preview-owner-photo{border-radius:50%;overflow:hidden}
+.home-preview-owner-photo img{object-fit:cover;object-position:center 38%}
+@media(max-width:680px){
+ .profile-photo-section .avatar-preview{width:205px;height:205px}
+ .player-card-main img{width:104px;height:104px;flex-basis:104px}
+ .home-team-profile-photo{width:84px;height:84px;flex-basis:84px}
+}
