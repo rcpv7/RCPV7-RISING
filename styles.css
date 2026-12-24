@@ -1243,3 +1243,48 @@ body>*{position:relative;z-index:1}
 .rcpv-section-card:hover,.competition-card:hover,.news-card:hover,.participant-card:hover,.testimonial-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 16px 36px rgba(0,0,0,.34);filter:saturate(1.12)}
 @media(max-width:680px){.app-page:not([hidden]){margin:10px 7px;border-radius:14px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}body::before{background-position:center center;background-attachment:scroll}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}.app-page.page-active{animation:none}.rcpv-section-card,.competition-card,.news-card,.participant-card,.testimonial-card{transition:none!important}}
+
+
+/* RCPV7 — editor compacto para manter a página visível durante a edição */
+#rcpvAdminQuickPanel{
+ position:fixed!important;
+ width:min(360px,calc(100vw - 28px))!important;
+ max-width:calc(100vw - 28px)!important;
+ max-height:48dvh!important;
+ padding:12px!important;
+ border-radius:13px!important;
+}
+#rcpvAdminQuickPanel .inline-tab-editor{
+ position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ width:100%!important;max-width:100%!important;max-height:none!important;height:auto!important;
+ margin:8px 0 0!important;padding:0!important;overflow:visible!important;
+}
+.inline-tab-editor{
+ position:fixed!important;
+ left:auto!important;right:14px!important;top:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;
+ width:min(430px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important;
+ max-height:42dvh!important;height:auto!important;
+ margin:0!important;padding:11px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border-radius:13px!important;box-sizing:border-box!important;
+}
+.inline-tab-editor .inline-editor-topbar{padding:5px 0!important}
+.inline-tab-editor .inline-editor-topbar strong{font-size:clamp(14px,2.6vw,17px)!important}
+.inline-tab-editor .inline-editor-actions{position:sticky!important;bottom:-11px!important;padding:8px 0 max(7px,env(safe-area-inset-bottom))!important;margin-top:8px!important}
+#rcpvAdminQuickPanel .rcpv-design-tools,#rcpvAdminQuickPanel .inline-element-tools{gap:7px!important;padding:9px!important;margin:8px 0!important}
+#rcpvAdminQuickPanel .inline-tab-editor button,#rcpvAdminQuickPanel .rcpv-format-buttons button{min-height:34px!important;padding:7px 8px!important;font-size:10px!important}
+@media(max-width:680px){
+ #rcpvAdminQuickPanel{
+  left:auto!important;right:10px!important;top:auto!important;bottom:76px!important;
+  width:min(340px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;
+  max-height:46dvh!important;padding:10px!important;
+ }
+ .inline-tab-editor{
+  left:auto!important;right:10px!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+  width:min(390px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;
+  max-height:40dvh!important;padding:9px!important;
+ }
+ .inline-tab-editor .inline-editor-topbar strong{font-size:14px!important}
+ .inline-tab-editor .inline-editor-actions{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ .inline-tab-editor .inline-editor-actions [data-inline-save]{grid-column:auto!important}
+ .inline-tab-editor .inline-editor-actions button{min-height:36px!important;padding:7px 6px!important}
+}
