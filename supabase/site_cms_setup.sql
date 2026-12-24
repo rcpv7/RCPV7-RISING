@@ -23,18 +23,18 @@ using (true);
 create policy site_content_admin_insert
 on public.site_content for insert
 to authenticated
-with check (public.current_admin_role() in ('owner', 'admin'));
+with check (public.current_admin_role() in ('owner', 'admin', 'moderator'));
 
 create policy site_content_admin_update
 on public.site_content for update
 to authenticated
-using (public.current_admin_role() in ('owner', 'admin'))
-with check (public.current_admin_role() in ('owner', 'admin'));
+using (public.current_admin_role() in ('owner', 'admin', 'moderator'))
+with check (public.current_admin_role() in ('owner', 'admin', 'moderator'));
 
 create policy site_content_admin_delete
 on public.site_content for delete
 to authenticated
-using (public.current_admin_role() in ('owner', 'admin'));
+using (public.current_admin_role() in ('owner', 'admin', 'moderator'));
 
 grant select on public.site_content to anon, authenticated;
 grant insert, update, delete on public.site_content to authenticated;
@@ -68,7 +68,7 @@ on storage.objects for insert
 to authenticated
 with check (
   bucket_id = 'rcpv7-assets'
-  and public.current_admin_role() in ('owner', 'admin')
+  and public.current_admin_role() in ('owner', 'admin', 'moderator')
 );
 
 create policy rcpv7_assets_admin_update
@@ -76,11 +76,11 @@ on storage.objects for update
 to authenticated
 using (
   bucket_id = 'rcpv7-assets'
-  and public.current_admin_role() in ('owner', 'admin')
+  and public.current_admin_role() in ('owner', 'admin', 'moderator')
 )
 with check (
   bucket_id = 'rcpv7-assets'
-  and public.current_admin_role() in ('owner', 'admin')
+  and public.current_admin_role() in ('owner', 'admin', 'moderator')
 );
 
 create policy rcpv7_assets_admin_delete
@@ -88,5 +88,5 @@ on storage.objects for delete
 to authenticated
 using (
   bucket_id = 'rcpv7-assets'
-  and public.current_admin_role() in ('owner', 'admin')
+  and public.current_admin_role() in ('owner', 'admin', 'moderator')
 );
