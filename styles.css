@@ -883,7 +883,7 @@ body{
  background-image:
   linear-gradient(180deg,rgba(3,7,15,.58) 0%,rgba(3,8,15,.70) 42%,rgba(3,8,12,.84) 100%),
   linear-gradient(90deg,rgba(255,38,56,.13),transparent 34%,transparent 66%,rgba(22,219,102,.14)),
-  url("https://images.unsplash.com/photo-1767916732786-a83902ffc25c?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=2400")!important;
+  url("./assets/rcpv7-stadium.svg")!important;
  background-position:center center!important;
  background-size:cover!important;
  background-repeat:no-repeat!important;
@@ -1223,7 +1223,7 @@ body::before{
  background:
   linear-gradient(180deg,rgba(2,7,4,.48),rgba(2,8,5,.34) 42%,rgba(2,7,4,.62)),
   linear-gradient(105deg,rgba(13,73,35,.28),transparent 44%,rgba(151,20,32,.22)),
-  url("https://images.unsplash.com/photo-1652541090220-c9a0d15edbe4?auto=format&fit=crop&fm=jpg&q=88&w=2400") center 52%/cover no-repeat;
+  url("./assets/rcpv7-stadium.svg") center 52%/cover no-repeat;
  transform:scale(1.025);animation:rcpvStadiumDrift 34s ease-in-out infinite alternate;will-change:transform,background-position
 }
 body>*{position:relative;z-index:1}
@@ -1368,3 +1368,8 @@ img[hidden]{display:none!important}
  .table-title{gap:12px;align-items:center;flex-wrap:wrap}
  .table-title b{line-height:1.4}
 }
+
+
+/* RCPV7 — mascote oficial de corpo inteiro */
+.hero-art{background:url("./assets/file_000000007cb8820eb34fd97c0692bc5d.png") center center/contain no-repeat!important}
+.hero-art>*{display:none!important}
