@@ -687,6 +687,7 @@ function aplicarLayoutCms(target){
  if(Number.isFinite(v.height)&&v.height>0)el.style.height=v.height+'px';
  if(Number.isFinite(v.fontSize)&&v.fontSize>0)el.style.fontSize=v.fontSize+'px';
  if(Number.isFinite(v.scale)&&v.scale>0)el.style.scale=String(v.scale);
+ ['color','backgroundColor','fontFamily','fontWeight','textDecoration','fontStyle','textAlign','borderRadius','padding','border','opacity'].forEach(k=>{if(v[k]!==undefined&&v[k]!==null)el.style[k]=String(v[k]);});
  if(v.position)el.style.position=v.position;
 }
 function renderizarBlocosCustomizadosCms(){
@@ -815,11 +816,11 @@ async function abrirEdicaoInline(section){
  }).join('');
  const bar=document.createElement('div');
  bar.className='inline-tab-editor';
- bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL • ESTILO CANVA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-add-content"><label>Adicionar conteúdo <select data-add-block-type><option value="heading">Título</option><option value="text">Texto</option><option value="card">Cartão</option><option value="quote">Destaque</option><option value="divider">Divisor</option></select></label><button type="button" data-add-block>＋ Adicionar à página</button></div><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><button type="button" data-layout-reset>Restaurar elemento</button></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
+ bar.innerHTML='<div class="inline-editor-topbar"><strong>EDITOR VISUAL • ESTILO CANVA</strong><button type="button" data-inline-move aria-pressed="false">↔ Mover painel</button></div><button type="button" data-inline-select aria-pressed="false">▣ Selecionar elemento</button><div class="inline-add-content"><label>Adicionar conteúdo <select data-add-block-type><option value="heading">Título</option><option value="text">Texto</option><option value="card">Cartão</option><option value="quote">Destaque</option><option value="divider">Divisor</option></select></label><button type="button" data-add-block>＋ Adicionar à página</button></div><button type="button" data-inline-move-element aria-pressed="false">↔ Mover elemento</button><div class="inline-element-tools" hidden><strong data-selected-name>Elemento selecionado</strong><label>Deslocar horizontal <input type="range" min="-500" max="500" value="0" data-layout-control="x"></label><label>Deslocar vertical <input type="range" min="-500" max="500" value="0" data-layout-control="y"></label><label>Largura <input type="range" min="20" max="1200" value="300" data-layout-control="width"></label><label>Altura <input type="range" min="10" max="900" value="100" data-layout-control="height"></label><label>Tamanho do texto <input type="range" min="8" max="100" value="16" data-layout-control="fontSize"></label><label>Escala geral <input type="range" min="50" max="200" value="100" data-layout-control="scale"></label><div class="rcpv-design-tools"><strong>APARÊNCIA DO ELEMENTO</strong><label>Cor do texto <input type="color" value="#ffffff" data-style-control="color"></label><label>Fundo <input type="color" value="#183522" data-style-control="backgroundColor"></label><label>Fonte <select data-style-control="fontFamily"><option value="inherit">Padrão do site</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option><option value="'Courier New', monospace">Courier New</option></select></label><label>Alinhamento <select data-style-control="textAlign"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option><option value="justify">Justificado</option></select></label><label>Arredondamento <input type="range" min="0" max="48" value="0" data-style-control="borderRadius"></label><label>Espaçamento interno <input type="range" min="0" max="48" value="0" data-style-control="padding"></label><label>Opacidade <input type="range" min="10" max="100" value="100" data-style-control="opacity" data-style-percent></label><div class="rcpv-format-buttons"><button type="button" data-format="bold"><b>N</b> Negrito</button><button type="button" data-format="italic"><i>I</i> Itálico</button><button type="button" data-format="underline"><u>S</u> Sublinhado</button></div><button type="button" data-layout-reset>Restaurar elemento</button></div></div><span>Selecione um elemento da página para mover e redimensionar.</span>'+
   (imageInputs?'<div class="inline-photo-list">'+imageInputs+'</div>':'')+
   '<label class="inline-bg-upload">Imagem de fundo desta aba <input type="file" accept="image/png,image/jpeg,image/webp" data-inline-image-input="background:'+escapeCmsHtml(section.dataset.page||section.id||'pagina')+'"></label>'+
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
- const controlsHost=document.getElementById('visualEditorPreview');
+ const controlsHost=document.getElementById('rcpvAdminQuickPanel');
  (controlsHost||document.body).appendChild(bar);
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
@@ -904,6 +905,9 @@ async function abrirEdicaoInline(section){
  section.addEventListener('pointerup',finishElementDrag,true);
  section.addEventListener('pointercancel',finishElementDrag,true);
  controls.forEach(k=>toolsBox.querySelector('[data-layout-control="'+k+'"]').addEventListener('input',applySelected));
+ const styleKeys=['color','backgroundColor','fontFamily','textAlign','borderRadius','padding','opacity'];
+ toolsBox.querySelectorAll('[data-style-control]').forEach(input=>input.addEventListener('input',()=>{if(!selectedTarget)return;const key=input.dataset.styleControl;selectedTarget.element.style[key]=key==='borderRadius'||key==='padding'?input.value+'px':key==='opacity'?String(Number(input.value)/100):input.value;}));
+ toolsBox.querySelectorAll('[data-format]').forEach(button=>button.addEventListener('click',()=>{if(!selectedTarget)return;const el=selectedTarget.element;const mode=button.dataset.format;if(mode==='bold')el.style.fontWeight=el.style.fontWeight==='700'?'':'700';if(mode==='italic')el.style.fontStyle=el.style.fontStyle==='italic'?'':'italic';if(mode==='underline')el.style.textDecoration=el.style.textDecoration==='underline'?'':'underline';}));
  toolsBox.querySelector('[data-layout-reset]').addEventListener('click',()=>{
   if(!selectedTarget)return;
   ['left','top','width','height','fontSize','scale','position'].forEach(p=>selectedTarget.element.style.removeProperty(p));
@@ -989,6 +993,7 @@ async function abrirEdicaoInline(section){
      if(Number.isFinite(x)||Number.isFinite(y))layout.position=el.style.position||'relative';
      if(Number.isFinite(width)&&width>0)layout.width=width;if(Number.isFinite(height)&&height>0)layout.height=height;
      if(Number.isFinite(fontSize)&&fontSize>0)layout.fontSize=fontSize;if(Number.isFinite(scale)&&scale>0)layout.scale=scale;
+     ['color','backgroundColor','fontFamily','fontWeight','textDecoration','fontStyle','textAlign','borderRadius','padding','border','opacity'].forEach(k=>{const value=el.style[k];if(value)layout[k]=value;});
      if(Object.keys(layout).length)next['layout:'+t.key]=layout;
     }
     if(t.type==='text')next[t.key]=t.element.textContent.trim();
@@ -1348,7 +1353,7 @@ mostrarImagem();
   if(moved){bubble.dataset.dragged='true';try{localStorage.setItem('rcpv7_admin_float_position',JSON.stringify({x:root.offsetLeft,y:root.offsetTop}))}catch{}}
  };
  bubble.addEventListener('pointerup',finish);bubble.addEventListener('pointercancel',finish);
- close?.addEventListener('click',()=>{panel.hidden=true;bubble.setAttribute('aria-expanded','false')});
+ close?.addEventListener('click',()=>{if(rcpvInlineEditingSection)fecharEdicaoInline();panel.hidden=true;bubble.setAttribute('aria-expanded','false')});
  open.addEventListener('click',async()=>{
   const role=await consultarPapelAdmin().catch(()=>null);
   if(!allowed(role)){root.hidden=true;status.textContent='Acesso não autorizado.';return;}
@@ -1362,7 +1367,7 @@ mostrarImagem();
    status.textContent='Preparando editor...';
    await carregarConteudoCms();
    await abrirEdicaoInline(section);
-   panel.hidden=true;bubble.setAttribute('aria-expanded','false');
+   panel.hidden=false;bubble.setAttribute('aria-expanded','true');status.textContent='Editor ativo: selecione um item na página e personalize abaixo.';
   }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message;}
  });
  window.addEventListener('resize',()=>{if(!panel.hidden)placePanel()});
