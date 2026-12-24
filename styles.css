@@ -1194,3 +1194,23 @@ main>.app-page:not([hidden]){display:block}
  .inline-tab-editor .inline-editor-actions [data-inline-save]{grid-column:1/-1}
  .inline-tab-editor .inline-editor-actions button{min-height:44px;white-space:normal}
 }
+
+
+/* RCPV7 — apresentação de boas-vindas com mascote oficial */
+.rcpv-hub-hero{gap:clamp(14px,3vw,34px);min-height:310px}
+.rcpv-welcome-title{margin:0!important;color:#fff;font:900 clamp(58px,8.2vw,94px)/.82 'Barlow Condensed',sans-serif!important;letter-spacing:-.035em!important;text-transform:uppercase}
+.rcpv-welcome-title .welcome-brand{display:inline-block;white-space:nowrap;font-size:clamp(54px,7.4vw,84px)}
+.rcpv-welcome-subtitle{max-width:520px!important;margin:18px 0 0!important;color:#dce8df!important;font-size:clamp(13px,1.5vw,16px)!important;line-height:1.55!important}
+.rcpv-hub-emblem{flex:0 0 clamp(190px,24vw,270px)!important;width:clamp(190px,24vw,270px)!important;height:clamp(190px,24vw,270px)!important;padding:12px;border:2px solid rgba(90,226,126,.58)!important;background:radial-gradient(circle at 50% 42%,rgba(36,191,83,.22),rgba(4,12,8,.92) 72%)!important;box-shadow:0 0 0 8px rgba(255,255,255,.025),0 0 46px rgba(27,198,91,.2)!important;overflow:hidden}
+.rcpv-hub-emblem img{width:100%;height:68%;object-fit:contain;border-radius:50%;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+.rcpv-hub-emblem strong{margin:1px 0 0!important;color:#fff!important;font:900 26px/.9 'Barlow Condensed',sans-serif!important;letter-spacing:1px!important;text-shadow:0 2px 8px #000}
+.rcpv-hub-emblem small{margin-top:4px;color:#83e7a0!important;font-size:8px!important;letter-spacing:2px!important;text-align:center}
+@media(max-width:680px){
+ .rcpv-hub-hero{min-height:0;flex-direction:column;align-items:stretch;gap:16px;padding:22px 18px}
+ .rcpv-hub-copy{max-width:100%;width:100%}
+ .rcpv-welcome-title{font-size:clamp(58px,15vw,76px)!important;line-height:.86!important}
+ .rcpv-welcome-title .welcome-brand{font-size:clamp(46px,12vw,60px)!important;letter-spacing:-.045em!important}
+ .rcpv-welcome-subtitle{font-size:13px!important;margin-top:13px!important}
+ .rcpv-hub-emblem{align-self:center;flex-basis:190px!important;width:190px!important;height:190px!important}
+ .rcpv-hub-emblem img{height:68%}
+}
