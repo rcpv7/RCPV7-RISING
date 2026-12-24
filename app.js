@@ -1153,6 +1153,7 @@ const RCPV_RECORD_TYPES={
   partidas:{label:'Partidas e resultados',fields:[['competition','Campeonato'],['date','Data e horário'],['round','Rodada / fase'],['home','Equipe mandante'],['away','Equipe visitante'],['home_score','Gols do mandante'],['away_score','Gols do visitante'],['status','Status (agendada/finalizada)']]},
   artilharia:{label:'Artilharia e estatísticas',fields:[['name','Jogador'],['team','Equipe'],['competition','Campeonato'],['goals','Gols'],['assists','Assistências']]},
   premiacoes:{label:'Premiações e campeões',fields:[['name','Título / premiação'],['recipient','Treinador / jogador'],['team','Equipe'],['competition','Campeonato'],['season','Temporada'],['description','Observações']]},
+  depoimentos:{label:'Depoimentos',fields:[['name','Nome do participante'],['quote','Depoimento'],['team','Equipe'],['season','Temporada'],['photo_url','URL da foto']]},
   ocorrencias:{label:'Ocorrências e disciplina',fields:[['name','Título da ocorrência'],['date','Data'],['team','Equipe envolvida'],['category','Tipo'],['status','Situação'],['description','Relato / decisão']]},
   regulamentos:{label:'Regras e regulamentos',fields:[['name','Título da regra'],['category','Categoria'],['description','Texto da regra']]},
   noticias:{label:'Notícias e comunicados',fields:[['name','Título'],['date','Data'],['description','Texto da notícia'],['photo_url','URL da imagem']]}
@@ -1160,7 +1161,7 @@ const RCPV_RECORD_TYPES={
 let rcpvRecords=[],rcpvEditingRecord=null;
 const rcpvEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function buscarRegistrosRcpv(){
-  const {data,error}=await supabase.from('site_records').select('id,record_type,title,data,sort_order,updated_at').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  const {data,error}=await supabase.from('site_records').select('id,record_type,title,data,sort_order,created_at,updated_at').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
   if(error)throw error;rcpvRecords=data||[];return rcpvRecords;
 }
 function montarCampoRegistro(key,label,value=''){
@@ -1270,22 +1271,51 @@ async function renderizarDadosPublicosRcpv(){
   }
   const tbody=document.querySelector('#classificacao tbody');
   if(tbody){
-    const stats={};const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
-    byType('partidas').filter(r=>String(r.data?.status||'').toLowerCase()==='finalizada'&&r.data?.home_score!==''&&r.data?.away_score!=='').forEach(r=>{
+    const stats={};
+    const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
+    // Inclui todas as equipes cadastradas, mesmo antes da primeira partida.
+    byType('equipes').forEach(r=>{const name=r.data?.name||r.title;if(name)ensure(name);});
+    byType('partidas').filter(r=>String(r.data?.status||'').trim().toLowerCase()==='finalizada').forEach(r=>{
       const d=r.data||{},hs=Number(d.home_score),as=Number(d.away_score);
-      if(!d.home||!d.away||!Number.isFinite(hs)||!Number.isFinite(as))return;
-      const home=ensure(d.home),away=ensure(d.away);home.j++;away.j++;home.gp+=hs;home.gc+=as;away.gp+=as;away.gc+=hs;
-      if(hs>as){home.v++;home.pts+=3;away.d++;}else if(hs<as){away.v++;away.pts+=3;home.d++;}else{home.e++;away.e++;home.pts++;away.pts++;}
+      if(!d.home||!d.away||d.home_score===''||d.away_score===''||!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0)return;
+      const home=ensure(d.home),away=ensure(d.away);
+      home.j++;away.j++;home.gp+=hs;home.gc+=as;away.gp+=as;away.gc+=hs;
+      if(hs>as){home.v++;home.pts+=3;away.d++;}
+      else if(hs<as){away.v++;away.pts+=3;home.d++;}
+      else{home.e++;away.e++;home.pts++;away.pts++;}
     });
-    const ranking=Object.values(stats).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.team.localeCompare(b.team));
+    const ranking=Object.values(stats).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.team.localeCompare(b.team,'pt-BR'));
     tbody.innerHTML='';
-    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='A tabela será calculada automaticamente quando houver partidas finalizadas.';tr.appendChild(td);tbody.appendChild(tr);}
+    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Cadastre as equipes e os resultados para gerar a classificação automaticamente.';tr.appendChild(td);tbody.appendChild(tr);}
     else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
   }
   const hall=document.querySelector('#hall .hall-custom-content');
   const awards=byType('premiacoes');
   renderGroup(hall,'rcpv-hall-awards','CAMPEÕES E CONQUISTAS',awards,r=>card(r.data?.recipient||r.title,[r.data?.team,r.data?.competition,r.data?.season].filter(Boolean).join(' • '),r.data?.description||'TÍTULO REGISTRADO'));
-  renderGroup(hall,'rcpv-hall-scorers','ARTILHARIA E ESTATÍSTICAS',byType('artilharia'),r=>card(r.data?.name||r.title,[r.data?.team,r.data?.competition].filter(Boolean).join(' • '),'⚽ '+(r.data?.goals||0)+' gols • '+(r.data?.assists||0)+' assistências'));
+  renderGroup(hall,'rcpv-hall-scorers','ARTILHARIA E ESTATÍSTICAS',byType('artilharia').slice().sort((a,b)=>Number(b.data?.goals||0)-Number(a.data?.goals||0)),r=>card(r.data?.name||r.title,[r.data?.team,r.data?.competition].filter(Boolean).join(' • '),'⚽ '+(r.data?.goals||0)+' gols • '+(r.data?.assists||0)+' assistências'));
+  const coachTitles={};
+  awards.forEach(r=>{const name=r.data?.recipient;if(!name)return;coachTitles[name]=(coachTitles[name]||0)+1;});
+  const coachRanking=Object.entries(coachTitles).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
+  renderGroup(hall,'rcpv-hall-coach-ranking','RANKING HISTÓRICO DE TREINADORES',coachRanking.map(([name,titles])=>({title:name,data:{titles}})),r=>card(r.title,'Treinador com '+r.data.titles+' título(s)','RANKING DE CONQUISTAS'));
+  const testimonialHost=document.querySelector('#depoimentos .testimonial-grid');
+  if(testimonialHost){
+    const testimonials=byType('depoimentos');
+    if(testimonials.length){
+      testimonialHost.innerHTML='';
+      testimonials.forEach(r=>{
+        const article=document.createElement('article');article.className='testimonial-card';
+        const copy=document.createElement('div');copy.className='testimonial-copy';
+        const label=document.createElement('span');label.textContent='DEPOIMENTO • PARTICIPANTE';copy.appendChild(label);
+        const quote=document.createElement('blockquote');quote.textContent='“'+(r.data?.quote||r.data?.description||'')+'”';copy.appendChild(quote);
+        const name=document.createElement('b');name.textContent=r.data?.name||r.title;copy.appendChild(name);
+        const meta=document.createElement('small');meta.textContent=[r.data?.team,r.data?.season].filter(Boolean).join(' • ');copy.appendChild(meta);
+        if(r.data?.photo_url&&/^https?:\\/\\//i.test(r.data.photo_url)){
+          const photo=document.createElement('img');photo.src=r.data.photo_url;photo.alt='Foto de '+(r.data?.name||r.title);photo.loading='lazy';photo.className='testimonial-photo-image';article.appendChild(photo);
+        }
+        article.appendChild(copy);testimonialHost.appendChild(article);
+      });
+    }
+  }
   const newsHost=document.querySelector('#noticias .news-empty');
   if(newsHost){newsHost.innerHTML='';const news=byType('noticias');if(!news.length){const p=document.createElement('p');p.textContent='Os comunicados oficiais serão publicados aqui.';newsHost.appendChild(p);}news.forEach(r=>newsHost.appendChild(card(r.title,r.data?.description,r.data?.date||'COMUNICADO OFICIAL')));}
   const trust=document.querySelector('#confianca');
