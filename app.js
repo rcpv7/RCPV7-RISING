@@ -631,7 +631,7 @@ async function carregarListaAdmins(){
   const {data,error}=await supabase.from('admins').select('user_id,email,role,created_at').order('created_at',{ascending:true});
   if(error){area.textContent='Não foi possível carregar: '+error.message;return;}
   const escapeHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const body=(data||[]).map(x=>'<tr><td>'+escapeHtml(x.email)+'</td><td>'+(x.role==='owner'?'OWNER':'ADMIN')+'</td><td>'+(x.role==='admin'&&papelAdministrativo==='owner'?'<button class="admin-remove" type="button" data-remove-admin="'+x.user_id+'">Remover</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="3">Nenhum administrador cadastrado.</td></tr>'; area.innerHTML='<table class="admin-list"><thead><tr><th>CONTA</th><th>CARGO</th><th>AÇÃO</th></tr></thead><tbody>'+body+'</tbody></table>';
+  const body=(data||[]).map(x=>'<tr><td>'+escapeHtml(x.email)+'</td><td>'+(x.role==='owner'?'OWNER':x.role==='moderator'?'MODERADOR':'ADMIN')+'</td><td>'+(x.role==='admin'&&papelAdministrativo==='owner'?'<button class="admin-remove" type="button" data-remove-admin="'+x.user_id+'">Remover</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="3">Nenhum administrador cadastrado.</td></tr>'; area.innerHTML='<table class="admin-list"><thead><tr><th>CONTA</th><th>CARGO</th><th>AÇÃO</th></tr></thead><tbody>'+body+'</tbody></table>';
   area.querySelectorAll('[data-remove-admin]').forEach(button=>button.addEventListener('click',async()=>{
     if(papelAdministrativo!=='owner'||!confirm('Remover este administrador?'))return;
     const {error:err}=await supabase.from('admins').delete().eq('user_id',button.dataset.removeAdmin).eq('role','admin');
@@ -1231,13 +1231,13 @@ async function abrirPainelAdmin(){
   document.getElementById('adminCurrentRole').textContent=role==='owner'?'OWNER / DONO DO CAMPEONATO':'ADMINISTRADOR';
   await iniciarGestaoCampeonato();
   const formArea=document.getElementById('adminFormArea');
-  formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><button type="submit">Conceder acesso de admin</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
+  formArea.innerHTML=role==='owner'?`<form class="admin-form" id="addAdminForm"><strong>Adicionar administrador ou moderador</strong><label for="newAdminId">ID do usuário no Supabase</label><input id="newAdminId" required placeholder="UUID da conta"><label for="newAdminEmail">E-mail da conta</label><input id="newAdminEmail" type="email" required placeholder="email@exemplo.com"><label for="newAdminRole">Nível de acesso</label><select id="newAdminRole"><option value="admin">Administrador</option><option value="moderator">Moderador</option></select><button type="submit">Conceder acesso</button></form>`:'<p class="admin-sub">A gestão de outros administradores é exclusiva do owner.</p>';
   if(role==='owner')document.getElementById('addAdminForm').addEventListener('submit',async event=>{
-    event.preventDefault();const id=document.getElementById('newAdminId').value.trim(),email=document.getElementById('newAdminEmail').value.trim();
+    event.preventDefault();const id=document.getElementById('newAdminId').value.trim(),email=document.getElementById('newAdminEmail').value.trim(),roleToGrant=document.getElementById('newAdminRole').value;
     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){status.textContent='Informe um UUID válido.';return;}const {data:{user:loggedUser}}=await supabase.auth.getUser();if(id===loggedUser?.id){status.textContent='Sua conta owner não pode ser alterada por este formulário.';return;}
     status.textContent='Adicionando administrador...';
-    const {error}=await supabase.from('admins').upsert({user_id:id,email,role:'admin'},{onConflict:'user_id'});
-    status.textContent=error?'Não foi possível adicionar: '+error.message:'Administrador adicionado com sucesso.';
+    const {error}=await supabase.from('admins').upsert({user_id:id,email,role:roleToGrant},{onConflict:'user_id'});
+    status.textContent=error?'Não foi possível adicionar: '+error.message:(roleToGrant==='moderator'?'Moderador adicionado com sucesso.':'Administrador adicionado com sucesso.');
     if(!error){event.target.reset();await carregarListaAdmins();}
   });
   status.textContent='';await carregarListaAdmins();
