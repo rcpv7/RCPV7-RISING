@@ -1199,8 +1199,9 @@ async function renderizarDadosPublicosRcpv(){
   if(news&&byType('noticias').length){news.innerHTML='';byType('noticias').forEach(r=>news.appendChild(rcpvPublicCard(r.title,r.data?.description,r.data?.date||'')));}
   const addPublicGroup=(selector,heading,records,detail,meta)=>{
     const host=document.querySelector(selector);if(!host||!records.length)return;
-    let wrap=host.querySelector('.rcpv-live-records');
-    if(!wrap){wrap=document.createElement('div');wrap.className='rcpv-live-records';const title=document.createElement('h3');title.className='rcpv-live-records-title';title.textContent=heading;wrap.appendChild(title);host.appendChild(wrap);}
+    const groupKey=heading.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    let wrap=host.querySelector('.rcpv-live-records[data-live-group="'+groupKey+'"]');
+    if(!wrap){wrap=document.createElement('div');wrap.className='rcpv-live-records';wrap.dataset.liveGroup=groupKey;const title=document.createElement('h3');title.className='rcpv-live-records-title';title.textContent=heading;wrap.appendChild(title);host.appendChild(wrap);}
     wrap.querySelectorAll('.home-info-card').forEach(card=>card.remove());
     records.forEach(record=>wrap.appendChild(rcpvPublicCard(record.title,detail(record),meta(record))));
   };
