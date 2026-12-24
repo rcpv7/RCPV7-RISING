@@ -34,7 +34,7 @@ function atualizarAtalhoJogador(session) {
   const user = session.user;
   const meta = user.user_metadata || {};
   if (accountAvatar) accountAvatar.hidden = false;
-  const foto = (() => { try { return localStorage.getItem('rcpv7_foto_' + user.id) || meta.rcpv_foto_url || ''; } catch { return meta.rcpv_foto_url || ''; } })();
+  const foto = (() => { try { return meta.rcpv_foto_url || localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch { return meta.rcpv_foto_url || ''; } })();
   const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) {
     accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
@@ -404,7 +404,7 @@ async function carregarPerfil() {
   campos.bio.value = perfil.rcpv_bio || '';
 
   try {
-    imagemPerfil = localStorage.getItem(chaveFoto()) || perfil.rcpv_foto_url || '';
+    imagemPerfil = perfil.rcpv_foto_url || localStorage.getItem(chaveFoto()) || '';
   } catch (erro) {
     imagemPerfil = '';
   }
