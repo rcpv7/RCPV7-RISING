@@ -811,7 +811,6 @@ async function abrirEdicaoInline(section){
   '<div class="inline-editor-actions"><button type="button" data-inline-save>Salvar alterações</button><button type="button" data-inline-cancel>Cancelar</button><button type="button" data-inline-done>Concluir</button></div><small data-inline-status role="status">Suas alterações só serão publicadas quando você tocar em Salvar alterações.</small>';
  const controlsHost=document.getElementById('rcpvAdminQuickPanel');
  (controlsHost||document.body).appendChild(bar);
- const configurarAdicionarBloco=()=>{
  const blockType=bar.querySelector('[data-add-block-type]');
  bar.querySelector('[data-add-block]').addEventListener('click',()=>{
   const type=blockType.value;
@@ -834,8 +833,7 @@ async function abrirEdicaoInline(section){
   }
   added?.scrollIntoView({behavior:'smooth',block:'center'});
   bar.querySelector('[data-inline-status]').textContent='Novo conteúdo adicionado. Você pode editar, selecionar, mover e redimensionar o bloco antes de salvar.';
- });
- configurarAdicionarBloco();
+ }); 
  // O botão Mover ativa/desativa o reposicionamento do painel.
  const moveButton=bar.querySelector('[data-inline-move]');
  const selectButton=bar.querySelector('[data-inline-select]');
