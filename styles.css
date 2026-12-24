@@ -1214,3 +1214,28 @@ main>.app-page:not([hidden]){display:block}
  .rcpv-hub-emblem{align-self:center;flex-basis:190px!important;width:190px!important;height:190px!important}
  .rcpv-hub-emblem img{height:68%}
 }
+
+
+/* RCPV7 — atmosfera de estádio e páginas com película de vidro */
+body{position:relative;isolation:isolate;background:#050a07!important}
+body::before{
+ content:"";position:fixed;inset:-3%;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(3,8,5,.70),rgba(3,10,6,.55) 42%,rgba(3,8,5,.82)),linear-gradient(105deg,rgba(13,73,35,.35),transparent 44%,rgba(151,20,32,.24)),url("https://images.unsplash.com/photo-1676746424139-77f8bd8922a8?auto=format&fit=crop&fm=jpg&q=85&w=2400") center 48%/cover no-repeat;
+ transform:scale(1.035);animation:rcpvStadiumDrift 34s ease-in-out infinite alternate;will-change:transform,background-position
+}
+@keyframes rcpvStadiumDrift{from{transform:scale(1.035) translate3d(-.35%,0,0);background-position:center 48%}to{transform:scale(1.10) translate3d(.35%,-.3%,0);background-position:center 54%}}
+.app-page:not([hidden]){
+ position:relative;isolation:isolate;background-color:rgba(5,14,9,.52)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(118%);backdrop-filter:blur(9px) saturate(118%);
+ border:1px solid rgba(151,210,163,.16);border-radius:18px;
+ box-shadow:0 18px 54px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.035);
+ margin:18px clamp(8px,2.2vw,30px);overflow:hidden
+}
+.app-page:not([hidden])::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.035),transparent 32%,rgba(39,170,82,.045) 72%,rgba(210,40,52,.035))}
+.app-page[hidden]{display:none!important}
+.app-page.page-active{animation:pageIn .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{0%{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.rcpv-section-card,.competition-card,.news-card,.participant-card,.testimonial-card{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s,filter .32s!important}
+.rcpv-section-card:hover,.competition-card:hover,.news-card:hover,.participant-card:hover,.testimonial-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 16px 36px rgba(0,0,0,.34);filter:saturate(1.12)}
+@media(max-width:680px){.app-page:not([hidden]){margin:10px 7px;border-radius:14px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}body::before{background-position:center center;background-attachment:scroll}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.app-page.page-active{animation:none}.rcpv-section-card,.competition-card,.news-card,.participant-card,.testimonial-card{transition:none!important}}
