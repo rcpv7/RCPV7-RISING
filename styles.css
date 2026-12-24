@@ -1024,3 +1024,17 @@ main>.app-page:not([hidden]){display:block}
 .site-header>.brand:hover .brand-mascot{transform:translateY(-1px);filter:drop-shadow(0 3px 7px rgba(0,0,0,.8)) drop-shadow(0 0 15px rgba(60,220,110,.38))}
 @media(max-width:680px){.site-header{min-height:76px;padding:7px 12px;gap:8px}.site-header>.brand{gap:8px}.site-header .brand-mascot{width:86px;height:43px}.site-header .brand-name-main{font-size:clamp(27px,7vw,35px);letter-spacing:-1.3px}.site-header .brand-name strong{font-size:13px;letter-spacing:3.8px;margin-top:2px}}
 @media(max-width:360px){.site-header .brand-mascot{width:68px;height:38px}.site-header .brand-name-main{font-size:25px}.site-header .brand-name strong{font-size:11px;letter-spacing:3px}}
+
+
+/* MENU COMPLETO DO PERFIL — atalhos e ferramentas organizados */
+.header-account{position:relative!important;z-index:1200!important;display:flex!important;align-items:center!important;flex:0 0 auto!important}
+#accountAvatar{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
+#accountMenu{position:absolute!important;right:0!important;top:calc(100% + 10px)!important;width:min(300px,calc(100vw - 24px))!important;max-height:min(78vh,680px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:1500!important;padding:13px!important;gap:6px!important}
+#accountMenu[hidden]{display:none!important}
+#accountMenu button{display:flex!important;align-items:center!important;min-height:40px!important;width:100%!important;text-align:left!important;white-space:normal!important}
+#accountMenu .account-menu-divider{height:1px;background:linear-gradient(90deg,rgba(255,65,77,.65),rgba(52,211,111,.65));margin:5px 0}
+#accountMenu .account-menu-label{display:block;color:#84dc9b;font-size:9px;font-weight:900;letter-spacing:1.6px;padding:4px 5px}
+#openAdminPanel[hidden],#openVisualEditor[hidden]{display:none!important}
+#rcpvAdminFloat:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;z-index:1100!important}
+#rcpvAdminBubble{pointer-events:auto!important;touch-action:none!important}
+@media(max-width:680px){#accountMenu{position:fixed!important;top:72px!important;right:12px!important;left:auto!important;width:min(300px,calc(100vw - 24px))!important;max-height:calc(100dvh - 92px)!important}}

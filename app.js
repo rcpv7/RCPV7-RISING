@@ -621,7 +621,9 @@ async function consultarPapelAdmin(){
 async function atualizarAcessoAdmin(){
   prepararPainelAdmin();
   papelAdministrativo=await consultarPapelAdmin();
-  // O atalho permanece no menu; o painel valida o cargo antes de liberar qualquer ação.
+  const adminButton=document.getElementById('openAdminPanel');
+  if(adminButton)adminButton.hidden=!papelAdministrativo;
+  // O atalho permanece no menu apenas para cargos autorizados; as operações seguem protegidas pelo Supabase.
   return papelAdministrativo;
 }
 async function carregarListaAdmins(){
