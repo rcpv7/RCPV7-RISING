@@ -690,6 +690,13 @@ function aplicarLayoutCms(target){
  if(v.position)el.style.position=v.position;
 }
 function renderizarBlocosCustomizadosCms(){
+ Object.keys(rcpvCmsData||{}).filter(key=>key.startsWith('custom-blocks:')).forEach(key=>{
+  const page=key.slice('custom-blocks:'.length);
+  const section=document.querySelector('main section[data-page="'+page+'"]');
+  if(section&&!section.querySelector('[data-custom-cms-host="'+page+'"]')){
+   const host=document.createElement('div');host.className='rcpv-custom-content';host.dataset.customCmsHost=page;section.appendChild(host);
+  }
+ });
  document.querySelectorAll('[data-custom-cms-host]').forEach(host=>{
   const page=host.dataset.customCmsHost;
   const blocks=rcpvCmsData['custom-blocks:'+page];
@@ -710,6 +717,7 @@ function renderizarBlocosCustomizadosCms(){
   });
  });
 }
+
 function aplicarConteudoCms(){
   renderizarBlocosCustomizadosCms();
   coletarAlvosCms();
