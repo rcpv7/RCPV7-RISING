@@ -92,10 +92,10 @@ document.addEventListener('click', event => {
   }
 });
 function navegarParaPagina(page, atualizarEndereco = true) {
-  const paginas = new Set(['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','apresentacao','funcionamento','organizacao','participantes','depoimentos','confianca']);
+  const paginas = new Set(['editor','inicio','campeonatos','jogos','classificacao','noticias','comunidade','hall','participantes','depoimentos','confianca']);
   const selecionada = paginas.has(page) ? page : 'inicio';
   document.querySelectorAll('.app-page').forEach(section => {
-    const active = section.dataset.page === selecionada;
+    const active = (section.dataset.page || '').split(/\s+/).includes(selecionada);
     section.hidden = !active;
     section.classList.toggle('page-active', active && selecionada !== 'inicio');
   });
