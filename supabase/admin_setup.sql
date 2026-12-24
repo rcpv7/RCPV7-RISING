@@ -9,6 +9,9 @@ create table if not exists public.admins (
   created_at timestamptz not null default now()
 );
 
+alter table public.admins drop constraint if exists admins_role_check;
+alter table public.admins add constraint admins_role_check check (role in ('owner', 'admin', 'moderator'));
+
 alter table public.admins enable row level security;
 
 create or replace function public.current_admin_role()
