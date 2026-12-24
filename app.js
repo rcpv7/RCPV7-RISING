@@ -42,7 +42,7 @@ function atualizarAtalhoJogador(session) {
     accountAvatarInitial.hidden = false;
   }
   if (accountAvatarImage) {
-    accountAvatarImage.onload = () => {\n      accountAvatarImage.hidden = false;
+    accountAvatarImage.onload = () => {
       accountAvatarImage.hidden = false;
       if (accountAvatarInitial) accountAvatarInitial.hidden = true;
     };
@@ -100,7 +100,7 @@ const paginasRcpv = new Set(['inicio','campeonatos','jogos','classificacao','not
 function navegarParaPagina(page, atualizarEndereco = true) {
   const selecionada = paginasRcpv.has(page) ? page : 'inicio';
   document.querySelectorAll('main .app-page').forEach(section => {
-    const destinos = (section.dataset.page || '').trim().split(/\\s+/).filter(Boolean);
+    const destinos = (section.dataset.page || '').trim().split(/\s+/).filter(Boolean);
     const ativa = destinos.includes(selecionada);
     section.hidden = !ativa;
     section.classList.toggle('page-active', ativa);
