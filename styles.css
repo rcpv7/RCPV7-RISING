@@ -1319,3 +1319,52 @@ body>*{position:relative;z-index:1}
  .inline-tab-editor.inline-editor-compact .inline-add-content{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important}
  .inline-tab-editor.inline-editor-compact .inline-editor-topbar strong{font-size:13px!important}
 }
+
+
+/* RCPV7 — acabamento profissional de fotos, perfis e conteúdo */
+.account-avatar{position:relative;isolation:isolate;background:#101811;border:2px solid rgba(86,208,119,.82);box-shadow:0 0 0 3px rgba(255,255,255,.035)}
+.account-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border:0;border-radius:50%;display:block}
+.account-avatar img[hidden]{display:none!important}
+.account-avatar span{position:relative;z-index:0}
+.person-photo-placeholder{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:12px;background:#101811;box-shadow:0 8px 24px rgba(0,0,0,.24)}
+.person-photo-image{z-index:0;display:block;object-fit:cover;object-position:center}
+.person-photo-image[hidden]{display:none!important}
+.person-photo-placeholder:has(.person-photo-image:not([hidden])) .person-photo-add{display:none!important}
+.person-photo-add{z-index:1;pointer-events:none}
+.player-card-main{align-items:flex-start}
+.player-card-main img{width:116px;height:116px;flex:0 0 116px;object-fit:cover;object-position:center;border:2px solid rgba(104,208,126,.62);border-radius:50%;background:#101811;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.player-card-info{padding-top:5px}
+.player-card-edit-photo{margin-top:12px}
+.testimonial-card{position:relative;display:flex;flex-direction:column;min-width:0}
+.testimonial-card>.testimonial-photo-image{position:static;inset:auto;width:100%;height:190px;flex:0 0 190px;object-fit:cover;object-position:center;display:block;border:0;border-bottom:1px solid rgba(130,190,140,.2);pointer-events:none}
+.testimonial-photo-placeholder{height:190px;min-height:190px;position:relative;overflow:hidden;border-bottom:1px solid rgba(130,190,140,.2)}
+.testimonial-photo-placeholder .testimonial-photo-image{z-index:0}
+.testimonial-photo-placeholder .testimonial-photo-add{z-index:1;pointer-events:none}
+.testimonial-copy{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start}
+.testimonial-copy blockquote{flex:1 1 auto}
+.competition-grid{align-items:stretch}
+.competition-card{display:flex;flex-direction:column;min-width:0;border-radius:12px}
+.competition-card>p:not(.card-kicker){max-width:38ch;line-height:1.65;color:#c2cec4}
+.competition-card>a{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}
+.competition-card .card-watermark{pointer-events:none;opacity:.12}
+.table-panel,.empty-panel,.news-empty,.participants-placeholder,.hall-feature-card,.honor-tier{border-radius:12px}
+.tablewrap{-webkit-overflow-scrolling:touch}
+.table-panel table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.table-panel th,.table-panel td{white-space:nowrap}
+.table-panel td[colspan]{white-space:normal;line-height:1.6}
+.section-heading{align-items:flex-end;gap:16px}
+.section-heading h2,.home-section-heading h2,.hall-section h2{overflow-wrap:anywhere}
+.record-row,.admin-form,.cms-field{min-width:0}
+img{max-width:100%}
+img[hidden]{display:none!important}
+@media(max-width:680px){
+ .player-card-main{align-items:center}
+ .player-card-main img{width:92px;height:92px;flex-basis:92px}
+ .person-card{align-items:center;gap:13px;padding:14px}
+ .person-photo-placeholder{width:82px;height:98px;flex-basis:82px;border-radius:10px}
+ .testimonial-card>.testimonial-photo-image,.testimonial-photo-placeholder{height:170px;min-height:170px;flex-basis:170px}
+ .competition-grid{grid-template-columns:1fr}
+ .competition-card{min-height:250px;padding:21px}
+ .table-title{gap:12px;align-items:center;flex-wrap:wrap}
+ .table-title b{line-height:1.4}
+}
