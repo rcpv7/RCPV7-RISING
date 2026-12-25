@@ -1373,3 +1373,36 @@ img[hidden]{display:none!important}
 /* RCPV7 — preserva a arte original do herói até confirmar o arquivo correto do mascote */
 .hero-art{background:none!important}
 .hero-art>*{display:initial}
+
+
+/* RCPV7 — editor administrativo em modo de tela inteira, sem bolha flutuante */
+#rcpvAdminFloat{display:none!important}
+.inline-tab-editor{
+ position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:clamp(16px,3vw,30px)!important;overflow:auto!important;
+ border:0!important;border-radius:0!important;z-index:100600!important;
+ background:linear-gradient(145deg,rgba(5,12,8,.985),rgba(10,24,15,.99) 55%,rgba(12,18,13,.99))!important;
+ box-shadow:none!important;backdrop-filter:blur(22px) saturate(130%)!important;
+}
+.inline-tab-editor::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 0%,rgba(225,55,65,.16),transparent 36%),radial-gradient(ellipse at 92% 100%,rgba(58,195,99,.16),transparent 42%)}
+.inline-tab-editor .inline-editor-topbar{position:sticky;top:-1px;z-index:5;padding:12px 0 16px!important;background:linear-gradient(180deg,rgba(5,12,8,.99),rgba(5,12,8,.9));border-bottom:1px solid rgba(124,207,140,.22)}
+.inline-tab-editor .inline-editor-topbar strong{font-size:clamp(20px,3vw,30px)!important;letter-spacing:.04em}
+.inline-tab-editor [data-inline-select],.inline-tab-editor [data-inline-move-element],.inline-tab-editor .inline-add-content{max-width:900px;margin:14px auto!important}
+.inline-tab-editor .inline-element-tools,.inline-tab-editor .inline-photo-list,.inline-tab-editor .inline-bg-upload{max-width:900px;margin:14px auto!important}
+.inline-tab-editor .inline-editor-actions{position:sticky!important;bottom:0!important;z-index:8;display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px!important;
+ max-width:900px;margin:24px auto 0!important;padding:16px!important;
+ background:linear-gradient(180deg,rgba(8,18,11,.84),rgba(8,18,11,.99))!important;
+ border-top:1px solid rgba(124,207,140,.24);backdrop-filter:blur(16px)}
+.inline-tab-editor .inline-editor-actions button{min-height:48px!important;min-width:150px;padding:12px 20px!important;border-radius:9px!important;font-size:13px!important;font-weight:800!important}
+.inline-tab-editor .inline-editor-actions [data-inline-save]{background:linear-gradient(110deg,#c8323d,#238447)!important;box-shadow:0 8px 28px rgba(32,150,72,.25)}
+.inline-tab-editor [data-inline-status]{display:block;max-width:900px;margin:12px auto 30px!important;text-align:center;font-size:13px}
+.inline-tab-editor input,.inline-tab-editor select,.inline-tab-editor button{touch-action:manipulation}
+body:has(.inline-tab-editor){overflow:hidden}
+@media(max-width:680px){
+ .inline-tab-editor{padding:12px!important}
+ .inline-tab-editor .inline-editor-topbar{top:-1px}
+ .inline-tab-editor .inline-editor-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:12px 0 max(12px,env(safe-area-inset-bottom))!important}
+ .inline-tab-editor .inline-editor-actions button{min-width:0;width:100%;min-height:48px!important}
+ .inline-tab-editor .inline-editor-actions [data-inline-save]{grid-column:1/-1}
+}
