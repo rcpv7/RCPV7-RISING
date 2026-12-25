@@ -1443,3 +1443,20 @@ body:has(.inline-tab-editor){overflow:hidden}
 .inline-edit-trigger:hover,.inline-edit-trigger:focus-visible{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 28px rgba(35,155,78,.28);outline:2px solid rgba(132,220,154,.35);outline-offset:3px}
 .inline-editing-field{outline:1px dashed rgba(126,218,149,.8)!important;outline-offset:3px;cursor:text}
 .inline-editing-image{outline:2px dashed rgba(126,218,149,.9)!important;outline-offset:3px;cursor:pointer}
+
+
+/* Editor compacto: sobrescreve o antigo modo de tela inteira para permitir arrastar */
+.inline-tab-editor.inline-editor-compact{
+ position:fixed!important;inset:auto!important;left:auto!important;right:12px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;
+ width:min(440px,calc(100vw - 28px))!important;max-width:440px!important;height:auto!important;max-height:min(72dvh,680px)!important;
+ margin:0!important;padding:16px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border:1px solid rgba(124,207,140,.35)!important;border-radius:16px!important;
+ box-shadow:0 22px 70px rgba(0,0,0,.68)!important;
+}
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar{position:sticky!important;top:-16px!important;cursor:grab!important;touch-action:none!important;user-select:none!important}
+.inline-tab-editor.inline-editor-compact.inline-editor-moving .inline-editor-topbar{cursor:grabbing!important;outline:1px dashed rgba(126,218,149,.75)}
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar button{touch-action:manipulation!important}
+@media(max-width:680px){
+ .inline-tab-editor.inline-editor-compact{width:min(390px,calc(100vw - 20px))!important;max-height:72dvh!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;padding:12px!important}
+ .inline-tab-editor.inline-editor-compact .inline-editor-topbar{top:-12px!important}
+}
