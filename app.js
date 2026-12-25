@@ -933,6 +933,8 @@ async function abrirEdicaoInline(section){
   // cartões, botões, colunas e também em áreas maiores da seção.
   const hit=event.target.closest('[data-cms-layout]');
   if(hit&&section.contains(hit)){
+   const image=targets.find(t=>t.element===hit&&t.type==='image');
+   if(image)return image;
    const found=targets.find(t=>t.element===hit&&t.type==='layout');
    if(found)return found;
   }
@@ -940,7 +942,10 @@ async function abrirEdicaoInline(section){
    .filter(el=>{const r=el.getBoundingClientRect();return event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;})
    .sort((a,b)=>(a.getBoundingClientRect().width*a.getBoundingClientRect().height)-(b.getBoundingClientRect().width*b.getBoundingClientRect().height));
   const fallback=candidates[0];
-  return fallback?targets.find(t=>t.element===fallback&&t.type==='layout')||null:null;
+  if(!fallback)return null;
+  return targets.find(t=>t.element===fallback&&t.type==='image')
+    ||targets.find(t=>t.element===fallback&&t.type==='layout')
+    ||null;
  };
  const showSelectedTarget=target=>{
   if(!target)return;
