@@ -42,7 +42,7 @@ function atualizarAtalhoJogador(session) {
       if (accountAvatarInitial) accountAvatarInitial.hidden = false;
     };
     accountAvatarImage.hidden = true;
-    accountAvatarImage.src = './assets/rcpv7-eagle-header.jpg';
+    accountAvatarImage.src = obterArteMascoteRcpv();
     if (accountAvatarImage.complete && accountAvatarImage.naturalWidth > 0) {
       accountAvatarImage.hidden = false;
       if (accountAvatarInitial) accountAvatarInitial.hidden = true;
@@ -637,6 +637,27 @@ async function carregarListaAdmins(){
   }));
 }
 
+function obterArteMascoteRcpv(){
+  const cms=window.rcpvCmsData||rcpvCmsData||{};
+  const candidates=Object.entries(cms)
+    .filter(([key,value])=>/^image:inicio:\\d+$/.test(key)&&typeof value==='string'&&value.trim())
+    .sort((a,b)=>Number(a[0].split(':').pop())-Number(b[0].split(':').pop()));
+  return candidates[0]?.[1]||'./assets/rcpv7-eagle-header.jpg';
+}
+function aplicarArteBoasVindasRcpv(){
+  const artwork=document.getElementById('rcpvWelcomeArtwork');
+  if(!artwork)return;
+  const saved=obterArteMascoteRcpv();
+  artwork.onload=()=>{artwork.dataset.loaded='true';};
+  artwork.onerror=()=>{artwork.src='./assets/rcpv7-eagle-header.jpg';};
+  artwork.src=saved;
+  if(accountAvatarImage && saved) {
+    accountAvatarImage.src=saved;
+    accountAvatarImage.hidden=false;
+    if(accountAvatarInitial)accountAvatarInitial.hidden=true;
+  }
+}
+
 const RCPV_CMS_KEY='main';
 let rcpvCmsData={};
 let rcpvCmsTargets=[];
@@ -682,6 +703,7 @@ async function carregarConteudoCms(){
   const {data,error}=await supabase.from('site_content').select('content_value').eq('content_key',RCPV_CMS_KEY).maybeSingle();
   if(error)throw error;
   rcpvCmsData=data?.content_value&&typeof data.content_value==='object'?data.content_value:{};
+  aplicarArteBoasVindasRcpv();
   aplicarConteudoCms();
   sincronizarPreviaEquipe();
 }
