@@ -20,7 +20,7 @@
     });
     const button = updateNotice.querySelector("button");
     Object.assign(button.style,{border:0,borderRadius:"7px",padding:"11px 13px",background:"linear-gradient(100deg,#c8323d,#258447)",color:"#fff",fontWeight:"900",whiteSpace:"nowrap"});
-    button.addEventListener("click", () => {
+    button.addEventListener("click", () => {\n      refreshWhenReady = true;
       if (registration.waiting) registration.waiting.postMessage({type:"SKIP_WAITING"});
       else location.reload();
       button.disabled = true;
