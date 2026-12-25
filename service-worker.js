@@ -1,7 +1,7 @@
 // RCPV 7 Rising — cache limitado ao próprio site.
 // Dados de conta, Supabase e serviços externos nunca são armazenados por este worker.
 const CACHE_PREFIX = "rcpv7-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "shell-v11";
+const CACHE_NAME = CACHE_PREFIX + "shell-v12";
 const APP_SCOPE = new URL(self.registration.scope);
 
 self.addEventListener("install", (event) => {
