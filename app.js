@@ -796,6 +796,7 @@ let rcpvEditButtonRefreshToken=0;
 async function ativarEdicaoNasAbas(){
  document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
+ if(refreshToken!==rcpvEditButtonRefreshToken)return;
  const allowed=rcpvRoleCanEdit(role);
  const item=document.getElementById('openVisualEditor');
  if(item)item.hidden=!allowed;
