@@ -799,8 +799,13 @@ async function ativarEdicaoNasAbas(){
  const item=document.getElementById('openVisualEditor');
  if(item)item.hidden=!allowed;
  if(!allowed)return;
- document.querySelectorAll('main section[data-page]').forEach(section=>{
+ const pageSections=[...document.querySelectorAll('main section[data-page]')];
+ const uniquePages=new Map();
+ pageSections.forEach(section=>{
   const page=(section.dataset.page||'').trim().split(/\\s+/)[0]||'inicio';
+  if(!uniquePages.has(page))uniquePages.set(page,section);
+ });
+ uniquePages.forEach((section,page)=>{
   const trigger=document.createElement('button');
   trigger.type='button';
   trigger.className='inline-edit-trigger';
@@ -1026,19 +1031,21 @@ async function abrirEdicaoInline(section){
   startLeft=rect.left;startTop=rect.top;
   bar.style.left=startLeft+'px';bar.style.top=startTop+'px';
   bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
-  dragHandle.setPointerCapture?.(event.pointerId);
+  try{dragHandle.setPointerCapture(event.pointerId);}catch{}
   event.preventDefault();
  });
- document.addEventListener('pointermove',event=>{
+ const onPanelPointerMove=event=>{
   if(!dragging)return;
   const rect=bar.getBoundingClientRect();
   const left=Math.max(0,Math.min(window.innerWidth-rect.width,startLeft+event.clientX-startX));
   const top=Math.max(0,Math.min(window.innerHeight-rect.height,startTop+event.clientY-startY));
   bar.style.left=left+'px';bar.style.top=top+'px';
- });
+ };
  const stopDrag=()=>{dragging=false;};
+ dragHandle.addEventListener('pointermove',onPanelPointerMove);
  dragHandle.addEventListener('pointerup',stopDrag);
  dragHandle.addEventListener('pointercancel',stopDrag);
+ dragHandle.addEventListener('lostpointercapture',stopDrag);
  bar.querySelectorAll('[data-photo-controls]').forEach(group=>{
   const target=targets.find(t=>t.key===group.dataset.photoControls);if(!target)return;
   const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
