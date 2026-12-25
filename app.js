@@ -23,24 +23,15 @@ document.querySelector('#loginModal .dialog').appendChild(botaoSair);
 function hasSavedProfile(meta = {}) { return Boolean(meta.rcpv_perfil_iniciado && (meta.rcpv_nome || meta.rcpv_apelido)); }
 
 function atualizarAtalhoJogador(session) {
-  const logged = Boolean(session?.user);
+  const user = session?.user || null;
+  const meta = user?.user_metadata || {};
   if (botaoEntrar) botaoEntrar.hidden = true;
-  if (!logged) {
-    if (accountAvatar) accountAvatar.hidden = false;
-    if (accountAvatarImage) accountAvatarImage.hidden = true;
-    if (accountAvatarInitial) accountAvatarInitial.textContent = '＋';
-    return;
-  }
-  const user = session.user;
-  const meta = user.user_metadata || {};
   if (accountAvatar) accountAvatar.hidden = false;
-  let foto = meta.rcpv_foto_url || '';
-  if (!foto) { try { foto = localStorage.getItem('rcpv7_foto_' + user.id) || ''; } catch {} }
-  const label = (meta.rcpv_apelido || meta.rcpv_nome || user.email || 'R').trim();
   if (accountAvatarInitial) {
-    accountAvatarInitial.textContent = label.charAt(0).toUpperCase();
-    accountAvatarInitial.hidden = false;
+    accountAvatarInitial.textContent = (meta.rcpv_apelido || meta.rcpv_nome || user?.email || 'R').trim().charAt(0).toUpperCase();
+    accountAvatarInitial.hidden = true;
   }
+  // O atalho circular usa sempre o mascote oficial; a foto pessoal continua no perfil do jogador.
   if (accountAvatarImage) {
     accountAvatarImage.onload = () => {
       accountAvatarImage.hidden = false;
@@ -50,19 +41,14 @@ function atualizarAtalhoJogador(session) {
       accountAvatarImage.hidden = true;
       if (accountAvatarInitial) accountAvatarInitial.hidden = false;
     };
-    if (foto) {
-      accountAvatarImage.hidden = true;
-      accountAvatarImage.src = foto;
-      if (accountAvatarImage.complete && accountAvatarImage.naturalWidth > 0) {
-        accountAvatarImage.hidden = false;
-        if (accountAvatarInitial) accountAvatarInitial.hidden = true;
-      }
-    } else {
-      accountAvatarImage.removeAttribute('src');
-      accountAvatarImage.hidden = true;
+    accountAvatarImage.hidden = true;
+    accountAvatarImage.src = './assets/rcpv7-eagle-header.jpg';
+    if (accountAvatarImage.complete && accountAvatarImage.naturalWidth > 0) {
+      accountAvatarImage.hidden = false;
+      if (accountAvatarInitial) accountAvatarInitial.hidden = true;
     }
   }
-  if (accountAvatar) accountAvatar.setAttribute('aria-label', hasSavedProfile(meta) ? 'Editar perfil do jogador' : 'Criar perfil do jogador');
+  if (accountAvatar) accountAvatar.setAttribute('aria-label', user ? (hasSavedProfile(meta) ? 'Editar perfil do jogador' : 'Criar perfil do jogador') : 'Abrir menu da comunidade');
 }
 async function atualizarEstadoLogin() {
   const { data: { session } } = await supabase.auth.getSession();
@@ -746,6 +732,9 @@ function aplicarConteudoCms(){
   renderizarBlocosCustomizadosCms();
   coletarAlvosCms();
   rcpvCmsTargets.forEach(target=>{
+    // Cards da navegação principal mantêm os títulos oficiais do HTML.
+    // Isso evita que chaves antigas do CMS, deslocadas após mudanças de estrutura, troquem seus nomes.
+    if(target.type==='text' && target.element.closest('.rcpv-section-card'))return;
     if(target.type==='layout')aplicarLayoutCms(target);
     const value=rcpvCmsData[target.key];
     if(target.type==='image'&&target.element.classList.contains('person-photo-image')){
