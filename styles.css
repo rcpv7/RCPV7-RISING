@@ -1472,3 +1472,38 @@ body:has(.inline-tab-editor){overflow:hidden}
  cursor:grabbing!important;background:rgba(100,190,120,.12)!important;border-radius:8px!important;
 }
 .inline-tab-editor.inline-editor-compact{touch-action:pan-y!important}
+
+
+/* Painel visual compacto: deixa a página visível por trás e mantém o cabeçalho arrastável */
+.inline-tab-editor.inline-editor-compact{
+ width:min(318px,calc(100vw - 24px))!important;
+ max-width:318px!important;
+ max-height:40dvh!important;
+ height:auto!important;
+ padding:10px!important;
+ gap:8px!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ border-radius:13px!important;
+ background:rgba(5,17,11,.97)!important;
+}
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar{
+ position:sticky!important;top:-10px!important;z-index:3!important;
+ min-height:38px!important;padding:5px 2px 8px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:6px!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
+ background:rgba(5,17,11,.98)!important;
+}
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar strong{font-size:10px!important;line-height:1.2!important}
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar button{padding:7px 9px!important;font-size:11px!important;white-space:nowrap!important}
+.inline-tab-editor.inline-editor-compact>button,
+.inline-tab-editor.inline-editor-compact .inline-add-content button,
+.inline-tab-editor.inline-editor-compact .inline-editor-actions button{padding:8px!important;font-size:11px!important}
+.inline-tab-editor.inline-editor-compact .inline-photo-list,
+.inline-tab-editor.inline-editor-compact .inline-element-tools,
+.inline-tab-editor.inline-editor-compact .inline-add-content{gap:6px!important}
+.inline-tab-editor.inline-editor-compact .inline-photo-upload,
+.inline-tab-editor.inline-editor-compact .inline-bg-upload{padding:7px!important;font-size:10px!important}
+.inline-tab-editor.inline-editor-compact .inline-editor-actions{gap:5px!important;padding:7px!important}
+.inline-tab-editor.inline-editor-compact [data-inline-status]{font-size:10px!important;line-height:1.25!important}
+.inline-tab-editor.inline-editor-compact.inline-editor-moving .inline-editor-topbar{outline:1px dashed rgba(126,218,149,.85)!important;cursor:grabbing!important}
