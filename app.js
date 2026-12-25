@@ -794,34 +794,39 @@ let rcpvInlineEditingSection=null;
 const rcpvRoleCanEdit=role=>['owner','admin'].includes(String(role||'').toLowerCase());
 let rcpvEditButtonRefreshToken=0;
 async function ativarEdicaoNasAbas(){
- const token=++rcpvEditButtonRefreshToken;
  document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
- if(token!==rcpvEditButtonRefreshToken)return;
  const allowed=rcpvRoleCanEdit(role);
  const item=document.getElementById('openVisualEditor');
  if(item)item.hidden=!allowed;
  if(!allowed)return;
- // Exibe um único botão na primeira seção da página atualmente aberta.
  const currentPage=(location.hash||'#inicio').slice(1)||'inicio';
  const sections=[...document.querySelectorAll('main section.app-page[data-page]')];
- const activeSection=sections.find(section=>{
-  const pages=(section.dataset.page||'').trim().split(/\s+/).filter(Boolean);
-  return pages.includes(currentPage)&&!section.hidden;
- })||sections.find(section=>(section.dataset.page||'').trim().split(/\s+/).includes(currentPage));
+ const activeSections=sections.filter(section=>
+  (section.dataset.page||'').trim().split(/\\s+/).includes(currentPage)&&!section.hidden
+ );
+ const activeSection=activeSections[0]||sections.find(section=>
+  (section.dataset.page||'').trim().split(/\\s+/).includes(currentPage)
+ );
  if(!activeSection)return;
+ // Remove duplicatas mesmo se algum ciclo anterior de navegação deixou resíduos.
+ document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const trigger=document.createElement('button');
  trigger.type='button';
  trigger.className='inline-edit-trigger';
  trigger.textContent='✎ Editar esta página';
  trigger.setAttribute('aria-label','Editar conteúdo desta página');
  trigger.addEventListener('click',async()=>{
+  if(trigger.dataset.opening==='true')return;
+  trigger.dataset.opening='true';
   const freshRole=await consultarPapelAdmin().catch(()=>null);
   if(!rcpvRoleCanEdit(freshRole)){trigger.remove();alert('Apenas o proprietário e administradores autorizados podem editar.');return;}
   try{await abrirEdicaoInline(activeSection);}
   catch(error){console.error('Falha ao abrir editor da página:',error);alert('Não foi possível abrir o editor: '+error.message);}
+  finally{trigger.dataset.opening='false';}
  });
  activeSection.prepend(trigger);
+}
 }
 document.addEventListener('rcpv:pagechange',()=>{ativarEdicaoNasAbas();});
 let rcpvEditorPlaceholder=null;
@@ -1027,25 +1032,32 @@ async function abrirEdicaoInline(section){
   bar.classList.toggle('inline-editor-moving',moveMode);
   bar.querySelector('[data-inline-status]').textContent=moveMode?'Modo mover ativo: arraste pela faixa superior e solte no local desejado.':'Modo mover desativado.';
  });
+ dragHandle.style.touchAction='none';
+ dragHandle.style.cursor='grab';
  dragHandle.addEventListener('pointerdown',event=>{
-  if(!moveMode||event.target.closest('button'))return;
+  if(!moveMode||event.target.closest('button,input,select,label'))return;
   if(event.button!==undefined&&event.button!==0)return;
   const rect=bar.getBoundingClientRect();
   dragging=true;startX=event.clientX;startY=event.clientY;
   startLeft=rect.left;startTop=rect.top;
   bar.style.left=startLeft+'px';bar.style.top=startTop+'px';
   bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
+  dragHandle.style.cursor='grabbing';
   try{dragHandle.setPointerCapture(event.pointerId);}catch{}
   event.preventDefault();
  });
  const onPanelPointerMove=event=>{
   if(!dragging)return;
   const rect=bar.getBoundingClientRect();
-  const left=Math.max(0,Math.min(window.innerWidth-rect.width,startLeft+event.clientX-startX));
-  const top=Math.max(0,Math.min(window.innerHeight-rect.height,startTop+event.clientY-startY));
+  const maxLeft=Math.max(0,window.innerWidth-rect.width);
+  const maxTop=Math.max(0,window.innerHeight-rect.height);
+  const left=Math.max(0,Math.min(maxLeft,startLeft+event.clientX-startX));
+  const top=Math.max(0,Math.min(maxTop,startTop+event.clientY-startY));
   bar.style.left=left+'px';bar.style.top=top+'px';
  };
- const stopDrag=()=>{dragging=false;};
+ const stopDrag=()=>{dragging=false;dragHandle.style.cursor='grab';};
+ // O pointer capturado no cabeçalho continua enviando eventos ao cabeçalho;
+ // o listener nele mesmo evita perder o movimento em telas touch.
  dragHandle.addEventListener('pointermove',onPanelPointerMove);
  dragHandle.addEventListener('pointerup',stopDrag);
  dragHandle.addEventListener('pointercancel',stopDrag);
