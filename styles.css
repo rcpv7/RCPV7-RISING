@@ -1460,3 +1460,15 @@ body:has(.inline-tab-editor){overflow:hidden}
  .inline-tab-editor.inline-editor-compact{width:min(390px,calc(100vw - 20px))!important;max-height:72dvh!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;padding:12px!important}
  .inline-tab-editor.inline-editor-compact .inline-editor-topbar{top:-12px!important}
 }
+
+
+/* Área de arraste explícita para celular: não permitir gesto de rolagem no cabeçalho */
+.inline-tab-editor.inline-editor-compact .inline-editor-topbar{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+ min-height:46px!important;padding:8px 4px 12px!important;
+ cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
+}
+.inline-tab-editor.inline-editor-compact.inline-editor-moving .inline-editor-topbar{
+ cursor:grabbing!important;background:rgba(100,190,120,.12)!important;border-radius:8px!important;
+}
+.inline-tab-editor.inline-editor-compact{touch-action:pan-y!important}
