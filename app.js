@@ -1029,40 +1029,38 @@ async function abrirEdicaoInline(section){
  moveButton.addEventListener('click',()=>{
   moveMode=!moveMode;
   moveButton.setAttribute('aria-pressed',String(moveMode));
-  moveButton.textContent=moveMode?'✓ Mover ativado':'↔ Mover';
+  moveButton.textContent=moveMode?'✓ Modo mover ligado':'↔ Mover painel';
   bar.classList.toggle('inline-editor-moving',moveMode);
-  bar.querySelector('[data-inline-status]').textContent=moveMode?'Modo mover ativo: arraste pela faixa superior e solte no local desejado.':'Modo mover desativado.';
+  dragHandle.style.touchAction=moveMode?'none':'';
+  bar.querySelector('[data-inline-status]').textContent=moveMode?'MODO MOVER ATIVO: arraste o painel pela faixa do título (fora do botão).':'Modo mover desativado.';
  });
- dragHandle.style.touchAction='none';
- dragHandle.style.cursor='grab';
+ // Arraste no cabeçalho, com eventos no documento para não perder o gesto no Android.
  dragHandle.addEventListener('pointerdown',event=>{
   if(!moveMode||event.target.closest('button,input,select,label'))return;
-  if(event.button!==undefined&&event.button!==0)return;
+  if(event.pointerType==='mouse'&&event.button!==0)return;
   const rect=bar.getBoundingClientRect();
   dragging=true;startX=event.clientX;startY=event.clientY;
   startLeft=rect.left;startTop=rect.top;
   bar.style.left=startLeft+'px';bar.style.top=startTop+'px';
   bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
   dragHandle.style.cursor='grabbing';
-  try{dragHandle.setPointerCapture(event.pointerId);}catch{}
   event.preventDefault();
  });
  const onPanelPointerMove=event=>{
   if(!dragging)return;
   const rect=bar.getBoundingClientRect();
-  const maxLeft=Math.max(0,window.innerWidth-rect.width);
-  const maxTop=Math.max(0,window.innerHeight-rect.height);
-  const left=Math.max(0,Math.min(maxLeft,startLeft+event.clientX-startX));
-  const top=Math.max(0,Math.min(maxTop,startTop+event.clientY-startY));
+  const left=Math.max(4,Math.min(window.innerWidth-rect.width-4,startLeft+event.clientX-startX));
+  const top=Math.max(4,Math.min(window.innerHeight-rect.height-4,startTop+event.clientY-startY));
   bar.style.left=left+'px';bar.style.top=top+'px';
+  event.preventDefault?.();
  };
- const stopDrag=()=>{dragging=false;dragHandle.style.cursor='grab';};
- // O pointer capturado no cabeçalho continua enviando eventos ao cabeçalho;
- // o listener nele mesmo evita perder o movimento em telas touch.
- dragHandle.addEventListener('pointermove',onPanelPointerMove);
- dragHandle.addEventListener('pointerup',stopDrag);
- dragHandle.addEventListener('pointercancel',stopDrag);
- dragHandle.addEventListener('lostpointercapture',stopDrag);
+ const stopDrag=()=>{if(!dragging)return;dragging=false;dragHandle.style.cursor='grab';};
+ document.addEventListener('pointermove',onPanelPointerMove,{passive:false});
+ document.addEventListener('pointerup',stopDrag);
+ document.addEventListener('pointercancel',stopDrag);
+ window.addEventListener('blur',stopDrag);
+ dragHandle.style.touchAction='none';
+ dragHandle.style.cursor='grab';
  bar.querySelectorAll('[data-photo-controls]').forEach(group=>{
   const target=targets.find(t=>t.key===group.dataset.photoControls);if(!target)return;
   const val=axis=>Number(group.querySelector('[data-photo-axis="'+axis+'"]')?.value||(axis==='zoom'?100:50));
