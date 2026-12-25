@@ -792,34 +792,38 @@ function aplicarConteudoCms(){
 
 let rcpvInlineEditingSection=null;
 const rcpvRoleCanEdit=role=>['owner','admin'].includes(String(role||'').toLowerCase());
+let rcpvEditButtonRefreshToken=0;
 async function ativarEdicaoNasAbas(){
+ const token=++rcpvEditButtonRefreshToken;
  document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
+ if(token!==rcpvEditButtonRefreshToken)return;
  const allowed=rcpvRoleCanEdit(role);
  const item=document.getElementById('openVisualEditor');
  if(item)item.hidden=!allowed;
  if(!allowed)return;
- const pageSections=[...document.querySelectorAll('main section[data-page]')];
- const uniquePages=new Map();
- pageSections.forEach(section=>{
-  const page=(section.dataset.page||'').trim().split(/\\s+/)[0]||'inicio';
-  if(!uniquePages.has(page))uniquePages.set(page,section);
+ // Exibe um único botão na primeira seção da página atualmente aberta.
+ const currentPage=(location.hash||'#inicio').slice(1)||'inicio';
+ const sections=[...document.querySelectorAll('main section.app-page[data-page]')];
+ const activeSection=sections.find(section=>{
+  const pages=(section.dataset.page||'').trim().split(/\s+/).filter(Boolean);
+  return pages.includes(currentPage)&&!section.hidden;
+ })||sections.find(section=>(section.dataset.page||'').trim().split(/\s+/).includes(currentPage));
+ if(!activeSection)return;
+ const trigger=document.createElement('button');
+ trigger.type='button';
+ trigger.className='inline-edit-trigger';
+ trigger.textContent='✎ Editar esta página';
+ trigger.setAttribute('aria-label','Editar conteúdo desta página');
+ trigger.addEventListener('click',async()=>{
+  const freshRole=await consultarPapelAdmin().catch(()=>null);
+  if(!rcpvRoleCanEdit(freshRole)){trigger.remove();alert('Apenas o proprietário e administradores autorizados podem editar.');return;}
+  try{await abrirEdicaoInline(activeSection);}
+  catch(error){console.error('Falha ao abrir editor da página:',error);alert('Não foi possível abrir o editor: '+error.message);}
  });
- uniquePages.forEach((section,page)=>{
-  const trigger=document.createElement('button');
-  trigger.type='button';
-  trigger.className='inline-edit-trigger';
-  trigger.textContent='✎ Editar esta aba';
-  trigger.setAttribute('aria-label','Editar conteúdo desta aba');
-  trigger.addEventListener('click',async()=>{
-   const freshRole=await consultarPapelAdmin().catch(()=>null);
-   if(!rcpvRoleCanEdit(freshRole)){trigger.remove();alert('Apenas o proprietário e administradores autorizados podem editar.');return;}
-   try{await abrirEdicaoInline(section);}
-   catch(error){console.error('Falha ao abrir editor da aba:',error);alert('Não foi possível abrir o editor: '+error.message);}
-  });
-  section.prepend(trigger);
- });
+ activeSection.prepend(trigger);
 }
+document.addEventListener('rcpv:pagechange',()=>{ativarEdicaoNasAbas();});
 let rcpvEditorPlaceholder=null;
 function fecharEdicaoInline(){
  if(!rcpvInlineEditingSection)return;
