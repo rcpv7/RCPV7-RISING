@@ -791,11 +791,29 @@ function aplicarConteudoCms(){
 }
 
 let rcpvInlineEditingSection=null;
+const rcpvRoleCanEdit=role=>['owner','admin'].includes(String(role||'').toLowerCase());
 async function ativarEdicaoNasAbas(){
  document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
+ const allowed=rcpvRoleCanEdit(role);
  const item=document.getElementById('openVisualEditor');
- if(item)item.hidden=!['owner','admin','moderator','moderador'].includes(String(role||'').toLowerCase());
+ if(item)item.hidden=!allowed;
+ if(!allowed)return;
+ document.querySelectorAll('main section[data-page]').forEach(section=>{
+  const page=(section.dataset.page||'').trim().split(/\\s+/)[0]||'inicio';
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='inline-edit-trigger';
+  trigger.textContent='✎ Editar esta aba';
+  trigger.setAttribute('aria-label','Editar conteúdo desta aba');
+  trigger.addEventListener('click',async()=>{
+   const freshRole=await consultarPapelAdmin().catch(()=>null);
+   if(!rcpvRoleCanEdit(freshRole)){trigger.remove();alert('Apenas o proprietário e administradores autorizados podem editar.');return;}
+   try{await abrirEdicaoInline(section);}
+   catch(error){console.error('Falha ao abrir editor da aba:',error);alert('Não foi possível abrir o editor: '+error.message);}
+  });
+  section.prepend(trigger);
+ });
 }
 let rcpvEditorPlaceholder=null;
 function fecharEdicaoInline(){
@@ -810,7 +828,7 @@ function fecharEdicaoInline(){
 
 async function abrirEdicaoInline(section){
  const role=await consultarPapelAdmin().catch(()=>null);
- if(!role){alert('Apenas administradores podem editar o conteúdo.');return;}
+ if(!rcpvRoleCanEdit(role)){alert('Apenas o proprietário e administradores autorizados podem editar o conteúdo.');return;}
  if(rcpvInlineEditingSection)fecharEdicaoInline();
  await carregarConteudoCms().catch(()=>{});
  coletarAlvosCms();
@@ -947,7 +965,12 @@ async function abrirEdicaoInline(section){
  section.addEventListener('click',event=>{
   if(!selectMode||bar.contains(event.target))return;
   const target=selectTargetFromEvent(event);if(!target)return;
-  event.preventDefault();event.stopPropagation();showSelectedTarget(target);
+  event.preventDefault();event.stopPropagation();
+  if(target.type==='image'){
+   const picker=bar.querySelector('[data-inline-image-input="'+target.key+'"]');
+   if(picker){bar.querySelector('[data-inline-status]').textContent='Escolha a nova imagem para este espaço.';picker.click();return;}
+  }
+  showSelectedTarget(target);
  },true);
  section.addEventListener('pointerdown',event=>{
   if(!moveElementMode||!selectedTarget||bar.contains(event.target)||!selectedTarget.element.contains(event.target))return;
@@ -1047,6 +1070,8 @@ async function abrirEdicaoInline(section){
  });
  bar.querySelector('[data-inline-done]').addEventListener('click',()=>fecharEdicaoInline());
  bar.querySelector('[data-inline-save]').addEventListener('click',async()=>{
+  const currentRole=await consultarPapelAdmin().catch(()=>null);
+  if(!rcpvRoleCanEdit(currentRole)){bar.querySelector('[data-inline-status]').textContent='Acesso negado. Somente proprietário e administradores podem salvar.';return;}
   const save=bar.querySelector('[data-inline-save]');
   const status=bar.querySelector('[data-inline-status]');
   save.disabled=true;status.textContent='Salvando textos e enviando fotos...';
