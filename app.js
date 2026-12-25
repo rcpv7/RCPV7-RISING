@@ -794,6 +794,7 @@ let rcpvInlineEditingSection=null;
 const rcpvRoleCanEdit=role=>['owner','admin'].includes(String(role||'').toLowerCase());
 let rcpvEditButtonRefreshToken=0;
 async function ativarEdicaoNasAbas(){
+ const refreshToken=++rcpvEditButtonRefreshToken;
  document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const role=await consultarPapelAdmin().catch(()=>null);
  if(refreshToken!==rcpvEditButtonRefreshToken)return;
@@ -803,15 +804,12 @@ async function ativarEdicaoNasAbas(){
  if(!allowed)return;
  const currentPage=(location.hash||'#inicio').slice(1)||'inicio';
  const sections=[...document.querySelectorAll('main section.app-page[data-page]')];
- const activeSections=sections.filter(section=>
-  (section.dataset.page||'').trim().split(/\\s+/).includes(currentPage)&&!section.hidden
- );
- const activeSection=activeSections[0]||sections.find(section=>
-  (section.dataset.page||'').trim().split(/\\s+/).includes(currentPage)
+ const activeSection=sections.find(section=>
+  (section.dataset.page||'').trim().split(/\s+/).includes(currentPage)&&!section.hidden
+ )||sections.find(section=>
+  (section.dataset.page||'').trim().split(/\s+/).includes(currentPage)
  );
  if(!activeSection)return;
- // Remove duplicatas mesmo se algum ciclo anterior de navegação deixou resíduos.
- document.querySelectorAll('.inline-edit-trigger').forEach(button=>button.remove());
  const trigger=document.createElement('button');
  trigger.type='button';
  trigger.className='inline-edit-trigger';
@@ -827,7 +825,6 @@ async function ativarEdicaoNasAbas(){
   finally{trigger.dataset.opening='false';}
  });
  activeSection.prepend(trigger);
-}
 }
 document.addEventListener('rcpv:pagechange',()=>{ativarEdicaoNasAbas();});
 let rcpvEditorPlaceholder=null;
