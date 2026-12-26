@@ -30,7 +30,7 @@ if (root) {
     status("Dados atualizados • sincronização online ativa");
   }
   async function insert(type,title,data) {
-    const {error}=await db.from("site_records").insert({record_type:type,title,data,sort_order:Date.now()});
+    const {error}=await db.from("site_records").insert({record_type:type,title,data,sort_order:Math.floor(Date.now()/1000)});
     if(error) throw error;
     await load();
   }
