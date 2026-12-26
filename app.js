@@ -1608,7 +1608,7 @@ mostrarImagem();
       </div>
       <label class="rcpv-fixture-team-label" for="rcpvFixtureTeams">Equipes participantes <small>Selecione pelo menos duas equipes. Para selecionar várias no celular, toque em cada equipe.</small></label>
       <select id="rcpvFixtureTeams" multiple size="7" aria-label="Equipes participantes"></select>
-      <div class="rcpv-fixture-actions"><button type="button" id="rcpvFixturePreview">Gerar prévia dos confrontos</button><button type="button" id="rcpvFixtureSave" disabled>Publicar tabela de jogos</button></div>
+      <div class="rcpv-fixture-actions"><button type="button" id="rcpvFixtureRefresh">Atualizar equipes e campeonatos</button><button type="button" id="rcpvFixturePreview">Gerar prévia dos confrontos</button><button type="button" id="rcpvFixtureSave" disabled>Publicar tabela de jogos</button></div>
       <p class="rcpv-fixture-status" id="rcpvFixtureStatus" role="status">Cadastre primeiro as equipes e o campeonato na área de registros.</p>
       <div id="rcpvFixturePreviewList" class="rcpv-fixture-preview"></div>`;
     area.prepend(panel);
@@ -1616,6 +1616,7 @@ mostrarImagem();
     const teams=panel.querySelector('#rcpvFixtureTeams');
     const status=panel.querySelector('#rcpvFixtureStatus');
     const preview=panel.querySelector('#rcpvFixturePreviewList');
+    panel.querySelector('#rcpvFixtureRefresh').addEventListener('click',async()=>{status.textContent='Atualizando cadastros...';try{await buscarRegistrosRcpv();panel.remove();montarGeradorCompeticoesRCPV7();}catch(error){status.textContent='Falha ao atualizar: '+error.message;}});
     const save=panel.querySelector('#rcpvFixtureSave');
     const records=Array.isArray(rcpvRecords)?rcpvRecords:[];
     records.filter(r=>r.record_type==='campeonatos').forEach(r=>{
