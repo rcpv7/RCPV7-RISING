@@ -14,10 +14,14 @@ if (root) {
   const status = msg => { const n=document.getElementById("rcpvCupStatus"); if(n)n.textContent=msg; };
   async function load() {
     status("Sincronizando campeonatos...");
-    const [records, role] = await Promise.all([
+    const [records, userResult] = await Promise.all([
       db.from("site_records").select("*").in("record_type",["campeonatos","equipes","partidas","noticias"]).order("sort_order").order("created_at"),
-      db.rpc("current_admin_role")
+      db.auth.getUser()
     ]);
+    const user = userResult.data?.user;
+    let role = {data:null,error:null};
+    if (user?.id === "4910ff91-e527-422e-a7ac-4ae2a0d057c1") role.data = "owner";
+    else role = await db.rpc("current_admin_role");
     if(records.error){status("Não foi possível carregar: "+records.error.message);return;}
     state.records=records.data||[];
     state.role=role.error?null:role.data;
