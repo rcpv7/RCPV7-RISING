@@ -1540,3 +1540,30 @@ body:has(.inline-tab-editor){overflow:hidden}
 .rcpv-standings-filters label{display:grid;gap:7px;color:#a9b8ad;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .rcpv-standings-filters select{width:100%;min-width:0;padding:12px;border:1px solid rgba(132,177,143,.28);border-radius:8px;background:#101b16;color:#f4f7f4;font:inherit;font-size:13px}
 @media(max-width:560px){.rcpv-standings-filters{grid-template-columns:1fr;padding:12px}}
+
+/* Central administrativa de partidas e resultados */
+.rcpv-results-manager{margin:20px 0;padding:18px;border:1px solid rgba(132,177,143,.25);border-radius:13px;background:linear-gradient(145deg,rgba(13,31,22,.96),rgba(8,14,12,.98));color:#f4f7f4}
+.rcpv-results-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}
+.rcpv-results-heading span{color:#8ed29b;font-size:9px;font-weight:900;letter-spacing:.15em}
+.rcpv-results-heading h3{margin:5px 0;font-size:17px}
+.rcpv-results-heading p{margin:0;color:#a5b6aa;font-size:11px}
+.rcpv-results-heading>b{padding:7px 9px;border:1px solid rgba(135,201,146,.35);border-radius:7px;color:#9cdaa7;font-size:10px}
+.rcpv-results-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.rcpv-results-filters label,.rcpv-result-edit label{display:grid;gap:6px;color:#a9b8ad;font-size:10px;font-weight:800}
+.rcpv-results-filters select,.rcpv-result-edit input{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid rgba(132,177,143,.25);border-radius:7px;background:#101b16;color:#f4f7f4;font:inherit;font-size:12px}
+.rcpv-results-status{color:#9dd8a7;font-size:11px}
+.rcpv-results-list{display:grid;gap:10px}
+.rcpv-result-card{padding:13px;border:1px solid rgba(132,177,143,.18);border-radius:9px;background:rgba(255,255,255,.025)}
+.rcpv-result-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rcpv-result-card-head small{display:block;color:#9cad9f;font-size:9px;margin-bottom:5px}
+.rcpv-result-card-head b{font-size:13px;overflow-wrap:anywhere}
+.rcpv-result-card-head i{font-style:normal;color:#8ed29b;padding:0 4px}
+.rcpv-result-card-head>span{flex-shrink:0;font-size:8px;font-weight:900;padding:5px 7px;border-radius:20px}
+.rcpv-result-card-head .is-finished{background:rgba(59,159,93,.16);color:#8ee0a2}
+.rcpv-result-card-head .is-scheduled{background:rgba(199,164,72,.13);color:#e0c77e}
+.rcpv-result-edit{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:12px 0}
+.rcpv-result-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rcpv-result-actions button{padding:10px 12px;border:0;border-radius:7px;background:#287e46;color:white;font-weight:800;font-size:10px}
+.rcpv-result-actions button.secondary{background:rgba(255,255,255,.08);color:#d5e0d7}
+.rcpv-result-actions button:disabled{opacity:.5}
+@media(max-width:560px){.rcpv-results-manager{padding:13px}.rcpv-results-filters{grid-template-columns:1fr}.rcpv-result-edit{grid-template-columns:1fr 1fr}.rcpv-result-edit label:first-child{grid-column:1/-1}.rcpv-result-actions{display:grid;grid-template-columns:1fr 1fr}.rcpv-result-actions button{min-height:42px}}
