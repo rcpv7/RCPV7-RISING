@@ -1381,7 +1381,7 @@ async function renderizarDadosPublicosRcpv(){
     if(title)title.textContent=selectedCompetition||'CLASSIFICAÇÃO GERAL';
     if(meta)meta.textContent=[selectedSeason,ranking.length+' equipes'].filter(Boolean).join(' • ')||'TODAS AS COMPETIÇÕES';
     tbody.innerHTML='';
-    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não há equipes ou partidas nesta seleção. Cadastre os confrontos e registre os resultados.';tr.appendChild(td);tbody.appendChild(tr);}
+    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=10;td.textContent='Ainda não há equipes ou partidas nesta seleção. Cadastre os confrontos e registre os resultados.';tr.appendChild(td);tbody.appendChild(tr);}
     else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp,s.gc,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
     [competitionSelect,seasonSelect].forEach(select=>{if(select&&!select.dataset.bound){select.dataset.bound='true';select.addEventListener('change',()=>renderizarDadosPublicosRcpv());}});
   }
@@ -1690,7 +1690,7 @@ mostrarImagem();
       }
       const start=panel.querySelector('#rcpvFixtureDate').value;
       const season=panel.querySelector('#rcpvFixtureSeason').value.trim();
-      const existing=new Set(records.filter(r=>r.record_type==='partidas'&&r.data?.competition===competitionName).map(r=>[r.data?.round,r.data?.home,r.data?.away].join('|')));
+      const existing=new Set(records.filter(r=>r.record_type==='partidas'&&r.data?.competition===competitionName&&(r.data?.season||'')===season).map(r=>[r.data?.round,r.data?.home,r.data?.away].join('|')));
       const intervalDate=round=>{
         if(!start)return '';
         const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+(round-1)*interval);
