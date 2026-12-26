@@ -1579,3 +1579,124 @@ mostrarImagem();
  supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 })();
 
+
+
+// RCPV7 — GERADOR DE TABELA DE JOGOS (turno único / ida e volta).
+(function instalarGeradorCompeticoesRCPV7(){
+  const iniciarBase=iniciarGestaoCampeonato;
+  iniciarGestaoCampeonato=async function(){
+    await iniciarBase();
+    montarGeradorCompeticoesRCPV7();
+  };
+  function montarGeradorCompeticoesRCPV7(){
+    const area=document.getElementById('adminDataArea');
+    if(!area||area.querySelector('#rcpvFixtureGenerator'))return;
+    const panel=document.createElement('section');
+    panel.id='rcpvFixtureGenerator';
+    panel.className='rcpv-fixture-generator';
+    panel.innerHTML=`
+      <div class="rcpv-fixture-heading">
+        <div><span>FERRAMENTA DE ORGANIZAÇÃO</span><h3>GERADOR DE CONFRONTOS</h3><p>Monte automaticamente as rodadas a partir das equipes cadastradas.</p></div>
+        <b>RCPV7</b>
+      </div>
+      <div class="rcpv-fixture-fields">
+        <label>Campeonato<select id="rcpvFixtureCompetition"><option value="">Selecione o campeonato</option></select></label>
+        <label>Temporada<input id="rcpvFixtureSeason" type="text" placeholder="Ex.: Temporada 2027"></label>
+        <label>Formato<select id="rcpvFixtureFormat"><option value="single">Turno único</option><option value="double">Turno e returno</option></select></label>
+        <label>Data inicial<input id="rcpvFixtureDate" type="date"></label>
+        <label>Intervalo entre rodadas (dias)<input id="rcpvFixtureInterval" type="number" min="1" max="30" value="1"></label>
+      </div>
+      <label class="rcpv-fixture-team-label" for="rcpvFixtureTeams">Equipes participantes <small>Selecione pelo menos duas equipes. Para selecionar várias no celular, toque em cada equipe.</small></label>
+      <select id="rcpvFixtureTeams" multiple size="7" aria-label="Equipes participantes"></select>
+      <div class="rcpv-fixture-actions"><button type="button" id="rcpvFixturePreview">Gerar prévia dos confrontos</button><button type="button" id="rcpvFixtureSave" disabled>Publicar tabela de jogos</button></div>
+      <p class="rcpv-fixture-status" id="rcpvFixtureStatus" role="status">Cadastre primeiro as equipes e o campeonato na área de registros.</p>
+      <div id="rcpvFixturePreviewList" class="rcpv-fixture-preview"></div>`;
+    area.prepend(panel);
+    const competition=panel.querySelector('#rcpvFixtureCompetition');
+    const teams=panel.querySelector('#rcpvFixtureTeams');
+    const status=panel.querySelector('#rcpvFixtureStatus');
+    const preview=panel.querySelector('#rcpvFixturePreviewList');
+    const save=panel.querySelector('#rcpvFixtureSave');
+    const records=Array.isArray(rcpvRecords)?rcpvRecords:[];
+    records.filter(r=>r.record_type==='campeonatos').forEach(r=>{
+      const option=document.createElement('option');option.value=r.title;option.textContent=r.title;competition.appendChild(option);
+    });
+    records.filter(r=>r.record_type==='temporadas').forEach(r=>{
+      const d=r.data||{};
+      if(d.competition){
+        const option=Array.from(competition.options).find(o=>o.value===d.competition);
+        if(option && d.name) option.textContent=d.competition+' — '+d.name;
+      }
+    });
+    records.filter(r=>r.record_type==='equipes').forEach(r=>{
+      const name=r.data?.name||r.title;if(!name)return;
+      const option=document.createElement('option');option.value=name;option.textContent=name;teams.appendChild(option);
+    });
+    let generated=[];
+    const makeRounds=selected=>{
+      const pool=selected.slice();
+      if(pool.length%2)pool.push(null);
+      const size=pool.length, rounds=[];
+      for(let round=0;round<size-1;round++){
+        const fixtures=[];
+        for(let i=0;i<size/2;i++){
+          const home=pool[i],away=pool[size-1-i];
+          if(home&&away)fixtures.push({home,away});
+        }
+        rounds.push(fixtures);
+        const fixed=pool[0],rotating=pool.slice(1);
+        rotating.unshift(rotating.pop());
+        pool.splice(0,pool.length,fixed,...rotating);
+      }
+      return rounds;
+    };
+    panel.querySelector('#rcpvFixturePreview').addEventListener('click',()=>{
+      const selected=Array.from(teams.selectedOptions).map(o=>o.value);
+      const competitionName=competition.value;
+      const interval=Math.max(1,Math.min(30,Number(panel.querySelector('#rcpvFixtureInterval').value)||1));
+      if(!competitionName){status.textContent='Selecione um campeonato.';return;}
+      if(selected.length<2){status.textContent='Selecione pelo menos duas equipes.';return;}
+      if(new Set(selected).size!==selected.length){status.textContent='Há equipes repetidas na seleção.';return;}
+      const rounds=makeRounds(selected);
+      const format=panel.querySelector('#rcpvFixtureFormat').value;
+      generated=[];
+      rounds.forEach((games,index)=>games.forEach((game)=>generated.push({...game,round:index+1})));
+      if(format==='double'){
+        rounds.forEach((games,index)=>games.forEach(game=>generated.push({home:game.away,away:game.home,round:rounds.length+index+1})));
+      }
+      const start=panel.querySelector('#rcpvFixtureDate').value;
+      const season=panel.querySelector('#rcpvFixtureSeason').value.trim();
+      const existing=new Set(records.filter(r=>r.record_type==='partidas'&&r.data?.competition===competitionName).map(r=>[r.data?.round,r.data?.home,r.data?.away].join('|')));
+      const intervalDate=round=>{
+        if(!start)return '';
+        const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+(round-1)*interval);
+        return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+      };
+      generated=generated.map(g=>({...g,date:intervalDate(g.round),season,competition:competitionName,alreadyExists:existing.has(['Rodada '+g.round,g.home,g.away].join('|'))}));
+      const fresh=generated.filter(g=>!g.alreadyExists);
+      status.textContent=generated.length+' confrontos previstos em '+rounds.length*(format==='double'?2:1)+' rodadas. '+(generated.length-fresh.length)+' já cadastrados serão ignorados.';
+      preview.innerHTML='<div class="rcpv-fixture-preview-head"><b>PRÉVIA DA TABELA</b><span>'+fresh.length+' novos jogos</span></div>'+generated.slice(0,18).map(g=>'<div class="rcpv-fixture-row"><small>RODADA '+g.round+'</small><strong>'+rcpvEscape(g.home)+' <i>×</i> '+rcpvEscape(g.away)+'</strong><span>'+(g.date?g.date.split('-').reverse().join('/'):'Data a definir')+(g.alreadyExists?' • JÁ CADASTRADO':'')+'</span></div>').join('')+(generated.length>18?'<p class="admin-sub">E mais '+(generated.length-18)+' confrontos...</p>':'');
+      save.disabled=fresh.length===0;
+      save.dataset.fresh=String(fresh.length);
+    });
+    save.addEventListener('click',async()=>{
+      const selected=generated.filter(g=>!g.alreadyExists);
+      if(!selected.length)return;
+      if(!confirm('Publicar '+selected.length+' partidas de '+competition.value+'?'))return;
+      save.disabled=true;status.textContent='Publicando os confrontos no Supabase...';
+      const payload=selected.map(g=>({
+        record_type:'partidas',
+        title:g.home+' x '+g.away,
+        data:{competition:g.competition,season:g.season,round:'Rodada '+g.round,date:g.date,home:g.home,away:g.away,home_score:'',away_score:'',status:'agendada',format:panel.querySelector('#rcpvFixtureFormat').value==='double'?'ida e volta':'turno único'},
+        sort_order:g.round,
+        updated_at:new Date().toISOString()
+      }));
+      const {error}=await supabase.from('site_records').insert(payload);
+      if(error){status.textContent='Não foi possível publicar: '+error.message;save.disabled=false;return;}
+      status.textContent='Tabela publicada! '+payload.length+' partidas foram cadastradas.';
+      generated=[];preview.innerHTML='';save.disabled=true;
+      await recarregarRegistrosRcpv();
+      montarGeradorCompeticoesRCPV7();
+    });
+  }
+})();
