@@ -5,5 +5,62 @@
 <section id="v-campeonatos" class="hidden"><div class="heading"><div><h2>Campeonatos</h2><p class="muted">Competições da comunidade.</p></div><span class="tag">VISÃO GERAL</span></div><div class="tiles"><article class="tile"><div class="symbol">🏆</div><h3>Brasileirão</h3><p>Pontos corridos · temporada demonstrativa.</p></article><article class="tile"><div class="symbol">🌎</div><h3>Libertadores</h3><p>Grupos e fases eliminatórias · estrutura demonstrativa.</p></article><article class="tile"><div class="symbol">🥇</div><h3>Copa RCPV7</h3><p>Chaveamento e partidas eliminatórias · em planejamento.</p></article></div></section>
 <section id="v-partidas" class="hidden"><div class="heading"><div><h2>Central de partidas</h2><p class="muted">Prévia da experiência de confrontos.</p></div><span class="tag">DEMONSTRAÇÃO</span></div><div class="panel"><div class="row"><div><b>Palmeiras × Flamengo</b><small>Final · Libertadores</small></div><b>2 — 1</b></div><div class="row"><div><b>Santos × Vitória</b><small>Rodada 04 · Brasileirão</small></div><b>Agendada</b></div><div class="row"><div><b>São Paulo × Coritiba</b><small>Rodada 04 · Brasileirão</small></div><b>Agendada</b></div></div><p class="notice">Confrontos ilustrativos, ainda não sincronizados com o banco de dados.</p></section>
 <section id="v-classificacao" class="hidden"><div class="heading"><div><h2>Classificação</h2><p class="muted">Prévia visual da tabela de pontos corridos.</p></div><span class="tag">DEMONSTRAÇÃO</span></div><div class="panel scroll"><table><thead><tr><th>#</th><th>EQUIPE</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody><tr><td class="pos">1</td><td>Palmeiras</td><td>32</td><td>13</td><td>10</td><td>1</td><td>2</td><td>+29</td></tr><tr><td>2</td><td>Vitória</td><td>27</td><td>13</td><td>8</td><td>3</td><td>2</td><td>+14</td></tr><tr><td>3</td><td>Santos</td><td>24</td><td>13</td><td>7</td><td>3</td><td>3</td><td>+10</td></tr><tr><td>4</td><td>Coritiba</td><td>22</td><td>13</td><td>6</td><td>4</td><td>3</td><td>+7</td></tr></tbody></table></div><p class="notice">Dados ilustrativos. A classificação oficial será calculada a partir das partidas finalizadas.</p></section>
-<section id="v-gestao" class="hidden"><div class="heading"><div><h2>Painel de gestão</h2><p class="muted">Organização administrativa em construção.</p></div><span class="tag">MODO PROTÓTIPO</span></div><div class="tiles"><article class="tile"><div class="symbol">🗂️</div><h3>Competições</h3><p>Criar temporadas, definir formatos e regulamentos.</p></article><article class="tile"><div class="symbol">🧩</div><h3>Fases e grupos</h3><p>Organizar grupos, classificação e mata-mata.</p></article><article class="tile"><div class="symbol">📝</div><h3>Resultados</h3><p>Registrar placares e atualizar estatísticas.</p></article></div><div class="panel"><h3>Cadastro demonstrativo</h3><div class="gridform"><input id="name" placeholder="Nome do campeonato"><select id="format"><option>Pontos corridos</option><option>Grupos + mata-mata</option><option>Mata-mata</option></select><button class="primary" id="add">Adicionar à prévia</button></div><p id="msg" class="notice">Este formulário é apenas demonstrativo: não grava no banco.</p><div id="drafts"></div></div></section></main><footer class="shell"><span>© RCPV 7 RISING · NOVA EXPERIÊNCIA</span><span>Protótipo independente · dados demonstrativos</span></footer>
-<script>const names=['inicio','campeonatos','partidas','classificacao','gestao'];function show(n){names.forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==n));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===n));scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.getElementById('add').onclick=()=>{let n=document.getElementById('name').value.trim();if(!n){document.getElementById('msg').textContent='Informe o nome do campeonato.';return}let d=document.createElement('div');d.className='row';let t=document.createElement('b');t.textContent=n;let f=document.createElement('span');f.className='tag';f.textContent=document.getElementById('format').value;d.append(t,f);document.getElementById('drafts').prepend(d);document.getElementById('name').value='';document.getElementById('msg').textContent='Adicionado apenas à prévia desta sessão.'}</script></body></html>
+<section id="v-gestao" class="hidden"><div class="heading"><div><h2>Painel de gestão</h2><p class="muted">Organização administrativa em construção.</p></div><span class="tag">MODO PROTÓTIPO</span></div><div class="tiles"><article class="tile"><div class="symbol">🗂️</div><h3>Competições</h3><p>Criar temporadas, definir formatos e regulamentos.</p></article><article class="tile"><div class="symbol">🧩</div><h3>Fases e grupos</h3><p>Organizar grupos, classificação e mata-mata.</p></article><article class="tile"><div class="symbol">📝</div><h3>Resultados</h3><p>Registrar placares e atualizar estatísticas.</p></article></div><div class="panel"><div class="heading"><div><h3>Conexão e acesso administrativo</h3><p class="muted">Entre com uma conta autorizada para criar e gerenciar competições.</p></div><span class="tag" id="authState">DESCONECTADO</span></div><button class="primary" id="githubLogin">Entrar com GitHub</button> <button class="ghost" id="signOut" hidden>Sair</button><p id="authMessage" class="notice" role="status">A leitura pública dos campeonatos funciona sem login. Para gravar, é necessário ter cargo autorizado no RCPV7.</p></div>
+<div class="panel"><h3>Novo campeonato</h3><div class="gridform"><input id="name" placeholder="Nome do campeonato"><select id="format"><option value="single">Pontos corridos · turno único</option><option value="double">Pontos corridos · ida e volta</option><option value="groups">Grupos + mata-mata (em breve)</option><option value="knockout">Mata-mata (em breve)</option></select><input id="season" placeholder="Temporada (ex.: 2027)"><button class="primary" id="add">Criar campeonato</button></div><p id="msg" class="notice">A criação grava no Supabase e exige permissão de proprietário, administrador ou moderador.</p><div id="drafts"></div></div>
+<div class="panel"><div class="heading"><div><h3>Competições cadastradas</h3><p class="muted">Dados carregados diretamente do Supabase.</p></div><button class="ghost" id="refresh">Atualizar</button></div><div id="competitionList" class="notice">Carregando...</div></div>
+<div class="panel"><div class="heading"><div><h3>Equipes disponíveis</h3><p class="muted">Cadastro de equipes já existente no banco.</p></div><span class="tag" id="teamCount">0 EQUIPES</span></div><div id="teamList" class="notice">Carregando...</div></div></section></main><footer class="shell"><span>© RCPV 7 RISING · NOVA EXPERIÊNCIA</span><span>Protótipo independente · dados demonstrativos</span></footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://nkbgplqtcykfzdywhool.supabase.co';
+const SUPABASE_KEY='sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let session=null, role=null, teams=[], competitions=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(message,isError=false){$('msg').textContent=message;$('msg').style.color=isError?'#ff9b9b':'#a5b2a8'}
+async function loadSession(){
+ const {data}=await supabase.auth.getSession();session=data.session;
+ role=null;
+ if(session?.user){
+  const {data:r,error}=await supabase.rpc('current_admin_role');
+  if(!error&&['owner','admin','moderator','moderador'].includes(String(r||'').toLowerCase()))role=String(r).toLowerCase();
+  if(session.user.id==='4910ff91-e527-422e-a7ac-4ae2a0d057c1')role='owner';
+ }
+ $('authState').textContent=role?'AUTORIZADO · '+role.toUpperCase():session?'SEM PERMISSÃO':'DESCONECTADO';
+ $('githubLogin').hidden=!!session;$('signOut').hidden=!session;
+ $('add').disabled=!role;
+ $('authMessage').textContent=role?'Acesso administrativo confirmado. Você pode cadastrar campeonatos.':session?'Conta conectada, mas sem cargo administrativo. O Supabase bloqueará gravações não autorizadas.':'Entre com GitHub. A leitura pública permanece disponível.';
+}
+async function loadData(){
+ const [t,c]=await Promise.all([
+  supabase.from('site_records').select('id,title,data,sort_order').eq('record_type','equipes').order('sort_order').order('created_at',{ascending:false}),
+  supabase.from('site_records').select('id,title,data,sort_order,created_at').eq('record_type','campeonatos').order('created_at',{ascending:false})
+ ]);
+ if(t.error)$('teamList').textContent='Falha ao carregar equipes: '+t.error.message;
+ else{teams=t.data||[];$('teamCount').textContent=teams.length+' EQUIPES';$('teamList').innerHTML=teams.length?teams.map(x=>'<div class="row"><b>'+esc(x.title)+'</b><span class="muted">'+esc(x.data?.short_name||x.data?.name||'Equipe')+'</span></div>').join(''):'Nenhuma equipe cadastrada.'}
+ if(c.error)$('competitionList').textContent='Falha ao carregar campeonatos: '+c.error.message;
+ else{competitions=c.data||[];$('competitionList').innerHTML=competitions.length?competitions.map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><small>'+esc(x.data?.season||'Temporada não informada')+' · '+esc(x.data?.format_label||x.data?.format||'Formato não definido')+'</small></div><span class="tag">'+esc(x.data?.status||'CADASTRADO').toUpperCase()+'</span></div>').join(''):'Nenhum campeonato cadastrado ainda.'}
+}
+$('githubLogin').addEventListener('click',async()=>{
+ $('authMessage').textContent='Redirecionando para o login GitHub...';
+ const {error}=await supabase.auth.signInWithOAuth({provider:'github',options:{redirectTo:'https://rcpv7.github.io/RCPV7-RISING/'}});
+ if(error)$('authMessage').textContent='Falha no login: '+error.message;
+});
+$('signOut').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error)$('authMessage').textContent=error.message;else await loadSession()});
+$('refresh').addEventListener('click',()=>loadData());
+$('add').addEventListener('click',async()=>{
+ if(!role){status('Entre com uma conta administrativa autorizada antes de cadastrar.',true);return}
+ const title=$('name').value.trim(),format=$('format').value,season=$('season').value.trim();
+ if(!title){status('Informe o nome do campeonato.',true);return}
+ if(!season){status('Informe a temporada do campeonato.',true);return}
+ if(['groups','knockout'].includes(format)){status('Este formato está reservado para a próxima etapa. Por enquanto, escolha pontos corridos.',true);return}
+ $('add').disabled=true;status('Gravando campeonato no Supabase...');
+ const labels={single:'Pontos corridos · turno único',double:'Pontos corridos · ida e volta'};
+ const {error}=await supabase.from('site_records').insert({record_type:'campeonatos',title,data:{name:title,season,format,format_label:labels[format],status:'planejado',points_win:3,points_draw:1,points_loss:0,created_from:'rising-v2'},sort_order:0});
+ if(error)status('Não foi possível salvar: '+error.message,true);
+ else{$('name').value='';$('season').value='';status('Campeonato cadastrado com sucesso no banco de dados.');await loadData()}
+ $('add').disabled=!role;
+});
+supabase.auth.onAuthStateChange(()=>{setTimeout(async()=>{await loadSession();},0)});
+(async()=>{await loadSession();await loadData()})();
+</script></body></html>
