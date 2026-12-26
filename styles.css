@@ -1534,3 +1534,9 @@ body:has(.inline-tab-editor){overflow:hidden}
 .rcpv-fixture-row strong{display:block;margin:5px 0;color:#f3f6f2;font-size:10px;overflow-wrap:anywhere}
 .rcpv-fixture-row strong i{color:#8bd49b;font-style:normal;padding:0 3px}
 @media(max-width:560px){.rcpv-fixture-fields,.rcpv-fixture-actions,.rcpv-fixture-preview{grid-template-columns:1fr}.rcpv-fixture-preview-head{grid-column:1}.rcpv-fixture-generator{padding:13px}.rcpv-fixture-actions button{min-height:46px}}
+
+/* Classificação dinâmica por competição e temporada */
+.rcpv-standings-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rcpv-standings-filters label{display:grid;gap:7px;color:#a9b8ad;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.rcpv-standings-filters select{width:100%;min-width:0;padding:12px;border:1px solid rgba(132,177,143,.28);border-radius:8px;background:#101b16;color:#f4f7f4;font:inherit;font-size:13px}
+@media(max-width:560px){.rcpv-standings-filters{grid-template-columns:1fr;padding:12px}}
