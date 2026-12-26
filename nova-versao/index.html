@@ -7,7 +7,7 @@
 <section id="v-classificacao" class="hidden"><div class="heading"><div><h2>Classificação</h2><p class="muted">Prévia visual da tabela de pontos corridos.</p></div><span class="tag">DEMONSTRAÇÃO</span></div><div class="panel scroll"><table><thead><tr><th>#</th><th>EQUIPE</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody><tr><td class="pos">1</td><td>Palmeiras</td><td>32</td><td>13</td><td>10</td><td>1</td><td>2</td><td>+29</td></tr><tr><td>2</td><td>Vitória</td><td>27</td><td>13</td><td>8</td><td>3</td><td>2</td><td>+14</td></tr><tr><td>3</td><td>Santos</td><td>24</td><td>13</td><td>7</td><td>3</td><td>3</td><td>+10</td></tr><tr><td>4</td><td>Coritiba</td><td>22</td><td>13</td><td>6</td><td>4</td><td>3</td><td>+7</td></tr></tbody></table></div><p class="notice">Dados ilustrativos. A classificação oficial será calculada a partir das partidas finalizadas.</p></section>
 <section id="v-gestao" class="hidden"><div class="heading"><div><h2>Painel de gestão</h2><p class="muted">Organização administrativa em construção.</p></div><span class="tag">MODO PROTÓTIPO</span></div><div class="tiles"><article class="tile"><div class="symbol">🗂️</div><h3>Competições</h3><p>Criar temporadas, definir formatos e regulamentos.</p></article><article class="tile"><div class="symbol">🧩</div><h3>Fases e grupos</h3><p>Organizar grupos, classificação e mata-mata.</p></article><article class="tile"><div class="symbol">📝</div><h3>Resultados</h3><p>Registrar placares e atualizar estatísticas.</p></article></div><div class="panel"><div class="heading"><div><h3>Conexão e acesso administrativo</h3><p class="muted">Entre com uma conta autorizada para criar e gerenciar competições.</p></div><span class="tag" id="authState">DESCONECTADO</span></div><button class="primary" id="githubLogin">Entrar com GitHub</button> <button class="ghost" id="signOut" hidden>Sair</button><p id="authMessage" class="notice" role="status">A leitura pública dos campeonatos funciona sem login. Para gravar, é necessário ter cargo autorizado no RCPV7.</p></div>
 <div class="panel"><h3>Novo campeonato</h3><div class="gridform"><input id="name" placeholder="Nome do campeonato"><select id="format"><option value="single">Pontos corridos · turno único</option><option value="double">Pontos corridos · ida e volta</option><option value="groups">Grupos + mata-mata (em breve)</option><option value="knockout">Mata-mata (em breve)</option></select><input id="season" placeholder="Temporada (ex.: 2027)"><button class="primary" id="add">Criar campeonato</button></div><p id="msg" class="notice">A criação grava no Supabase e exige permissão de proprietário, administrador ou moderador.</p><div id="drafts"></div></div>
-<div class="panel"><div class="heading"><div><h3>Competições cadastradas</h3><p class="muted">Dados carregados diretamente do Supabase.</p></div><button class="ghost" id="refresh">Atualizar</button></div><div id="competitionList" class="notice">Carregando...</div></div>
+<div class="panel"><div class="heading"><div><h3>Equipes e calendário</h3><p class="muted">Selecione os participantes e gere automaticamente as rodadas de pontos corridos.</p></div><span class="tag">NOVO MÓDULO</span></div><label for="scheduleCompetition" class="notice">Campeonato</label><select id="scheduleCompetition"><option value="">Selecione um campeonato</option></select><p class="notice">Equipes participantes</p><div id="teamPicker" class="tiles"><span class="notice">Carregando equipes...</span></div><div class="gridform" style="margin-top:14px"><input id="firstDate" type="date"><input id="roundGap" type="number" min="1" max="30" value="7" placeholder="Intervalo em dias"><button class="primary" id="generateSchedule">Gerar calendário</button></div><p id="scheduleMsg" class="notice">Selecione ao menos duas equipes, um campeonato e a data da primeira rodada. A geração cria partidas no banco de dados.</p></div><div class="panel"><div class="heading"><div><h3>Competições cadastradas</h3><p class="muted">Dados carregados diretamente do Supabase.</p></div><button class="ghost" id="refresh">Atualizar</button></div><div id="competitionList" class="notice">Carregando...</div></div>
 <div class="panel"><div class="heading"><div><h3>Equipes disponíveis</h3><p class="muted">Cadastro de equipes já existente no banco.</p></div><span class="tag" id="teamCount">0 EQUIPES</span></div><div id="teamList" class="notice">Carregando...</div></div></section></main><footer class="shell"><span>© RCPV 7 RISING · NOVA EXPERIÊNCIA</span><span>Protótipo independente · dados demonstrativos</span></footer>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -31,6 +31,10 @@ async function loadSession(){
  $('add').disabled=!role;
  $('authMessage').textContent=role?'Acesso administrativo confirmado. Você pode cadastrar campeonatos.':session?'Conta conectada, mas sem cargo administrativo. O Supabase bloqueará gravações não autorizadas.':'Entre com GitHub. A leitura pública permanece disponível.';
 }
+function renderScheduleOptions(){
+ $('scheduleCompetition').innerHTML='<option value="">Selecione um campeonato</option>'+competitions.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+' · '+esc(x.data?.season||'')+'</option>').join('');
+ $('teamPicker').innerHTML=teams.length?teams.map((x,i)=>'<label class="tile" style="display:flex;gap:9px;align-items:center"><input type="checkbox" class="team-choice" value="'+esc(x.id)+'" style="width:auto" data-title="'+esc(x.title)+'"><span>'+esc(x.title)+'</span></label>').join(''):'Nenhuma equipe cadastrada.';
+}
 async function loadData(){
  const [t,c]=await Promise.all([
   supabase.from('site_records').select('id,title,data,sort_order').eq('record_type','equipes').order('sort_order').order('created_at',{ascending:false}),
@@ -40,6 +44,7 @@ async function loadData(){
  else{teams=t.data||[];$('teamCount').textContent=teams.length+' EQUIPES';$('teamList').innerHTML=teams.length?teams.map(x=>'<div class="row"><b>'+esc(x.title)+'</b><span class="muted">'+esc(x.data?.short_name||x.data?.name||'Equipe')+'</span></div>').join(''):'Nenhuma equipe cadastrada.'}
  if(c.error)$('competitionList').textContent='Falha ao carregar campeonatos: '+c.error.message;
  else{competitions=c.data||[];$('competitionList').innerHTML=competitions.length?competitions.map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><small>'+esc(x.data?.season||'Temporada não informada')+' · '+esc(x.data?.format_label||x.data?.format||'Formato não definido')+'</small></div><span class="tag">'+esc(x.data?.status||'CADASTRADO').toUpperCase()+'</span></div>').join(''):'Nenhum campeonato cadastrado ainda.'}
+ renderScheduleOptions();
 }
 $('githubLogin').addEventListener('click',async()=>{
  $('authMessage').textContent='Redirecionando para o login GitHub...';
@@ -60,6 +65,38 @@ $('add').addEventListener('click',async()=>{
  if(error)status('Não foi possível salvar: '+error.message,true);
  else{$('name').value='';$('season').value='';status('Campeonato cadastrado com sucesso no banco de dados.');await loadData()}
  $('add').disabled=!role;
+});
+$('generateSchedule').addEventListener('click',async()=>{
+ const competition=competitions.find(x=>x.id===$('scheduleCompetition').value);
+ const selected=[...document.querySelectorAll('.team-choice:checked')].map(el=>({id:el.value,name:el.dataset.title}));
+ const start=$('firstDate').value,gap=Math.max(1,Math.min(30,Number($('roundGap').value)||7));
+ const out=$('scheduleMsg');
+ if(!role){out.textContent='É necessário acesso administrativo.';return}
+ if(!competition){out.textContent='Selecione um campeonato.';return}
+ if(selected.length<2){out.textContent='Selecione pelo menos duas equipes.';return}
+ if(!start){out.textContent='Informe a data da primeira rodada.';return}
+ if(!['single','double'].includes(competition.data?.format)){out.textContent='Este gerador atende aos formatos de pontos corridos.';return}
+ const rounds=[];let pool=selected.slice();if(pool.length%2)pool.push(null);
+ const n=pool.length,rotation=pool.slice();
+ for(let r=0;r<n-1;r++){
+  const games=[];
+  for(let i=0;i<n/2;i++){const a=rotation[i],b=rotation[n-1-i];if(a&&b)games.push({home:a,away:b,round:r+1})}
+  rounds.push(games);rotation.splice(1,0,rotation.pop());
+ }
+ const all=competition.data.format==='double'?rounds.concat(rounds.map((games)=>games.map(g=>({home:g.away,away:g.home,round:g.round+rounds.length})))):rounds;
+ const rows=[];
+ for(let i=0;i<all.length;i++){
+  const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+i*gap);
+  for(const g of all[i])rows.push({record_type:'partidas',title:g.home.name+' x '+g.away.name,data:{competition:competition.title,competition_id:competition.id,season:competition.data?.season||'',round:g.round,date:date.toISOString().slice(0,10),home:g.home.name,away:g.away.name,home_team_id:g.home.id,away_team_id:g.away.id,home_score:null,away_score:null,status:'agendada',format:competition.data.format,created_from:'rising-v2'},sort_order:0});
+ }
+ const btn=$('generateSchedule');btn.disabled=true;out.textContent='Gerando '+rows.length+' partidas...';
+ const updated={...competition.data,team_ids:selected.map(x=>x.id),team_names:selected.map(x=>x.name),schedule_generated_at:new Date().toISOString()};
+ const upd=await supabase.from('site_records').update({data:updated}).eq('id',competition.id);
+ if(upd.error){out.textContent='Não foi possível atualizar os participantes: '+upd.error.message;btn.disabled=false;return}
+ const {error}=await supabase.from('site_records').insert(rows);
+ if(error){out.textContent='Participantes salvos, mas houve erro ao criar partidas: '+error.message;btn.disabled=false;return}
+ out.textContent='Calendário criado: '+rows.length+' partidas em '+all.length+' rodadas. Atualize a página de partidas para conferir.';
+ btn.disabled=false;await loadData();
 });
 supabase.auth.onAuthStateChange(()=>{setTimeout(async()=>{await loadSession();},0)});
 (async()=>{await loadSession();await loadData()})();
