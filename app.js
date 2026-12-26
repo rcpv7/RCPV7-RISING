@@ -1344,11 +1344,31 @@ async function renderizarDadosPublicosRcpv(){
   }
   const tbody=document.querySelector('#classificacao tbody');
   if(tbody){
+    const competitionSelect=document.getElementById('rcpvStandingsCompetition');
+    const seasonSelect=document.getElementById('rcpvStandingsSeason');
+    const title=document.getElementById('rcpvStandingsTitle');
+    const meta=document.getElementById('rcpvStandingsMeta');
+    const previousCompetition=competitionSelect?.value||'';
+    const previousSeason=seasonSelect?.value||'';
+    if(competitionSelect){
+      const competitions=[...new Set(byType('campeonatos').map(r=>r.title).filter(Boolean))];
+      competitionSelect.innerHTML='<option value="">Todos os campeonatos</option>'+competitions.map(name=>'<option value="'+rcpvEscape(name)+'">'+rcpvEscape(name)+'</option>').join('');
+      if(competitions.includes(previousCompetition))competitionSelect.value=previousCompetition;
+    }
+    const selectedCompetition=competitionSelect?.value||'';
+    const seasons=[...new Set(byType('partidas').filter(r=>!selectedCompetition||r.data?.competition===selectedCompetition).map(r=>r.data?.season).filter(Boolean))];
+    if(seasonSelect){
+      seasonSelect.innerHTML='<option value="">Todas as temporadas</option>'+seasons.map(name=>'<option value="'+rcpvEscape(name)+'">'+rcpvEscape(name)+'</option>').join('');
+      if(seasons.includes(previousSeason))seasonSelect.value=previousSeason;
+    }
+    const selectedSeason=seasonSelect?.value||'';
+    const matches=byType('partidas').filter(r=>(!selectedCompetition||r.data?.competition===selectedCompetition)&&(!selectedSeason||r.data?.season===selectedSeason));
     const stats={};
     const ensure=name=>stats[name]||(stats[name]={team:name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
-    // Inclui todas as equipes cadastradas, mesmo antes da primeira partida.
-    byType('equipes').forEach(r=>{const name=r.data?.name||r.title;if(name)ensure(name);});
-    byType('partidas').filter(r=>String(r.data?.status||'').trim().toLowerCase()==='finalizada').forEach(r=>{
+    const relevantTeams=new Set(matches.flatMap(r=>[r.data?.home,r.data?.away]).filter(Boolean));
+    if(!selectedCompetition&&!selectedSeason)byType('equipes').forEach(r=>{const name=r.data?.name||r.title;if(name)ensure(name);});
+    else relevantTeams.forEach(ensure);
+    matches.filter(r=>String(r.data?.status||'').trim().toLowerCase()==='finalizada').forEach(r=>{
       const d=r.data||{},hs=Number(d.home_score),as=Number(d.away_score);
       if(!d.home||!d.away||d.home_score===''||d.away_score===''||!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0)return;
       const home=ensure(d.home),away=ensure(d.away);
@@ -1358,9 +1378,12 @@ async function renderizarDadosPublicosRcpv(){
       else{home.e++;away.e++;home.pts++;away.pts++;}
     });
     const ranking=Object.values(stats).sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp||a.team.localeCompare(b.team,'pt-BR'));
+    if(title)title.textContent=selectedCompetition||'CLASSIFICAÇÃO GERAL';
+    if(meta)meta.textContent=[selectedSeason,ranking.length+' equipes'].filter(Boolean).join(' • ')||'TODAS AS COMPETIÇÕES';
     tbody.innerHTML='';
-    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Cadastre as equipes e os resultados para gerar a classificação automaticamente.';tr.appendChild(td);tbody.appendChild(tr);}
+    if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não há equipes ou partidas nesta seleção. Cadastre os confrontos e registre os resultados.';tr.appendChild(td);tbody.appendChild(tr);}
     else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
+    [competitionSelect,seasonSelect].forEach(select=>{if(select&&!select.dataset.bound){select.dataset.bound='true';select.addEventListener('change',()=>renderizarDadosPublicosRcpv());}});
   }
   const hall=document.querySelector('#hall .hall-custom-content');
   const awards=byType('premiacoes');
