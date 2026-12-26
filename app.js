@@ -1695,6 +1695,7 @@ mostrarImagem();
       if(error){status.textContent='Não foi possível publicar: '+error.message;save.disabled=false;return;}
       status.textContent='Tabela publicada! '+payload.length+' partidas foram cadastradas.';
       generated=[];preview.innerHTML='';save.disabled=true;
+      panel.remove();
       await recarregarRegistrosRcpv();
       montarGeradorCompeticoesRCPV7();
     });
