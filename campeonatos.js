@@ -3,7 +3,21 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const db = createClient("https://nkbgplqtcykfzdywhool.supabase.co","sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0");
 const root = document.getElementById("rcpvTournamentApp");
 if (root) {
-  const state = { records: [], role: null, tab: "overview", competition: "", busy: false };
+  const tabAliases = { visao_geral:"overview", classificacao:"table", jogos:"matches", mata_mata:"knockout", estatisticas:"stats", equipes:"teams", regulamento:"rules", admin:"overview" };
+  const tabSlugs = { overview:"visao_geral", table:"classificacao", matches:"jogos", knockout:"mata_mata", stats:"estatisticas", teams:"equipes", rules:"regulamento" };
+  const initialHash = window.location.hash.replace(/^#/, "");
+  const state = { records: [], role: null, tab: tabAliases[initialHash] || "overview", competition: "", busy: false };
+  function setTab(key, syncUrl = true) {
+    state.tab = key;
+    const slug = tabSlugs[key] || "visao_geral";
+    if (syncUrl && window.location.hash !== "#" + slug) history.replaceState(null, "", window.location.pathname + window.location.search + "#" + slug);
+    render();
+    if (initialHash === "admin" && key === "overview") setTimeout(() => root.querySelector("#cupCreateCompetition")?.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
+  }
+  window.addEventListener("hashchange", () => {
+    const slug = window.location.hash.replace(/^#/, "");
+    if (tabAliases[slug]) setTab(tabAliases[slug], false);
+  });
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const rows = type => state.records.filter(r => r.record_type === type);
   const comp = id => rows("campeonatos").find(r => r.id === id);
@@ -50,7 +64,7 @@ if (root) {
   }
   function shell(content) {
     root.innerHTML='<div class="cup-shell"><div class="cup-hero"><div><p class="cup-eyebrow">RCPV 7 RISING • CENTRAL DE COMPETIÇÕES</p><h2>GESTÃO DE <span>CAMPEONATOS.</span></h2><p>Competições, equipes, confrontos, classificação e estatísticas em um só lugar.</p></div><div class="cup-live"><i></i> DADOS ONLINE</div></div><div class="cup-toolbar">'+selectCompetition()+'<div class="cup-tabs">'+nav("overview","Visão geral")+nav("table","Classificação")+nav("matches","Jogos e súmulas")+nav("teams","Equipes")+nav("knockout","Mata-mata")+nav("stats","Estatísticas")+nav("rules","Regulamento")+'</div></div><div id="cupContent">'+content+'</div><p class="cup-status" id="rcpvCupStatus" role="status"></p></div>';
-    root.querySelectorAll("[data-cup-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.cupTab;render();}));
+    root.querySelectorAll("[data-cup-tab]").forEach(b=>b.addEventListener("click",()=>{setTab(b.dataset.cupTab);}));
     root.querySelector("#cupCompetition")?.addEventListener("change",e=>{state.competition=e.target.value;render();});
   }
   function noComp() {
