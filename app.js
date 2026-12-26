@@ -1382,7 +1382,7 @@ async function renderizarDadosPublicosRcpv(){
     if(meta)meta.textContent=[selectedSeason,ranking.length+' equipes'].filter(Boolean).join(' • ')||'TODAS AS COMPETIÇÕES';
     tbody.innerHTML='';
     if(!ranking.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não há equipes ou partidas nesta seleção. Cadastre os confrontos e registre os resultados.';tr.appendChild(td);tbody.appendChild(tr);}
-    else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
+    else ranking.forEach((s,i)=>{const tr=document.createElement('tr');[i+1,s.team,s.pts,s.j,s.v,s.e,s.d,s.gp,s.gc,s.gp-s.gc].forEach(value=>{const td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
     [competitionSelect,seasonSelect].forEach(select=>{if(select&&!select.dataset.bound){select.dataset.bound='true';select.addEventListener('change',()=>renderizarDadosPublicosRcpv());}});
   }
   const hall=document.querySelector('#hall .hall-custom-content');
@@ -1723,5 +1723,87 @@ mostrarImagem();
       await recarregarRegistrosRcpv();
       montarGeradorCompeticoesRCPV7();
     });
+  }
+})();
+
+
+// RCPV7 — CENTRAL DE PARTIDAS E RESULTADOS
+(function instalarCentralResultadosRCPV7(){
+  const iniciarBase=iniciarGestaoCampeonato;
+  iniciarGestaoCampeonato=async function(){
+    await iniciarBase();
+    await montarCentralResultadosRCPV7();
+  };
+  async function montarCentralResultadosRCPV7(){
+    const area=document.getElementById('adminDataArea');
+    if(!area||area.querySelector('#rcpvResultsManager'))return;
+    try{await buscarRegistrosRcpv();}catch(error){return;}
+    const panel=document.createElement('section');
+    panel.id='rcpvResultsManager';
+    panel.className='rcpv-results-manager';
+    panel.innerHTML=`
+      <div class="rcpv-results-heading"><div><span>CONTROLE DA COMPETIÇÃO</span><h3>PARTIDAS E RESULTADOS</h3><p>Atualize placares e publique os resultados oficiais.</p></div><b>RCPV7</b></div>
+      <div class="rcpv-results-filters">
+        <label>Campeonato<select id="rcpvResultCompetition"><option value="">Todos os campeonatos</option></select></label>
+        <label>Temporada<select id="rcpvResultSeason"><option value="">Todas as temporadas</option></select></label>
+        <label>Situação<select id="rcpvResultStatus"><option value="">Todas</option><option value="agendada">Agendadas</option><option value="finalizada">Finalizadas</option></select></label>
+      </div>
+      <p class="rcpv-results-status" id="rcpvResultsStatus" role="status">Carregando partidas...</p>
+      <div id="rcpvResultsList" class="rcpv-results-list"></div>`;
+    const fixture=area.querySelector('#rcpvFixtureGenerator');
+    if(fixture)fixture.after(panel);else area.appendChild(panel);
+    const competition=panel.querySelector('#rcpvResultCompetition');
+    const season=panel.querySelector('#rcpvResultSeason');
+    const statusFilter=panel.querySelector('#rcpvResultStatus');
+    const list=panel.querySelector('#rcpvResultsList');
+    const status=panel.querySelector('#rcpvResultsStatus');
+    const escape=rcpvEscape;
+    const populate=()=>{
+      const oldC=competition.value,oldS=season.value;
+      const all=rcpvRecords.filter(r=>r.record_type==='partidas');
+      const comps=[...new Set(all.map(r=>r.data?.competition).filter(Boolean))];
+      competition.innerHTML='<option value="">Todos os campeonatos</option>'+comps.map(x=>'<option value="'+escape(x)+'">'+escape(x)+'</option>').join('');
+      if(comps.includes(oldC))competition.value=oldC;
+      const seasons=[...new Set(all.filter(r=>!competition.value||r.data?.competition===competition.value).map(r=>r.data?.season).filter(Boolean))];
+      season.innerHTML='<option value="">Todas as temporadas</option>'+seasons.map(x=>'<option value="'+escape(x)+'">'+escape(x)+'</option>').join('');
+      if(seasons.includes(oldS))season.value=oldS;
+    };
+    const render=()=>{
+      const matches=rcpvRecords.filter(r=>r.record_type==='partidas')
+        .filter(r=>!competition.value||r.data?.competition===competition.value)
+        .filter(r=>!season.value||r.data?.season===season.value)
+        .filter(r=>!statusFilter.value||String(r.data?.status||'agendada').toLowerCase()===statusFilter.value)
+        .sort((x,y)=>String(x.data?.date||'').localeCompare(String(y.data?.date||''))||String(x.data?.round||'').localeCompare(String(y.data?.round||'')));
+      status.textContent=matches.length+' partida(s) nesta seleção.';
+      if(!matches.length){list.innerHTML='<p class="admin-sub">Nenhuma partida encontrada. Gere a tabela ou ajuste os filtros.</p>';return;}
+      list.innerHTML=matches.map(r=>{
+        const d=r.data||{},finished=String(d.status||'').toLowerCase()==='finalizada';
+        return '<article class="rcpv-result-card" data-match-id="'+escape(r.id)+'">'+
+          '<div class="rcpv-result-card-head"><div><small>'+escape([d.competition,d.season,d.round].filter(Boolean).join(' • ')||'PARTIDA')+'</small><b>'+escape(d.home||'Mandante')+' <i>×</i> '+escape(d.away||'Visitante')+'</b></div><span class="'+(finished?'is-finished':'is-scheduled')+'">'+(finished?'FINALIZADA':'AGENDADA')+'</span></div>'+
+          '<div class="rcpv-result-edit"><label>Data<input data-match-date type="date" value="'+escape(String(d.date||'').slice(0,10))+'"></label><label>'+escape(d.home||'Mandante')+'<input data-home-score type="number" min="0" step="1" inputmode="numeric" value="'+(d.home_score??'')+'"></label><label>'+escape(d.away||'Visitante')+'<input data-away-score type="number" min="0" step="1" inputmode="numeric" value="'+(d.away_score??'')+'"></label></div>'+
+          '<div class="rcpv-result-actions"><button type="button" data-save-result>Finalizar e publicar</button><button type="button" data-reopen-result class="secondary">'+(finished?'Reabrir partida':'Salvar como agendada')+'</button></div></article>';
+      }).join('');
+      list.querySelectorAll('[data-save-result]').forEach(button=>button.addEventListener('click',async()=>{
+        const card=button.closest('[data-match-id]'),record=rcpvRecords.find(r=>r.id===card.dataset.matchId);
+        const hs=card.querySelector('[data-home-score]').value,as=card.querySelector('[data-away-score]').value;
+        if(hs===''||as===''||!Number.isInteger(Number(hs))||!Number.isInteger(Number(as))||Number(hs)<0||Number(as)<0){status.textContent='Informe os dois placares usando números inteiros iguais ou maiores que zero.';return;}
+        await updateMatch(record,{home_score:String(Number(hs)),away_score:String(Number(as)),date:card.querySelector('[data-match-date]').value,status:'finalizada'});
+      }));
+      list.querySelectorAll('[data-reopen-result]').forEach(button=>button.addEventListener('click',async()=>{
+        const card=button.closest('[data-match-id]'),record=rcpvRecords.find(r=>r.id===card.dataset.matchId);
+        await updateMatch(record,{date:card.querySelector('[data-match-date]').value,status:'agendada'});
+      }));
+    };
+    const updateMatch=async(record,patch)=>{
+      if(!record)return;
+      status.textContent='Salvando alteração...';
+      const data={...(record.data||{}),...patch};
+      const {error}=await supabase.from('site_records').update({data,updated_at:new Date().toISOString()}).eq('id',record.id);
+      if(error){status.textContent='Não foi possível salvar: '+error.message;return;}
+      try{await buscarRegistrosRcpv();populate();render();await renderizarDadosPublicosRcpv();status.textContent='Partida atualizada. Classificação e resultados públicos recalculados.';}
+      catch(err){status.textContent='Partida salva, mas houve falha ao atualizar a tela: '+err.message;}
+    };
+    [competition,season,statusFilter].forEach(select=>select.addEventListener('change',()=>{if(select===competition)populate();render();}));
+    populate();render();
   }
 })();
