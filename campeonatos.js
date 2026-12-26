@@ -1,0 +1,121 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const db = createClient("https://nkbgplqtcykfzdywhool.supabase.co","sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0");
+const root = document.getElementById("rcpvTournamentApp");
+if (root) {
+  const state = { records: [], role: null, tab: "overview", competition: "", busy: false };
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const rows = type => state.records.filter(r => r.record_type === type);
+  const comp = id => rows("campeonatos").find(r => r.id === id);
+  const teams = id => rows("equipes").filter(r => r.data?.competition_id === id);
+  const matches = id => rows("partidas").filter(r => r.data?.competition_id === id).sort((a,b)=>(a.data?.round||0)-(b.data?.round||0));
+  const isAdmin = () => ["owner","admin","moderator","moderador"].includes(state.role);
+  const activeComp = () => comp(state.competition) || rows("campeonatos")[0];
+  const status = msg => { const n=document.getElementById("rcpvCupStatus"); if(n)n.textContent=msg; };
+  async function load() {
+    status("Sincronizando campeonatos...");
+    const [records, role] = await Promise.all([
+      db.from("site_records").select("*").in("record_type",["campeonatos","equipes","partidas","noticias"]).order("sort_order").order("created_at"),
+      db.rpc("current_admin_role")
+    ]);
+    if(records.error){status("Não foi possível carregar: "+records.error.message);return;}
+    state.records=records.data||[];
+    state.role=role.error?null:role.data;
+    if(!state.competition || !comp(state.competition)) state.competition=rows("campeonatos")[0]?.id||"";
+    render();
+    status("Dados atualizados • sincronização online ativa");
+  }
+  async function insert(type,title,data) {
+    const {error}=await db.from("site_records").insert({record_type:type,title,data,sort_order:Date.now()});
+    if(error) throw error;
+    await load();
+  }
+  async function update(record,patch,title) {
+    const {error}=await db.from("site_records").update({title:title||record.title,data:{...(record.data||{}),...patch},updated_at:new Date().toISOString()}).eq("id",record.id);
+    if(error) throw error;
+    await load();
+  }
+  async function remove(record) {
+    if(!confirm("Excluir este registro permanentemente?")) return;
+    const {error}=await db.from("site_records").delete().eq("id",record.id);
+    if(error) status("Erro ao excluir: "+error.message); else await load();
+  }
+  const nav = (key,label) => '<button type="button" class="cup-tab '+(state.tab===key?'active':'')+'" data-cup-tab="'+key+'">'+label+'</button>';
+  function selectCompetition() {
+    return '<label class="cup-field">Competição<select id="cupCompetition">'+rows("campeonatos").map(c=>'<option value="'+c.id+'" '+(state.competition===c.id?'selected':'')+'>'+esc(c.title)+'</option>').join("")+'</select></label>';
+  }
+  function shell(content) {
+    root.innerHTML='<div class="cup-shell"><div class="cup-hero"><div><p class="cup-eyebrow">RCPV 7 RISING • CENTRAL DE COMPETIÇÕES</p><h2>GESTÃO DE <span>CAMPEONATOS.</span></h2><p>Competições, equipes, confrontos, classificação e estatísticas em um só lugar.</p></div><div class="cup-live"><i></i> DADOS ONLINE</div></div><div class="cup-toolbar">'+selectCompetition()+'<div class="cup-tabs">'+nav("overview","Visão geral")+nav("table","Classificação")+nav("matches","Jogos e súmulas")+nav("teams","Equipes")+nav("knockout","Mata-mata")+nav("stats","Estatísticas")+nav("rules","Regulamento")+'</div></div><div id="cupContent">'+content+'</div><p class="cup-status" id="rcpvCupStatus" role="status"></p></div>';
+    root.querySelectorAll("[data-cup-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.cupTab;render();}));
+    root.querySelector("#cupCompetition")?.addEventListener("change",e=>{state.competition=e.target.value;render();});
+  }
+  function noComp() {
+    return '<div class="cup-empty"><b>NENHUMA COMPETIÇÃO CADASTRADA</b><p>O organizador pode criar a primeira competição pelo painel abaixo.</p></div>';
+  }
+  function adminCreate() {
+    if(!isAdmin()) return "";
+    return '<form class="cup-admin-form" id="cupCreateCompetition"><div><p class="cup-eyebrow">ÁREA DO ORGANIZADOR</p><h3>Criar competição</h3></div><label class="cup-field">Nome<input name="title" required placeholder="Ex.: Brasileirão Série A"></label><label class="cup-field">Temporada<input name="season" placeholder="2027"></label><label class="cup-field">Formato<select name="format"><option>Liga (pontos corridos)</option><option>Grupos + mata-mata</option><option>Mata-mata ida e volta</option><option>Mata-mata jogo único</option><option>Turno único</option></select></label><label class="cup-field">Premiação<input name="prize" placeholder="Opcional"></label><label class="cup-field cup-wide">Descrição<textarea name="description" rows="2" placeholder="Informações da competição"></textarea></label><button class="cup-primary" type="submit">Criar campeonato ↗</button></form>';
+  }
+  function overview() {
+    const c=activeComp(); if(!c)return noComp()+adminCreate();
+    const t=teams(c.id), m=matches(c.id), done=m.filter(x=>x.data?.status==="finalizada"), upcoming=m.filter(x=>x.data?.status!=="finalizada");
+    return '<div class="cup-stats"><article><small>EQUIPES</small><b>'+t.filter(x=>x.data?.approved!==false).length+'</b></article><article><small>PARTIDAS</small><b>'+m.length+'</b></article><article><small>FINALIZADAS</small><b>'+done.length+'</b></article><article><small>AGENDADAS</small><b>'+upcoming.length+'</b></article></div><div class="cup-overview-grid"><article class="cup-panel cup-feature"><p class="cup-eyebrow">'+esc(c.data?.season||"TEMPORADA RCPV7")+'</p><h3>'+esc(c.title)+'</h3><p>'+esc(c.data?.description||"A disputa oficial da RCPV 7 Rising.")+'</p><div class="cup-meta"><span>'+esc(c.data?.format||"Formato a definir")+'</span><span>Premiação: '+esc(c.data?.prize||"A definir")+'</span><span>Status: '+esc(c.data?.status||"Em andamento")+'</span></div></article><article class="cup-panel"><p class="cup-eyebrow">PRÓXIMOS CONFRONTOS</p>'+(upcoming.slice(0,4).map(matchCard).join("")||'<p class="cup-muted">Nenhum jogo agendado.</p>')+'</article></div>'+adminCreate();
+  }
+  function matchCard(m) {
+    const d=m.data||{}, home=state.records.find(x=>x.id===d.home_team_id), away=state.records.find(x=>x.id===d.away_team_id);
+    const hs=d.home_score,as=d.away_score,final=d.status==="finalizada";
+    return '<div class="cup-match"><small>RODADA '+esc(d.round||1)+' • GRUPO '+esc(d.group_name||"A")+'</small><b>'+esc(home?.title||"Equipe")+' <em>'+(final?(hs+" × "+as):"VS")+'</em> '+esc(away?.title||"Equipe")+'</b><span>'+esc(d.status||"Agendada")+(d.wo?" • W.O.":"")+'</span></div>';
+  }
+  function tableData() {
+    const c=activeComp();if(!c)return noComp();
+    const t=teams(c.id).filter(x=>x.data?.approved!==false), ms=matches(c.id).filter(x=>x.data?.status==="finalizada");
+    const stats=t.map(team=>{const s={team,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0};ms.forEach(m=>{const x=m.data||{};if(x.home_team_id!==team.id&&x.away_team_id!==team.id)return;const home=x.home_team_id===team.id, gf=Number(home?x.home_score:x.away_score)||0,ga=Number(home?x.away_score:x.home_score)||0;s.j++;s.gp+=gf;s.gc+=ga;if(gf>ga){s.v++;s.pts+=3}else if(gf===ga){s.e++;s.pts++}else s.d++;});s.sg=s.gp-s.gc;return s;}).sort((a,b)=>b.pts-a.pts||b.sg-a.sg||b.gp-a.gp);
+    return '<div class="cup-panel"><div class="cup-panel-head"><div><p class="cup-eyebrow">DESEMPENHO OFICIAL</p><h3>Classificação</h3></div><span>'+stats.length+' equipes</span></div><div class="cup-table-wrap"><table class="cup-table"><thead><tr><th>#</th><th>Equipe</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead><tbody>'+(stats.map((s,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(s.team.title)+'</b><small>'+esc(s.team.data?.manager||"")+'</small></td><td><strong>'+s.pts+'</strong></td><td>'+s.j+'</td><td>'+s.v+'</td><td>'+s.e+'</td><td>'+s.d+'</td><td>'+s.gp+'</td><td>'+s.gc+'</td><td>'+s.sg+'</td></tr>').join("")||'<tr><td colspan="10">Cadastre equipes e resultados para gerar a tabela.</td></tr>')+'</tbody></table></div></div>';
+  }
+  function matchesView() {
+    const c=activeComp();if(!c)return noComp();
+    const list=matches(c.id), opts=teams(c.id).map(t=>'<option value="'+t.id+'">'+esc(t.title)+'</option>').join("");
+    return (isAdmin()?'<form class="cup-admin-form" id="cupCreateMatch"><div><p class="cup-eyebrow">ORGANIZAÇÃO</p><h3>Adicionar confronto</h3></div><label class="cup-field">Rodada<input name="round" type="number" min="1" value="1" required></label><label class="cup-field">Grupo<input name="group_name" value="A"></label><label class="cup-field">Mandante<select name="home_team_id" required>'+opts+'</select></label><label class="cup-field">Visitante<select name="away_team_id" required>'+opts+'</select></label><button class="cup-primary" type="submit">Criar partida</button></form>':'')+'<div class="cup-match-list">'+(list.map(m=>{const d=m.data||{}, home=state.records.find(x=>x.id===d.home_team_id),away=state.records.find(x=>x.id===d.away_team_id);return '<article class="cup-panel cup-match-row" data-match="'+m.id+'"><div><small>RODADA '+esc(d.round||1)+' • '+esc(d.group_name||"A")+'</small><h3>'+esc(home?.title||"Equipe")+' <em>'+(d.status==="finalizada"?(d.home_score+" × "+d.away_score):"VS")+'</em> '+esc(away?.title||"Equipe")+'</h3><p>'+esc(d.notes||d.status||"Agendada")+'</p></div>'+(isAdmin()?'<div class="cup-score-editor"><label>Casa<input data-home type="number" min="0" value="'+(d.home_score??"")+'"></label><label>Fora<input data-away type="number" min="0" value="'+(d.away_score??"")+'"></label><label class="cup-check"><input data-wo type="checkbox" '+(d.wo?"checked":"")+'> W.O.</label><button type="button" data-save-match>Salvar placar</button><button type="button" class="cup-danger" data-delete-match>Excluir</button></div>':'')+'</article>';}).join("")||'<div class="cup-empty">Nenhum confronto cadastrado.</div>')+'</div>';
+  }
+  function teamsView() {
+    const c=activeComp();if(!c)return noComp();
+    const list=teams(c.id);
+    return '<div class="cup-panel"><div class="cup-panel-head"><div><p class="cup-eyebrow">INSCRIÇÕES E PARTICIPANTES</p><h3>Equipes inscritas</h3></div><span>'+list.length+' inscrições</span></div><div class="cup-team-grid">'+(list.map(t=>'<article class="cup-team"><span>'+(t.data?.badge||"⚽")+'</span><div><b>'+esc(t.title)+'</b><small>'+esc(t.data?.manager||"Treinador não informado")+' • '+esc(t.data?.base_team||"")+'</small><small class="'+(t.data?.approved===false?"pending":"approved")+'">'+(t.data?.approved===false?"Aguardando aprovação":"Inscrição aprovada")+'</small></div>'+(isAdmin()?'<div class="cup-team-actions">'+(t.data?.approved===false?'<button data-approve="'+t.id+'">Aprovar</button>':"")+'<button class="cup-danger" data-delete-team="'+t.id+'">Excluir</button></div>':'')+'</article>').join("")||'<p class="cup-muted">Nenhuma equipe cadastrada.</p>')+'</div></div><form class="cup-admin-form" id="cupRegisterTeam"><div><p class="cup-eyebrow">PARTICIPE DA DISPUTA</p><h3>Inscrever equipe</h3></div><label class="cup-field">Nome da equipe<input name="title" required maxlength="60"></label><label class="cup-field">Treinador<input name="manager" required></label><label class="cup-field">ID Konami<input name="konami_id" required></label><label class="cup-field">Clube base<input name="base_team"></label><button class="cup-primary" type="submit">Enviar inscrição</button><small>A inscrição ficará pendente até a aprovação da organização.</small></form>';
+  }
+  function knockoutView() {
+    const c=activeComp();if(!c)return noComp();
+    const list=matches(c.id).filter(m=>m.data?.phase==="mata-mata");
+    return '<div class="cup-panel"><p class="cup-eyebrow">FASE ELIMINATÓRIA</p><h3>Chaveamento</h3><div class="cup-match-list">'+(list.map(matchCard).join("")||'<p class="cup-muted">Os confrontos eliminatórios serão exibidos aqui quando forem cadastrados com a fase “mata-mata”.</p>')+'</div></div>';
+  }
+  function statsView() {
+    const c=activeComp();if(!c)return noComp();
+    const goals={};matches(c.id).forEach(m=>(m.data?.events||[]).forEach(e=>{if(e.type==="goal"){const k=e.player||"Desconhecido";goals[k]=(goals[k]||0)+1;}}));
+    const list=Object.entries(goals).sort((a,b)=>b[1]-a[1]);
+    return '<div class="cup-panel"><p class="cup-eyebrow">NÚMEROS DA TEMPORADA</p><h3>Artilharia</h3><div class="cup-scorers">'+(list.map((x,i)=>'<div><b>'+(i+1)+'</b><span>'+esc(x[0])+'</span><strong>'+x[1]+' gols</strong></div>').join("")||'<p class="cup-muted">Os gols serão contabilizados quando eventos forem registrados nas súmulas.</p>')+'</div><p class="cup-muted">Os eventos individuais podem ser incluídos na súmula pelo organizador em uma próxima etapa de atualização do registro da partida.</p></div>';
+  }
+  function rulesView() {
+    const c=activeComp();if(!c)return noComp();
+    return '<div class="cup-panel"><p class="cup-eyebrow">REGRAS DA COMPETIÇÃO</p><h3>Regulamento</h3><p>'+esc(c.data?.rules||"O regulamento será publicado pela organização da RCPV 7 Rising.")+'</p></div>';
+  }
+  function render() {
+    const c=activeComp();let content="";
+    if(state.tab==="overview")content=overview();
+    if(state.tab==="table")content=tableData();
+    if(state.tab==="matches")content=matchesView();
+    if(state.tab==="teams")content=teamsView();
+    if(state.tab==="knockout")content=knockoutView();
+    if(state.tab==="stats")content=statsView();
+    if(state.tab==="rules")content=rulesView();
+    shell(content);
+    root.querySelector("#cupCreateCompetition")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await insert("campeonatos",f.get("title"),{season:f.get("season"),format:f.get("format"),prize:f.get("prize"),description:f.get("description"),status:"Em andamento"});state.tab="overview";}catch(err){status("Erro ao criar: "+err.message);}});
+    root.querySelector("#cupRegisterTeam")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await insert("equipes",f.get("title"),{competition_id:state.competition,manager:f.get("manager"),konami_id:f.get("konami_id"),base_team:f.get("base_team"),approved:false,badge:"⚽"});status("Inscrição enviada. Aguarde a aprovação.");}catch(err){status("Não foi possível inscrever: "+err.message);}});
+    root.querySelector("#cupCreateMatch")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(f.get("home_team_id")===f.get("away_team_id")){status("Escolha equipes diferentes.");return;}try{await insert("partidas", "Confronto da rodada "+f.get("round"),{competition_id:state.competition,round:Number(f.get("round")),group_name:f.get("group_name"),home_team_id:f.get("home_team_id"),away_team_id:f.get("away_team_id"),status:"agendada",phase:"liga",events:[]});state.tab="matches";}catch(err){status("Erro ao criar partida: "+err.message);}});
+    root.querySelectorAll("[data-save-match]").forEach(b=>b.addEventListener("click",async()=>{const card=b.closest("[data-match]"),r=state.records.find(x=>x.id===card.dataset.match),hs=card.querySelector("[data-home]").value,as=card.querySelector("[data-away]").value;if(hs===""||as===""||Number(hs)<0||Number(as)<0){status("Informe os dois placares.");return;}try{await update(r,{home_score:Number(hs),away_score:Number(as),wo:card.querySelector("[data-wo]").checked,status:"finalizada"});state.tab="matches";}catch(err){status("Erro ao salvar placar: "+err.message);}}));
+    root.querySelectorAll("[data-delete-match]").forEach(b=>b.addEventListener("click",()=>remove(state.records.find(x=>x.id===b.closest("[data-match]").dataset.match))));
+    root.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",async()=>{const r=state.records.find(x=>x.id===b.dataset.approve);try{await update(r,{approved:true});state.tab="teams";}catch(err){status("Erro: "+err.message);}}));
+    root.querySelectorAll("[data-delete-team]").forEach(b=>b.addEventListener("click",()=>remove(state.records.find(x=>x.id===b.dataset.deleteTeam))));
+  }
+  if(isAdmin()) root.classList.add("cup-admin");
+  load().catch(e=>status("Falha ao iniciar o módulo: "+e.message));
+  db.channel("rcpv7-campeonatos-live").on("postgres_changes",{event:"*",schema:"public",table:"site_records"},payload=>{if(["campeonatos","equipes","partidas"].includes(payload.new?.record_type)||["campeonatos","equipes","partidas"].includes(payload.old?.record_type))load();}).subscribe();
+}
