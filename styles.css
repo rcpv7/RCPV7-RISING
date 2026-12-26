@@ -1507,3 +1507,30 @@ body:has(.inline-tab-editor){overflow:hidden}
 .inline-tab-editor.inline-editor-compact .inline-editor-actions{gap:5px!important;padding:7px!important}
 .inline-tab-editor.inline-editor-compact [data-inline-status]{font-size:10px!important;line-height:1.25!important}
 .inline-tab-editor.inline-editor-compact.inline-editor-moving .inline-editor-topbar{outline:1px dashed rgba(126,218,149,.85)!important;cursor:grabbing!important}
+
+
+/* RCPV7 — gerador de confrontos: identidade esportiva e responsividade */
+.rcpv-fixture-generator{margin:18px 0 22px;padding:clamp(14px,2.5vw,22px);border:1px solid rgba(116,194,132,.34);border-radius:14px;background:radial-gradient(ellipse at 100% 0,rgba(40,145,75,.13),transparent 48%),linear-gradient(145deg,#101b13,#0a110c);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.rcpv-fixture-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.rcpv-fixture-heading>div>span{font-size:9px;font-weight:900;letter-spacing:.18em;color:#91d5a0}
+.rcpv-fixture-heading h3{margin:5px 0;font-size:clamp(21px,4vw,29px);font-family:var(--display,'Barlow Condensed',sans-serif);letter-spacing:.03em}
+.rcpv-fixture-heading p{margin:0;color:#aebcaf;font-size:11px;line-height:1.6}
+.rcpv-fixture-heading>b{padding:8px 10px;border:1px solid rgba(221,67,74,.6);border-radius:7px;color:#fff;background:linear-gradient(120deg,#9e2731,#176d3b);font-size:10px;letter-spacing:.1em}
+.rcpv-fixture-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rcpv-fixture-fields label,.rcpv-fixture-team-label{display:block;color:#d5e1d6;font-size:10px;font-weight:800;letter-spacing:.04em}
+.rcpv-fixture-fields input,.rcpv-fixture-fields select,.rcpv-fixture-generator>select{display:block;width:100%;min-width:0;margin-top:7px;padding:11px;border:1px solid #3b5941;border-radius:7px;background:#080e0a;color:#fff;font:inherit}
+.rcpv-fixture-generator #rcpvFixtureTeams{min-height:150px;margin:9px 0 14px}
+.rcpv-fixture-team-label small{display:block;margin-top:5px;color:#9cac9f;font-size:9px;font-weight:500;letter-spacing:0;line-height:1.5}
+.rcpv-fixture-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rcpv-fixture-actions button{min-height:43px;padding:10px;border:1px solid #55775a;border-radius:7px;background:#243c2a;color:#fff;font-size:10px;font-weight:900}
+.rcpv-fixture-actions button:first-child{background:linear-gradient(110deg,#9d2933,#1e7541);border-color:#8b9f73}
+.rcpv-fixture-actions button:disabled{opacity:.42;cursor:not-allowed}
+.rcpv-fixture-status{min-height:18px;margin:12px 0;color:#d9c47b;font-size:10px;line-height:1.6}
+.rcpv-fixture-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rcpv-fixture-preview-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;padding:10px 0;color:#a7d8ad;font-size:10px}
+.rcpv-fixture-preview-head span{color:#d9c47b}
+.rcpv-fixture-row{min-width:0;padding:9px;border:1px solid rgba(123,164,128,.18);border-radius:7px;background:rgba(255,255,255,.025)}
+.rcpv-fixture-row small,.rcpv-fixture-row span{display:block;color:#9bad9e;font-size:8px;line-height:1.5}
+.rcpv-fixture-row strong{display:block;margin:5px 0;color:#f3f6f2;font-size:10px;overflow-wrap:anywhere}
+.rcpv-fixture-row strong i{color:#8bd49b;font-style:normal;padding:0 3px}
+@media(max-width:560px){.rcpv-fixture-fields,.rcpv-fixture-actions,.rcpv-fixture-preview{grid-template-columns:1fr}.rcpv-fixture-preview-head{grid-column:1}.rcpv-fixture-generator{padding:13px}.rcpv-fixture-actions button{min-height:46px}}
