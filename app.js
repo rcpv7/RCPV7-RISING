@@ -161,7 +161,13 @@ document.getElementById('accountSignOut')?.addEventListener('click', async () =>
   location.reload();
 });
 function abrirPaginaAtual() {
-  const page = location.hash.replace('#','') || 'inicio';
+  const hash = location.hash.replace(/^#/, '');
+  const tournamentRoutes = new Set([
+    'camp_visao_geral','camp_classificacao','camp_jogos','camp_mata_mata',
+    'camp_estatisticas','camp_equipes','camp_regulamento','camp_admin',
+    'classificacao','mata_mata','estatisticas','equipes','regulamento','admin'
+  ]);
+  const page = tournamentRoutes.has(hash) ? 'campeonatos' : (hash || 'inicio');
   navegarParaPagina(page, false);
 }
 window.addEventListener('hashchange', abrirPaginaAtual);
