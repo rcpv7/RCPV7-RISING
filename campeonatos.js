@@ -182,7 +182,7 @@ if (root) {
       });
       const payload=all.map(x=>({record_type:"partidas",title:"Confronto da rodada "+x.round+" • Grupo "+x.group_name,data:{competition_id:state.competition,round:x.round,group_name:x.group_name,home_team_id:x.home_team_id,away_team_id:x.away_team_id,status:"agendada",phase:groupMode?"grupos":"liga",events:[]},sort_order:Math.floor(Date.now()/1000)+x.round}));
       if(button){button.disabled=true;button.textContent="Gerando calendário...";}status("Gerando "+payload.length+" partidas. Aguarde a confirmação do banco de dados.");
-      try{const {error}=await db.from("site_records").insert(payload);if(error)throw error;state.tab="matches";await load();status("Calendário criado: "+payload.length+" partidas em "+(legs===2?rounds*2:rounds)+" rodadas.");}
+      try{const {error}=await db.from("site_records").insert(payload);if(error)throw error;state.tab="matches";await load();status("Calendário criado: "+payload.length+" partidas distribuídas em "+groupCount+" grupo(s).");}
       catch(err){status("Falha ao gerar calendário: "+(err?.message||String(err)));}
       finally{if(button){button.disabled=false;button.textContent="Gerar calendário completo";}}
     });
@@ -191,7 +191,9 @@ if (root) {
       if(all.some(m=>m.data?.phase==="mata-mata")){status("O chaveamento já existe. Não dupliquei nem alterei as partidas eliminatórias.");return;}
       const groupNames=[...new Set(all.filter(m=>m.data?.phase==="grupos").map(m=>m.data?.group_name||"A"))].sort();
       if(groupNames.length<2){status("São necessários pelo menos dois grupos para gerar o mata-mata.");return;}
-      const finished=all.filter(m=>m.data?.phase==="grupos"&&m.data?.status==="finalizada");
+      const groupMatches=all.filter(m=>m.data?.phase==="grupos");
+      if(!groupMatches.length||groupMatches.some(m=>m.data?.status!=="finalizada")){status("Finalize todos os jogos da fase de grupos antes de gerar o mata-mata.");return;}
+      const finished=groupMatches;
       const groupStats=groupNames.map(group=>{
         const pool=teams(c.id).filter(t=>all.some(m=>m.data?.phase==="grupos"&&m.data?.group_name===group&&(m.data?.home_team_id===t.id||m.data?.away_team_id===t.id)));
         const table=pool.map(team=>{const x={team,pts:0,sg:0,gp:0};finished.filter(m=>m.data?.group_name===group).forEach(m=>{const d=m.data;if(d.home_team_id!==team.id&&d.away_team_id!==team.id)return;const home=d.home_team_id===team.id,gf=Number(home?d.home_score:d.away_score)||0,ga=Number(home?d.away_score:d.home_score)||0;x.gp+=gf;x.sg+=gf-ga;if(gf>ga)x.pts+=3;else if(gf===ga)x.pts++;});return x;}).sort((a,b)=>b.pts-a.pts||b.sg-a.sg||b.gp-a.gp);
