@@ -3,8 +3,18 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const db = createClient("https://nkbgplqtcykfzdywhool.supabase.co","sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0");
 const root = document.getElementById("rcpvTournamentApp");
 if (root) {
-  const tabAliases = { visao_geral:"overview", classificacao:"table", jogos:"matches", mata_mata:"knockout", estatisticas:"stats", equipes:"teams", regulamento:"rules", admin:"overview" };
-  const tabSlugs = { overview:"visao_geral", table:"classificacao", matches:"jogos", knockout:"mata_mata", stats:"estatisticas", teams:"equipes", rules:"regulamento" };
+  const tabAliases = {
+    camp_visao_geral:"overview", camp_classificacao:"table", camp_jogos:"matches",
+    camp_mata_mata:"knockout", camp_estatisticas:"stats", camp_equipes:"teams",
+    camp_regulamento:"rules", camp_admin:"overview",
+    visao_geral:"overview", classificacao:"table", mata_mata:"knockout",
+    estatisticas:"stats", equipes:"teams", regulamento:"rules", admin:"overview"
+  };
+  const tabSlugs = {
+    overview:"camp_visao_geral", table:"camp_classificacao", matches:"camp_jogos",
+    knockout:"camp_mata_mata", stats:"camp_estatisticas", teams:"camp_equipes",
+    rules:"camp_regulamento"
+  };
   const initialHash = window.location.hash.replace(/^#/, "");
   const state = { records: [], role: null, tab: tabAliases[initialHash] || "overview", competition: "", busy: false };
   function setTab(key, syncUrl = true) {
