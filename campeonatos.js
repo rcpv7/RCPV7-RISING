@@ -4,14 +4,14 @@ const db = createClient("https://nkbgplqtcykfzdywhool.supabase.co","sb_publishab
 const root = document.getElementById("rcpvTournamentApp");
 if (root) {
   const tabAliases = {
-    camp_visao_geral:"overview", camp_classificacao:"table", camp_jogos:"matches",
+    camp_visao_geral:"overview", camp_classificacao:"table", camp_jogos:"matches", camp_resultados:"results",
     camp_mata_mata:"knockout", camp_estatisticas:"stats", camp_equipes:"teams",
     camp_regulamento:"rules", camp_admin:"overview",
-    visao_geral:"overview", classificacao:"table", mata_mata:"knockout",
+    visao_geral:"overview", classificacao:"table", resultados:"results", mata_mata:"knockout",
     estatisticas:"stats", equipes:"teams", regulamento:"rules", admin:"overview"
   };
   const tabSlugs = {
-    overview:"camp_visao_geral", table:"camp_classificacao", matches:"camp_jogos",
+    overview:"camp_visao_geral", table:"camp_classificacao", matches:"camp_jogos", results:"camp_resultados",
     knockout:"camp_mata_mata", stats:"camp_estatisticas", teams:"camp_equipes",
     rules:"camp_regulamento"
   };
@@ -73,7 +73,7 @@ if (root) {
     return '<label class="cup-field">Competição<select id="cupCompetition">'+rows("campeonatos").map(c=>'<option value="'+c.id+'" '+(state.competition===c.id?'selected':'')+'>'+esc(c.title)+'</option>').join("")+'</select></label>';
   }
   function shell(content) {
-    root.innerHTML='<div class="cup-shell"><div class="cup-hero"><div><p class="cup-eyebrow">RCPV 7 RISING • CENTRAL DE COMPETIÇÕES</p><h2>GESTÃO DE <span>CAMPEONATOS.</span></h2><p>Competições, equipes, confrontos, classificação e estatísticas em um só lugar.</p></div><div class="cup-live"><i></i> DADOS ONLINE</div></div><div class="cup-toolbar">'+selectCompetition()+'<div class="cup-tabs">'+nav("overview","Visão geral")+nav("table","Classificação")+nav("matches","Jogos e súmulas")+nav("teams","Equipes")+nav("knockout","Mata-mata")+nav("stats","Estatísticas")+nav("rules","Regulamento")+'</div></div><div id="cupContent">'+content+'</div><p class="cup-status" id="rcpvCupStatus" role="status"></p></div>';
+    root.innerHTML='<div class="cup-shell"><div class="cup-hero"><div><p class="cup-eyebrow">RCPV 7 RISING • CENTRAL DE COMPETIÇÕES</p><h2>GESTÃO DE <span>CAMPEONATOS.</span></h2><p>Competições, equipes, confrontos, classificação e estatísticas em um só lugar.</p></div><div class="cup-live"><i></i> DADOS ONLINE</div></div><div class="cup-toolbar">'+selectCompetition()+'<div class="cup-tabs">'+nav("overview","Visão geral")+nav("table","Classificação")+nav("matches","Jogos")+nav("results","Resultados")+nav("teams","Equipes")+nav("knockout","Mata-mata")+nav("stats","Estatísticas")+nav("rules","Regulamento")+'</div></div><div id="cupContent">'+content+'</div><p class="cup-status" id="rcpvCupStatus" role="status"></p></div>';
     root.querySelectorAll("[data-cup-tab]").forEach(b=>b.addEventListener("click",()=>{setTab(b.dataset.cupTab);}));
     root.querySelector("#cupCompetition")?.addEventListener("change",e=>{state.competition=e.target.value;render();});
   }
@@ -104,8 +104,14 @@ if (root) {
     const c=activeComp();if(!c)return noComp();
     const list=matches(c.id), approved=teams(c.id).filter(t=>t.data?.approved!==false), opts=approved.map(t=>'<option value="'+t.id+'">'+esc(t.title)+'</option>').join("");
     const generator=isAdmin()?'<form class="cup-admin-form" id="cupGenerateFixtures"><div><p class="cup-eyebrow">TABELA AUTOMÁTICA</p><h3>Gerar jogos de pontos corridos</h3><small>Equipes aprovadas: '+approved.length+' • Jogos já cadastrados: '+list.filter(m=>m.data?.phase!=="mata-mata").length+'</small><p id="cupFixtureFeedback" class="cup-muted" aria-live="polite"></p></div><label class="cup-field">Turnos<select name="legs"><option value="1">Turno único</option><option value="2">Turno e returno</option></select></label><label class="cup-field">Nome do grupo<input name="group_name" value="A" maxlength="20"></label><button class="cup-primary" type="submit">Gerar calendário completo</button></form>':'';
-    const creator=isAdmin()?'<form class="cup-admin-form" id="cupCreateMatch"><div><p class="cup-eyebrow">ORGANIZAÇÃO</p><h3>Adicionar confronto manual</h3></div><label class="cup-field">Rodada<input name="round" type="number" min="1" value="1" required></label><label class="cup-field">Grupo<input name="group_name" value="A"></label><label class="cup-field">Mandante<select name="home_team_id" required>'+opts+'</select></label><label class="cup-field">Visitante<select name="away_team_id" required>'+opts+'</select></label><label class="cup-field">Data e hora<input name="scheduled_at" type="datetime-local"></label><label class="cup-field">Fase<select name="phase"><option value="liga">Liga / grupos</option><option value="mata-mata">Mata-mata</option></select></label><button class="cup-primary" type="submit">Criar partida</button></form>':'';
-    return generator+creator+'<div class="cup-match-list">'+(list.map(m=>{const d=m.data||{}, home=state.records.find(x=>x.id===d.home_team_id),away=state.records.find(x=>x.id===d.away_team_id),when=d.scheduled_at?new Date(d.scheduled_at).toLocaleString("pt-BR"):"Data a definir";return '<article class="cup-panel cup-match-row" data-match="'+m.id+'"><div><small>RODADA '+esc(d.round||1)+' • '+esc(d.group_name||"A")+' • '+esc(when)+'</small><h3>'+esc(home?.title||"Equipe")+' <em>'+(d.status==="finalizada"?(d.home_score+" × "+d.away_score):"VS")+'</em> '+esc(away?.title||"Equipe")+'</h3><p>'+esc(d.notes||d.status||"Agendada")+'</p></div>'+(isAdmin()?'<div class="cup-score-editor"><label>Casa<input data-home type="number" min="0" value="'+(d.home_score??"")+'"></label><label>Fora<input data-away type="number" min="0" value="'+(d.away_score??"")+'"></label><label class="cup-check"><input data-wo type="checkbox" '+(d.wo?"checked":"")+'> W.O.</label><button type="button" data-save-match>Salvar placar</button><button type="button" class="cup-danger" data-delete-match>Excluir</button></div>':'')+'</article>';}).join("")||'<div class="cup-empty">Nenhum confronto cadastrado.</div>')+'</div>';
+    const creator=isAdmin()?'<form class="cup-admin-form" id="cupCreateMatch"><div><p class="cup-eyebrow">ORGANIZAÇÃO</p><h3>Adicionar confronto manual</h3></div><label class="cup-field">Rodada<input name="round" type="number" min="1" value="1" required></label><label class="cup-field">Grupo<input name="group_name" value="A"></label><label class="cup-field">Mandante<select name="home_team_id" required>'+opts+'</select></label><label class="cup-field">Visitante<select name="away_team_id" required>'+opts+'</select></label><label class="cup-field">Fase<select name="phase"><option value="liga">Liga / grupos</option><option value="mata-mata">Mata-mata</option></select></label><button class="cup-primary" type="submit">Criar partida</button></form>':'';
+    return generator+creator+'<div class="cup-match-list">'+(list.map(m=>{const d=m.data||{}, home=state.records.find(x=>x.id===d.home_team_id),away=state.records.find(x=>x.id===d.away_team_id),final=d.status==="finalizada";return '<article class="cup-panel cup-match-row"><div><small>RODADA '+esc(d.round||1)+' • GRUPO '+esc(d.group_name||"A")+'</small><h3>'+esc(home?.title||"Equipe")+' <em>'+(final?(d.home_score+" × "+d.away_score):"VS")+'</em> '+esc(away?.title||"Equipe")+'</h3><p>'+(final?"Resultado registrado":"Confronto da rodada")+'</p></div></article>';}).join("")||'<div class="cup-empty">Nenhum confronto cadastrado.</div>')+'</div>';
+  }
+  function resultsView() {
+    const c=activeComp();if(!c)return noComp();
+    const list=matches(c.id);
+    return '<div class="cup-panel"><div class="cup-panel-head"><div><p class="cup-eyebrow">CONTROLE DA COMPETIÇÃO</p><h3>Resultados das partidas</h3><p class="cup-muted">Registre ou atualize os placares. Não é necessário informar data ou horário.</p></div><span>'+list.filter(m=>m.data?.status==="finalizada").length+' / '+list.length+' finalizadas</span></div></div><div class="cup-match-list">'+(list.map(m=>{const d=m.data||{},home=state.records.find(x=>x.id===d.home_team_id),away=state.records.find(x=>x.id===d.away_team_id),final=d.status==="finalizada";return '<article class="cup-panel cup-match-row" data-match="'+m.id+'"><div><small>RODADA '+esc(d.round||1)+' • '+esc(d.group_name||"A")+'</small><h3>'+esc(home?.title||"Equipe")+' <em>'+(final?(d.home_score+" × "+d.away_score):"VS")+'</em> '+esc(away?.title||"Equipe")+'</h3><p>'+(final?"Placar salvo":"Aguardando resultado")+'</p></div>'+(isAdmin()?'<div class="cup-score-editor"><label>Casa<input data-home type="number" min="0" value="'+(d.home_score??"")+'"></label><label>Fora<input data-away type="number" min="0" value="'+(d.away_score??"")+'"></label><label class="cup-check"><input data-wo type="checkbox" '+(d.wo?"checked":"")+'> W.O.</label><button type="button" data-save-match>Salvar resultado</button><button type="button" class="cup-danger" data-delete-match>Excluir partida</button></div>':'')+'</article>';}).join("")||'<div class="cup-empty">Nenhuma partida cadastrada para lançar resultados.</div>')+'</div>';
+  }
   }
   function teamsView() {
     const c=activeComp();if(!c)return noComp();
@@ -132,6 +138,7 @@ if (root) {
     if(state.tab==="overview")content=overview();
     if(state.tab==="table")content=tableData();
     if(state.tab==="matches")content=matchesView();
+    if(state.tab==="results")content=resultsView();
     if(state.tab==="teams")content=teamsView();
     if(state.tab==="knockout")content=knockoutView();
     if(state.tab==="stats")content=statsView();
@@ -153,7 +160,7 @@ if (root) {
       catch(err){status("Falha ao gerar calendário: "+(err?.message||String(err)));}
       finally{if(button){button.disabled=false;button.textContent="Gerar calendário completo";}}
     });
-    root.querySelector("#cupCreateMatch")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(f.get("home_team_id")===f.get("away_team_id")){status("Escolha equipes diferentes.");return;}try{await insert("partidas", "Confronto da rodada "+f.get("round"),{competition_id:state.competition,round:Number(f.get("round")),group_name:f.get("group_name"),home_team_id:f.get("home_team_id"),away_team_id:f.get("away_team_id"),scheduled_at:f.get("scheduled_at")||null,status:"agendada",phase:f.get("phase"),events:[]});state.tab="matches";}catch(err){status("Erro ao criar partida: "+err.message);}});
+    root.querySelector("#cupCreateMatch")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);if(f.get("home_team_id")===f.get("away_team_id")){status("Escolha equipes diferentes.");return;}try{await insert("partidas", "Confronto da rodada "+f.get("round"),{competition_id:state.competition,round:Number(f.get("round")),group_name:f.get("group_name"),home_team_id:f.get("home_team_id"),away_team_id:f.get("away_team_id"),status:"agendada",phase:f.get("phase"),events:[]});state.tab="matches";}catch(err){status("Erro ao criar partida: "+err.message);}});
     root.querySelectorAll("[data-save-match]").forEach(b=>b.addEventListener("click",async()=>{const card=b.closest("[data-match]"),r=state.records.find(x=>x.id===card.dataset.match),hs=card.querySelector("[data-home]").value,as=card.querySelector("[data-away]").value;if(hs===""||as===""||Number(hs)<0||Number(as)<0){status("Informe os dois placares.");return;}try{await update(r,{home_score:Number(hs),away_score:Number(as),wo:card.querySelector("[data-wo]").checked,status:"finalizada"});state.tab="matches";}catch(err){status("Erro ao salvar placar: "+err.message);}}));
     root.querySelectorAll("[data-delete-match]").forEach(b=>b.addEventListener("click",()=>remove(state.records.find(x=>x.id===b.closest("[data-match]").dataset.match))));
     root.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",async()=>{const r=state.records.find(x=>x.id===b.dataset.approve);try{await update(r,{approved:true});state.tab="teams";}catch(err){status("Erro: "+err.message);}}));
