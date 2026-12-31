@@ -1567,3 +1567,13 @@ body:has(.inline-tab-editor){overflow:hidden}
 .rcpv-result-actions button.secondary{background:rgba(255,255,255,.08);color:#d5e0d7}
 .rcpv-result-actions button:disabled{opacity:.5}
 @media(max-width:560px){.rcpv-results-manager{padding:13px}.rcpv-results-filters{grid-template-columns:1fr}.rcpv-result-edit{grid-template-columns:1fr 1fr}.rcpv-result-edit label:first-child{grid-column:1/-1}.rcpv-result-actions{display:grid;grid-template-columns:1fr 1fr}.rcpv-result-actions button{min-height:42px}}
+
+/* TikTok em destaque na página inicial — adição sem alterar o restante do layout */
+.rcpv-tiktok-feature{width:min(100% - 32px,920px);margin:22px auto 34px;padding:clamp(16px,3vw,26px);background:linear-gradient(135deg,#111b14,#0c120e);border:1px solid #293b2e;border-radius:18px;box-shadow:0 14px 38px #0005}
+.rcpv-tiktok-feature-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.rcpv-tiktok-feature-head p{margin:0;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.16em}
+.rcpv-tiktok-feature-head h2{margin:4px 0 0;font:800 clamp(24px,4vw,34px)/1 var(--display);letter-spacing:.02em}
+.rcpv-tiktok-feature-head h2 span{color:var(--red)}
+.rcpv-tiktok-player{display:flex;justify-content:center;min-height:180px;overflow:hidden;border-radius:12px;background:#080b09}
+.rcpv-tiktok-player .tiktok-embed{margin:0!important;max-width:100%!important;min-width:min(325px,100%)!important;width:100%!important}
+@media(max-width:600px){.rcpv-tiktok-feature{width:calc(100% - 24px);margin:16px auto 26px;padding:14px}.rcpv-tiktok-feature-head{align-items:flex-start}}
