@@ -97,6 +97,7 @@
 .bio-opinion-hint{font-size:10px;letter-spacing:1px;color:#e2e9e3;background:#080d0ac9;border-radius:20px;padding:8px 11px}
 #bioCommunity .bio-champ-card{cursor:pointer;text-align:left;appearance:none;font-family:inherit}
 #bioCommunity .bio-champ-card:focus-visible{outline:2px solid #69d58a;outline-offset:3px}
+#bioCommunityDescription{min-height:130px}
 /* Grandes Jogos: trilho horizontal e player imersivo */
 #bioGreatGames{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#16a34a #182019;-webkit-overflow-scrolling:touch}
 #bioGreatGames::-webkit-scrollbar{height:7px}#bioGreatGames::-webkit-scrollbar-track{background:#182019;border-radius:9px}#bioGreatGames::-webkit-scrollbar-thumb{background:#16a34a;border-radius:9px}
@@ -180,7 +181,7 @@
         <form class="bio-admin-form" id="bioCommunityForm">
           <input type="hidden" id="bioCommunityId">
           <label>Título do momento<input id="bioCommunityTitle" maxlength="100" required placeholder="Ex.: Resenha da tropa"></label>
-          <label>Descrição<textarea id="bioCommunityDescription" maxlength="260" placeholder="Conte um pouco sobre esse momento..."></textarea></label>
+          <label>Opinião / mensagem completa<textarea id="bioCommunityDescription" maxlength="1500" placeholder="Escreva aqui a opinião completa do treinador ou jogador..."></textarea></label>
           <label>Imagem (URL)<input id="bioCommunityImage" type="url" placeholder="https://..."></label>
           <label>Ou enviar imagem<input id="bioCommunityFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
           <label>Link opcional (álbum, vídeo ou publicação)<input id="bioCommunityLink" type="url" placeholder="https://..."></label>
@@ -397,7 +398,7 @@ function renderCommunityOpinions(startId){
   return '<article class="bio-opinion-slide">'+image+'<div class="bio-opinion-shade"><h3>'+safe(item.title)+'</h3><p>'+safe(item.description||'Esta opinião faz parte da história da comunidade RCPV7 Rising.')+'</p>'+(item.link?'<p style="margin-top:16px"><a href="'+safe(item.link)+'" target="_blank" rel="noopener" style="color:#8be3a4;font-weight:800">Ver publicação relacionada ↗</a></p>':'')+'</div></article>';
  }).join('');
  const index=Math.max(0,visible.findIndex(x=>x.id===startId));
- requestAnimationFrame(()=>{opinionTrack.scrollTo({left:index*opinionTrack.clientWidth,behavior:'instant'});});
+ requestAnimationFrame(()=>{opinionTrack.scrollTo({left:index*opinionTrack.clientWidth,behavior:'auto'});});
 }
 function openCommunityOpinion(id){
  renderCommunityOpinions(id);
