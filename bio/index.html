@@ -982,6 +982,56 @@ Object.assign(bioModules,{
  estatisticas:{key:'bio_estatisticas_rcpv7',title:'Estatísticas',kind:'list',fields:['title','description','team','season','record'],help:'Publique estatísticas e comparativos por equipe, técnico ou temporada.'}
 });
 Object.assign(moduleFieldLabels,{category:'Categoria / tipo',goals:'Gols',record:'Marca / estatística'});
+
+/* Carregamento público das novas áreas, indicadores e histórico editorial */
+const expandedModuleKeys=['imprensa','memorias','artilharia','recordes','selecao','premios','estatisticas'];
+expandedModuleKeys.forEach(key=>loadBioModule(key).catch(error=>{console.error('Falha ao carregar '+key,error);const box=$('bioPublic-'+key);if(box)box.innerHTML='<div class="bio-module-empty">Não foi possível carregar esta área agora.</div>';}));
+function refreshBioAdminOverview(){
+ const box=$('bioAdminKpis');if(!box)return;
+ const all=Object.keys(bioModules).flatMap(key=>(bioModuleData[key]&&bioModules[key].kind==='list'?bioModuleData[key]:[]));
+ const published=all.filter(x=>x.status!=='draft'&&x.status!=='trash'&&x.visible!==false).length;
+ const drafts=all.filter(x=>x.status==='draft').length;
+ const archived=all.filter(x=>x.status==='trash').length;
+ box.innerHTML='<div class="bio-admin-kpi"><strong>'+published+'</strong><small>PUBLICADOS</small></div><div class="bio-admin-kpi"><strong>'+drafts+'</strong><small>RASCUNHOS</small></div><div class="bio-admin-kpi"><strong>'+archived+'</strong><small>NA LIXEIRA</small></div>';
+}
+const previousOpenAdmin=access.onclick;
+const refreshOriginalLoad=loadBioModule;
+loadBioModule=async function(key){await refreshOriginalLoad(key);refreshBioAdminOverview();};
+const previousSaveBioModule=saveBioModule;
+saveBioModule=async function(key,value){
+ const cfg=bioModules[key];
+ const old=bioModuleData[key];
+ await previousSaveBioModule(key,value);
+ try{
+  const {data:{user}}=await bioSupabase.auth.getUser();
+  if(user){
+   const historyKey='bio_history_'+cfg.key;
+   const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',historyKey).maybeSingle();
+   if(!error){
+    const entries=Array.isArray(data?.content_value?.entries)?data.content_value.entries:[];
+    entries.unshift({at:new Date().toISOString(),user_id:user.id,action:'update',summary:cfg.title+' atualizado'});
+    await bioSupabase.from('site_content').upsert({content_key:historyKey,content_value:{entries:entries.slice(0,30)},updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'content_key'});
+   }
+  }
+ }catch(err){console.warn('Histórico editorial indisponível:',err);}
+ refreshBioAdminOverview();
+};
+const baseOpenBioModule=openBioModule;
+openBioModule=function(key){
+ baseOpenBioModule(key);
+ if(key==='jogos'){
+  const target=$('bioPublic-jogos');
+  if(target&&!target.querySelector('[data-calendar-filter]')){
+   const filter=document.createElement('label');filter.className='bio-module-search';filter.innerHTML='<span>Filtrar jogos por data</span><input type="date" data-calendar-filter>';
+   target.prepend(filter);
+   filter.querySelector('input').addEventListener('change',event=>{
+    const date=event.target.value;
+    target.querySelectorAll('.bio-module-card').forEach(card=>card.hidden=!!date&&!card.textContent.includes(date.split('-').reverse().join('/'))&&!card.textContent.includes(date));
+   });
+  }
+ }
+};
+
 const oldRenderModuleAdmin=renderModuleAdmin;
 renderModuleAdmin=function(key){
  oldRenderModuleAdmin(key);
