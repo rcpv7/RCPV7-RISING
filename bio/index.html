@@ -123,6 +123,19 @@
 #bioGamePlayerClose{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#171717e8;color:#fff;font-size:28px;line-height:1}
 @media(max-width:390px){#bioGreatGames .bio-champ-card{flex-basis:78vw;width:78vw}}
 
+/* Ajustes finais do carrossel sobreposto Momentos RCPV7 */
+.photo-grid{display:flex!important;align-items:center;gap:0!important;overflow-x:auto!important;overflow-y:visible!important;padding:14px 18px 22px 4px!important;margin:0 -2px;scroll-snap-type:x mandatory;scroll-padding-left:4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;perspective:900px}
+.photo-grid::-webkit-scrollbar{display:none}
+.photo-grid>#bioChampionships,.photo-grid>#bioGreatGames,.photo-grid>#bioCommunity{display:flex!important;flex:0 0 min(76vw,285px)!important;width:min(76vw,285px)!important;min-width:0;grid-column:auto;position:relative;scroll-snap-align:start;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .35s;will-change:transform}
+.photo-grid>#bioChampionships{z-index:1;transform:translateY(12px) rotate(-1deg)}
+.photo-grid>#bioGreatGames{z-index:2;margin-left:-42px!important;transform:translateY(-5px) rotate(1deg);overflow:visible!important;padding:0!important;gap:0!important;scroll-snap-type:none}
+.photo-grid>#bioCommunity{z-index:3;margin-left:-42px!important;transform:translateY(12px) rotate(-1deg)}
+.photo-grid>#bioChampionships:active,.photo-grid>#bioGreatGames:active,.photo-grid>#bioCommunity:active{transform:translateY(-7px) scale(1.015)}
+#bioChampionships{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+#bioChampionships .bio-champ-card,#bioGreatGames .bio-champ-card,#bioCommunity .bio-champ-card{flex:0 0 100%!important;width:100%!important;min-height:180px}
+#bioGreatGames .bio-champ-card{scroll-snap-align:unset}
+#bioCommunity{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+
 </style>
 </head>
 <body>
