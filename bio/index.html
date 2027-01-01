@@ -87,9 +87,9 @@
 .bio-opinion-close{width:40px;height:40px;flex:0 0 40px;border:1px solid #ffffff55;border-radius:50%;background:#101511dd;color:#fff;font-size:25px}
 #bioOpinionTrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#16a34a #182019}
 #bioOpinionTrack::-webkit-scrollbar{height:7px}#bioOpinionTrack::-webkit-scrollbar-track{background:#182019}#bioOpinionTrack::-webkit-scrollbar-thumb{background:#16a34a;border-radius:8px}
-.bio-opinion-slide{position:relative;flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scrollbar-width:thin;scrollbar-color:#16a34a #182019;background:linear-gradient(145deg,#17231a,#101511)}
-.bio-opinion-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.bio-opinion-shade{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:76px 22px 30px;background:linear-gradient(180deg,#05080722 0%,#05080740 35%,#050807f2 100%)}
+.bio-opinion-slide{position:relative;display:flex;flex-direction:column;flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scrollbar-width:thin;scrollbar-color:#16a34a #182019;background:#080d09}
+.bio-opinion-slide>img{position:relative;display:block;flex:0 0 auto;width:100%;height:auto;max-height:56%;min-height:0;object-fit:contain;object-position:center top;opacity:1;background:#050806;padding-top:58px}
+.bio-opinion-shade{position:relative;z-index:1;flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:18px 22px 82px;background:linear-gradient(180deg,#101711 0%,#080d09 100%)}
 .bio-opinion-shade h3{font:900 clamp(27px,7vw,38px)/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 12px}
 .bio-opinion-shade p{font-size:14px;line-height:1.75;color:#f0f4f1;white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
 .bio-opinion-controls{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none}
