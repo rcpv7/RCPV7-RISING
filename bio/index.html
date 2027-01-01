@@ -136,6 +136,40 @@
 #bioGreatGames .bio-champ-card{scroll-snap-align:unset}
 #bioCommunity{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
 
+
+/* Carrossel cinematográfico: cada card avança e assume a camada da frente */
+.photo-grid{
+  position:relative!important;
+  gap:0!important;
+  padding-right:76vw!important;
+  scroll-snap-type:x mandatory!important;
+  scroll-padding-left:8px!important;
+  scroll-behavior:smooth!important;
+  perspective:1100px!important;
+  touch-action:pan-x pan-y;
+}
+.photo-grid:after{content:"";display:block;flex:0 0 1px;height:1px}
+.photo-grid>#bioChampionships,
+.photo-grid>#bioGreatGames,
+.photo-grid>#bioCommunity{
+  flex:0 0 min(76vw,285px)!important;
+  width:min(76vw,285px)!important;
+  margin-left:-42px!important;
+  scroll-snap-align:start!important;
+  transform-origin:center center;
+  transition:transform .68s cubic-bezier(.2,.75,.2,1),filter .55s,opacity .55s;
+  will-change:transform,filter;
+  backface-visibility:hidden;
+}
+.photo-grid>#bioChampionships{margin-left:0!important}
+.photo-grid>#bioGreatGames{overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+.photo-grid .bio-champ-card{box-shadow:0 18px 42px #0009,0 0 0 1px #ffffff0b}
+.photo-grid>.moment-card-active{z-index:20!important;transform:translate3d(0,-13px,55px) rotate(0deg) scale(1.035)!important;filter:brightness(1.08) saturate(1.08)}
+.photo-grid>.moment-card-before{z-index:5!important;transform:translate3d(-8px,8px,-25px) rotate(-2deg) scale(.94)!important;filter:brightness(.68) saturate(.78)}
+.photo-grid>.moment-card-after{z-index:4!important;transform:translate3d(17px,7px,-35px) rotate(2deg) scale(.93)!important;filter:brightness(.72) saturate(.8)}
+.photo-grid>.moment-card-far{z-index:2!important;transform:translate3d(23px,10px,-55px) rotate(3deg) scale(.9)!important;filter:brightness(.55) saturate(.65)}
+@media(prefers-reduced-motion:reduce){.photo-grid>#bioChampionships,.photo-grid>#bioGreatGames,.photo-grid>#bioCommunity{transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -548,6 +582,34 @@ loadCommunity().catch(error=>{console.error('Bio RCPV7 comunidade:',error);const
 loadGames().catch(error=>{console.error('Bio RCPV7 grandes jogos:',error);const target=$('bioGreatGames');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os grandes jogos agora.</div>';});
 
 loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$('bioChampionships');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os campeonatos agora.</div>';});
+
+/* Controle de profundidade do carrossel Momentos RCPV7 */
+(function initMomentsDeck(){
+ const track=document.querySelector('.photo-grid');
+ if(!track)return;
+ const cards=[...track.querySelectorAll(':scope > #bioChampionships, :scope > #bioGreatGames, :scope > #bioCommunity')];
+ if(cards.length<2)return;
+ let frame=0;
+ function updateDeck(){
+  frame=0;
+  const first=cards[0].getBoundingClientRect();
+  const step=Math.max(1,first.width-42);
+  const active=Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/step)));
+  cards.forEach((card,index)=>{
+   card.classList.remove('moment-card-active','moment-card-before','moment-card-after','moment-card-far');
+   if(index===active)card.classList.add('moment-card-active');
+   else if(index===active-1)card.classList.add('moment-card-before');
+   else if(index===active+1)card.classList.add('moment-card-after');
+   else card.classList.add('moment-card-far');
+   card.setAttribute('aria-current',index===active?'true':'false');
+  });
+ }
+ track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(updateDeck)},{passive:true});
+ track.addEventListener('touchend',()=>{setTimeout(updateDeck,90)},{passive:true});
+ window.addEventListener('resize',updateDeck,{passive:true});
+ updateDeck();
+})();
+
 </script>
 
 </main>
