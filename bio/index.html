@@ -277,6 +277,45 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 .links>.link:last-child{margin-right:0}
 @media(min-width:700px){.links{max-width:620px;margin-left:auto;margin-right:auto}.links>.link{flex-basis:64%;width:64%;min-height:120px}}
 
+
+/* Novas páginas e painel administrativo por módulos */
+.links>.link[data-bio-page]{background:linear-gradient(135deg,#251116 0%,#121a15 55%,#10271a 100%)}
+.bio-module-page{display:none;min-height:60vh;padding:8px 0 22px;animation:bioPageIn .28s ease both}
+body.bio-module-open .bio-module-page.active{display:block}
+body.bio-module-open .page>main,body.bio-module-open .page>.gallery,body.bio-module-open .page>.tagline,body.bio-module-open .page>.brand,body.bio-module-open .page>.art,body.bio-module-open .page>nav.links,body.bio-module-open .page>#bioFounders{display:none!important}
+body.bio-module-open .page{padding-top:14px}
+@keyframes bioPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bio-page-back{border:1px solid #e11d2a77;border-radius:10px;background:linear-gradient(110deg,#7d172055,#ffffff0d);color:#fff;padding:11px 14px;font:800 11px Inter,sans-serif;letter-spacing:.5px}
+.bio-module-heading{text-align:center;margin:25px 0 18px;padding:22px 14px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(130deg,#251116,#111812 62%,#10251a);box-shadow:0 12px 30px #0007}
+.bio-module-heading h2{font:900 clamp(29px,8vw,40px)/.95 'Barlow Condensed',sans-serif;margin:8px 0;text-transform:uppercase}
+.bio-module-heading p{font-size:12px;line-height:1.6;color:#c1cbc3;margin:0 auto;max-width:440px}
+.bio-module-content{display:grid;gap:12px}
+.bio-module-card{position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:14px;padding:15px;background:linear-gradient(145deg,#171d18,#101411 70%);box-shadow:0 9px 24px #0006}
+.bio-module-card img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.bio-module-card h3{font:900 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 8px}
+.bio-module-card p{font-size:12px;line-height:1.7;color:#d0d8d1;white-space:pre-wrap;margin:0}
+.bio-module-card .bio-module-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.bio-module-meta span{border:1px solid #ffffff20;border-radius:20px;padding:5px 9px;color:#8be3a4;font-size:10px;font-weight:800}
+.bio-module-card a{display:inline-block;margin-top:12px;color:#8be3a4;font-size:11px;font-weight:800;text-decoration:none}
+.bio-module-empty{padding:22px 14px;text-align:center;border:1px dashed #ffffff30;border-radius:13px;color:#a5ada7;font-size:12px;line-height:1.6}
+.bio-transparency-copy{padding:17px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#171d18,#101411)}
+.bio-transparency-copy h3{font:900 21px 'Barlow Condensed',sans-serif;margin:0 0 9px;text-transform:uppercase}
+.bio-transparency-copy p{font-size:12px;line-height:1.8;color:#d0d8d1;white-space:pre-wrap;margin:0}
+.bio-admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 16px;padding:10px;border:1px solid #ffffff18;border-radius:13px;background:#080d0a}
+.bio-admin-tab{min-height:42px;border:1px solid #ffffff18;border-radius:9px;background:linear-gradient(120deg,#191f1b,#111512);color:#c5cec7;padding:8px;font:800 10px Inter,sans-serif}
+.bio-admin-tab.active{border-color:#16a34a99;background:linear-gradient(120deg,#7d172055,#124c2a88);color:#fff;box-shadow:inset 0 0 0 1px #16a34a33}
+.bio-admin-panel{display:none}.bio-admin-panel.active{display:block}
+.bio-module-admin{display:grid;gap:12px}
+.bio-module-admin h4{font:900 23px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.bio-module-admin .module-help{font-size:11px;line-height:1.55;color:#a5ada7;margin:0}
+.bio-module-admin .module-editor{padding:13px;border:1px solid #ffffff20;border-radius:12px;background:#0b100d}
+.bio-module-admin .module-list{display:grid;gap:8px}
+.bio-module-admin .module-actions{display:flex;gap:7px;flex-wrap:wrap}
+.bio-module-admin .module-actions button{border:1px solid #ffffff25;border-radius:8px;background:#176b36;color:#fff;padding:9px 11px;font-size:10px;font-weight:800}
+.bio-module-admin .module-actions .secondary{background:#202722}
+@media(min-width:520px){.bio-admin-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px){.bio-module-page{max-width:620px;margin:0 auto}.bio-module-content{grid-template-columns:1fr 1fr}.bio-module-content .bio-transparency-copy{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -290,6 +329,11 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 <a class="link" href="https://drive.google.com/file/d/17kbotjPQT0izpGVh7bRec9FZqlaijBtT/view?usp=drivesdk" target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 11h8M8 15h8"/></svg></span><span class="label"><strong>REGULAMENTO OFICIAL</strong><small>Consulte as regras do campeonato</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="https://wa.me/5522992695920?text=Ol%C3%A1%2C%20R7!%20Vim%20pelo%20link%20da%20bio%20da%20RCPV7%20Rising." target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C11.3 19 5 12.7 5 5c0-1.1.9-2 2-2Z"/></svg></span><span class="label"><strong>FALAR COM A ORGANIZAÇÃO</strong><small>R7 · Dono da Org</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="#bioFounders" id="bioFoundersTab" role="button" aria-controls="bioFounders"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><span class="label"><strong>DIREÇÃO & MODERAÇÃO</strong><small>Conheça os fundadores da RCPV7 Rising</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioPage-transparencia" data-bio-page="transparencia" role="button"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7h6L7 7Zm10 0-3 7h6l-3-7ZM5 21h14"/></svg></span><span class="label"><strong>TRANSPARÊNCIA RCPV7</strong><small>Como a organização trabalha com igualdade e justiça</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioPage-noticias" data-bio-page="noticias" role="button"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="label"><strong>NOTÍCIAS RCPV7</strong><small>Comunicados, manchetes e novidades oficiais</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioPage-tecnicos" data-bio-page="tecnicos" role="button"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/></svg></span><span class="label"><strong>TÉCNICOS HISTÓRICOS</strong><small>A trajetória dos técnicos e suas conquistas</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioPage-campeoes" data-bio-page="campeoes" role="button"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m8 13-2 8 6-3 6 3-2-8"/></svg></span><span class="label"><strong>VITRINE DOS CAMPEÕES</strong><small>Equipes que construíram a história do campeonato</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioPage-jogos" data-bio-page="jogos" role="button"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="label"><strong>CENTRAL DE JOGOS</strong><small>Calendário, confrontos e resultados</small></span><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
 <section id="bioFounders" class="founders" aria-label="Direção e moderação RCPV7">
   <a class="founders-back" href="#" id="bioFoundersBack">← VOLTAR À BIO</a>
@@ -319,12 +363,19 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
   <p class="gallery-note">Galeria preparada para receber as fotos oficiais da RCPV7 Rising.</p>
 </section>
 
+<section class="bio-module-page" id="bioPage-transparencia" data-module-page="transparencia" aria-label="TRANSPARÊNCIA RCPV7"><button type="button" class="bio-page-back" data-bio-back>← VOLTAR À BIO</button><header class="bio-module-heading"><span class="eyebrow">RCPV7 RISING · CONTEÚDO OFICIAL</span><h2>TRANSPARÊNCIA RCPV7</h2><p>Como a organização trabalha com igualdade e justiça</p></header><div class="bio-module-content" id="bioPublic-transparencia"><div class="bio-champ-empty">Carregando conteúdo...</div></div></section>
+<section class="bio-module-page" id="bioPage-noticias" data-module-page="noticias" aria-label="NOTÍCIAS RCPV7"><button type="button" class="bio-page-back" data-bio-back>← VOLTAR À BIO</button><header class="bio-module-heading"><span class="eyebrow">RCPV7 RISING · CONTEÚDO OFICIAL</span><h2>NOTÍCIAS RCPV7</h2><p>Comunicados, manchetes e novidades oficiais</p></header><div class="bio-module-content" id="bioPublic-noticias"><div class="bio-champ-empty">Carregando conteúdo...</div></div></section>
+<section class="bio-module-page" id="bioPage-tecnicos" data-module-page="tecnicos" aria-label="TÉCNICOS HISTÓRICOS"><button type="button" class="bio-page-back" data-bio-back>← VOLTAR À BIO</button><header class="bio-module-heading"><span class="eyebrow">RCPV7 RISING · CONTEÚDO OFICIAL</span><h2>TÉCNICOS HISTÓRICOS</h2><p>A trajetória dos técnicos e suas conquistas</p></header><div class="bio-module-content" id="bioPublic-tecnicos"><div class="bio-champ-empty">Carregando conteúdo...</div></div></section>
+<section class="bio-module-page" id="bioPage-campeoes" data-module-page="campeoes" aria-label="VITRINE DOS CAMPEÕES"><button type="button" class="bio-page-back" data-bio-back>← VOLTAR À BIO</button><header class="bio-module-heading"><span class="eyebrow">RCPV7 RISING · CONTEÚDO OFICIAL</span><h2>VITRINE DOS CAMPEÕES</h2><p>Equipes que construíram a história do campeonato</p></header><div class="bio-module-content" id="bioPublic-campeoes"><div class="bio-champ-empty">Carregando conteúdo...</div></div></section>
+<section class="bio-module-page" id="bioPage-jogos" data-module-page="jogos" aria-label="CENTRAL DE JOGOS"><button type="button" class="bio-page-back" data-bio-back>← VOLTAR À BIO</button><header class="bio-module-heading"><span class="eyebrow">RCPV7 RISING · CONTEÚDO OFICIAL</span><h2>CENTRAL DE JOGOS</h2><p>Calendário, confrontos e resultados</p></header><div class="bio-module-content" id="bioPublic-jogos"><div class="bio-champ-empty">Carregando conteúdo...</div></div></section>
 <p class="tagline">MAIS QUE UM CAMPEONATO, <b>UMA FAMÍLIA!</b></p>
 
 <button id="bioAdminAccess" type="button">ÁREA DA ORGANIZAÇÃO</button>
 <div id="bioAdminModal" role="dialog" aria-modal="true" aria-labelledby="bioAdminTitle">
   <section class="bio-admin-dialog">
     <header class="bio-admin-head"><div><small>RCPV7 RISING · GERENCIAMENTO</small><h3 id="bioAdminTitle">Editar campeonatos</h3></div><button class="bio-admin-close" id="bioAdminClose" type="button" aria-label="Voltar para a Bio"><span aria-hidden="true">←</span><span>Voltar para a Bio</span></button></header>
+<nav class="bio-admin-tabs" aria-label="Módulos administrativos"><button type="button" class="bio-admin-tab active" data-admin-tab="campeonatos">Campeonatos</button><button type="button" class="bio-admin-tab" data-admin-tab="grandes-jogos">Grandes jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="comunidade">Comunidade</button><button type="button" class="bio-admin-tab" data-admin-tab="transparencia">Transparência</button><button type="button" class="bio-admin-tab" data-admin-tab="noticias">Notícias</button><button type="button" class="bio-admin-tab" data-admin-tab="tecnicos">Técnicos históricos</button><button type="button" class="bio-admin-tab" data-admin-tab="campeoes">Vitrine dos campeões</button><button type="button" class="bio-admin-tab" data-admin-tab="jogos">Central de jogos</button></nav>
+    <div class="bio-admin-panel active" data-admin-panel="campeonatos">
     <form class="bio-admin-form" id="bioChampForm">
       <input type="hidden" id="bioChampId">
       <label>Nome do campeonato<input id="bioChampTitle" maxlength="80" required placeholder="Ex.: Brasileirão RCPV7"></label>
@@ -336,6 +387,8 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
     </form>
     <p id="bioAdminStatus" role="status"></p>
     <div class="bio-admin-list" id="bioAdminList"></div>
+    </div>
+    <div class="bio-admin-panel" data-admin-panel="grandes-jogos">
     <section id="bioGamesAdmin">
       <h4>Gerenciar grandes jogos</h4>
       <button type="button" id="bioGamesAdminToggle">ABRIR GERENCIAMENTO DE GRANDES JOGOS</button>
@@ -354,6 +407,8 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
         <div class="bio-admin-list" id="bioGamesAdminList"></div>
       </div>
     </section>
+    </div>
+    <div class="bio-admin-panel" data-admin-panel="comunidade">
     <section id="bioCommunityAdmin">
       <h4>Gerenciar opiniões dos treinadores</h4>
       <button type="button" id="bioCommunityAdminToggle">GERENCIAR OPINIÕES</button>
@@ -370,6 +425,12 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
         <div class="bio-admin-list" id="bioCommunityAdminList"></div>
       </div>
     </section>
+    </div>
+    <div class="bio-admin-panel" data-admin-panel="transparencia"><div id="bioModuleAdmin-transparencia" class="bio-module-admin"></div></div>
+    <div class="bio-admin-panel" data-admin-panel="noticias"><div id="bioModuleAdmin-noticias" class="bio-module-admin"></div></div>
+    <div class="bio-admin-panel" data-admin-panel="tecnicos"><div id="bioModuleAdmin-tecnicos" class="bio-module-admin"></div></div>
+    <div class="bio-admin-panel" data-admin-panel="campeoes"><div id="bioModuleAdmin-campeoes" class="bio-module-admin"></div></div>
+    <div class="bio-admin-panel" data-admin-panel="jogos"><div id="bioModuleAdmin-jogos" class="bio-module-admin"></div></div>
   </section>
 </div>
 <div id="bioOpinionViewer" role="dialog" aria-modal="true" aria-label="Opiniões dos treinadores e jogadores">
@@ -447,7 +508,7 @@ async function openAdmin(){
  try{
   bioRole=await getRole();
   if(!['owner','admin','moderator'].includes(bioRole)){status.textContent='Sua conta não tem permissão para editar esta seção.';return;}
-  await loadContent();renderAdmin();modal.classList.add('open');status.textContent='Acesso liberado. As alterações publicadas aparecem para todos.';
+  await loadContent();renderAdmin();Object.keys(bioModules).forEach(key=>{loadBioModule(key).then(()=>renderModuleAdmin(key)).catch(error=>console.error('Admin módulo '+key,error));});modal.classList.add('open');status.textContent='Acesso liberado. Escolha uma aba para gerenciar cada área da Bio.';
  }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message+' Verifique se a configuração CMS do Supabase foi executada.';}
 }
 access.addEventListener('click',openAdmin);
@@ -745,6 +806,121 @@ function showBio(event){
 foundersTab?.addEventListener('click',showFounders);
 foundersBack?.addEventListener('click',showBio);
 
+
+/* CMS independente: Transparência, Notícias, Técnicos, Campeões e Central de Jogos */
+const bioModules={
+ transparencia:{key:'bio_transparencia',title:'Transparência RCPV7',kind:'single',fields:['description'],defaults:{title:'COMPROMISSO COM A TRANSPARÊNCIA',description:'A RCPV7 Rising trabalha para que todos os participantes tenham tratamento igual. As decisões da organização seguem o regulamento divulgado, com critérios claros e aplicação consistente.\n\nSorteios, confrontos, calendários e resultados são organizados com responsabilidade e comunicação aos participantes. Ocorrências são analisadas de forma imparcial, considerando as regras e os registros disponíveis.\n\nNosso compromisso é não favorecer equipes ou participantes, manter os processos claros e ouvir os envolvidos quando necessário. A confiança de todos é parte fundamental do campeonato.'}},
+ noticias:{key:'bio_noticias',title:'Notícias RCPV7',kind:'list',fields:['title','description','image','link','date'],help:'Publique manchetes, comunicados, notícias e artes oficiais.'},
+ tecnicos:{key:'bio_tecnicos_historicos',title:'Técnicos Históricos',kind:'list',fields:['title','description','image','team','titles','season'],help:'Registre a trajetória dos técnicos: equipe, campeonatos, quantidade de títulos e temporadas.'},
+ campeoes:{key:'bio_vitrine_campeoes',title:'Vitrine dos Campeões',kind:'list',fields:['title','description','image','titles','season'],help:'Cadastre equipes e atualize a quantidade de títulos conquistados.'},
+ jogos:{key:'bio_central_jogos',title:'Central de Jogos',kind:'list',fields:['title','description','date','status','link'],help:'Organize próximos confrontos, calendário, resultados e partidas encerradas ou históricas.'}
+};
+const bioModuleData={};
+const moduleFieldLabels={title:'Título / identificação',description:'Descrição / informação',image:'Imagem (URL)',link:'Link relacionado',date:'Data / rodada',status:'Situação',team:'Equipe',titles:'Quantidade de títulos',season:'Temporada / campeonato'};
+function moduleInput(field,value=''){
+ const label=moduleFieldLabels[field]||field;
+ const type=field==='image'||field==='link'?'url':'text';
+ const input=field==='description'?'<textarea data-module-field="'+field+'" maxlength="3000" placeholder="'+label+'">'+safe(value)+'</textarea>':'<input data-module-field="'+field+'" type="'+type+'" maxlength="220" value="'+safe(value)+'" placeholder="'+label+'">';
+ return '<label>'+label+input+'</label>';
+}
+function renderModuleAdmin(key){
+ const cfg=bioModules[key],target=$('bioModuleAdmin-'+key);if(!cfg||!target)return;
+ const data=bioModuleData[key]||[];
+ let fields=cfg.kind==='single'?moduleInput('description',data.description||cfg.defaults.description):cfg.fields.map(f=>moduleInput(f)).join('');
+ target.innerHTML='<h4>Gerenciar '+safe(cfg.title)+'</h4><p class="module-help">'+safe(cfg.help||'Atualize as informações exibidas nesta página.')+'</p><form class="bio-admin-form module-editor" data-module-form="'+key+'"><input type="hidden" data-module-id>'+fields+'<div class="module-actions"><button type="submit">Salvar '+(cfg.kind==='single'?'transparência':'publicação')+'</button><button type="button" class="secondary" data-module-clear="'+key+'">Limpar</button></div></form><div class="module-list" data-module-list="'+key+'"></div>';
+ if(cfg.kind==='single')target.querySelector('[data-module-form]').querySelector('[data-module-field="description"]').value=data.description||cfg.defaults.description;
+ renderModuleAdminList(key);
+ target.querySelector('[data-module-form]').addEventListener('submit',async event=>{
+  event.preventDefault();const formEl=event.currentTarget;
+  try{
+   const obj={};formEl.querySelectorAll('[data-module-field]').forEach(el=>obj[el.dataset.moduleField]=el.value.trim());
+   if(cfg.kind==='single'){
+    if(!obj.description)throw new Error('Escreva o conteúdo de transparência.');
+    await saveBioModule(key,{title:cfg.defaults.title,description:obj.description});
+   }else{
+    if(!obj.title)throw new Error('Informe o título.');
+    const id=formEl.querySelector('[data-module-id]').value||('item-'+Date.now());
+    const old=data.find(x=>x.id===id);
+    const item={...obj,id,visible:old?.visible!==false,updated_at:new Date().toISOString()};
+    bioModuleData[key]=old?data.map(x=>x.id===id?item:x):[...data,item];
+    await persistBioModule(key);
+    formEl.reset();formEl.querySelector('[data-module-id]').value='';
+   }
+   status.textContent='Conteúdo de '+cfg.title+' salvo e publicado.';
+  }catch(error){status.textContent='Não foi possível salvar: '+error.message;}
+ });
+ target.querySelector('[data-module-clear]').addEventListener('click',()=>{target.querySelector('[data-module-form]').reset();target.querySelector('[data-module-id]').value='';});
+}
+function renderModuleAdminList(key){
+ const cfg=bioModules[key],target=document.querySelector('[data-module-list="'+key+'"]');if(!cfg||!target)return;
+ if(cfg.kind==='single'){target.innerHTML='<p class="module-help">O texto acima é exibido integralmente na página Transparência RCPV7.</p>';return;}
+ const items=bioModuleData[key]||[];
+ target.innerHTML=items.length?items.map(item=>'<div class="bio-admin-item"><div><strong>'+safe(item.title)+'</strong><small>'+(item.visible===false?'Oculto':'Publicado')+'</small></div><div class="bio-item-actions"><button type="button" data-module-edit="'+safe(item.id)+'" data-module-key="'+key+'">Editar</button><button type="button" class="secondary" data-module-toggle="'+safe(item.id)+'" data-module-key="'+key+'">'+(item.visible===false?'Publicar':'Ocultar')+'</button><button type="button" class="danger" data-module-delete="'+safe(item.id)+'" data-module-key="'+key+'">Excluir</button></div></div>').join(''):'<p class="module-help">Nenhum conteúdo cadastrado ainda.</p>';
+ target.querySelectorAll('[data-module-edit]').forEach(btn=>btn.addEventListener('click',()=>{
+  const item=items.find(x=>x.id===btn.dataset.moduleEdit);if(!item)return;
+  const formEl=document.querySelector('[data-module-form="'+key+'"]');formEl.querySelector('[data-module-id]').value=item.id;
+  formEl.querySelectorAll('[data-module-field]').forEach(el=>el.value=item[el.dataset.moduleField]||'');
+  formEl.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+ target.querySelectorAll('[data-module-toggle]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const item=items.find(x=>x.id===btn.dataset.moduleToggle);if(!item)return;item.visible=item.visible===false;await persistBioModule(key);
+ }));
+ target.querySelectorAll('[data-module-delete]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const item=items.find(x=>x.id===btn.dataset.moduleDelete);if(!item||!confirm('Excluir "'+item.title+'"?'))return;
+  bioModuleData[key]=items.filter(x=>x.id!==item.id);await persistBioModule(key);
+ }));
+}
+async function persistBioModule(key){await saveBioModule(key,{items:bioModuleData[key]||[]});}
+async function saveBioModule(key,value){
+ const cfg=bioModules[key];
+ const {data:{user},error:authError}=await bioSupabase.auth.getUser();
+ if(authError)throw authError;if(!user)throw new Error('Sua sessão expirou. Entre novamente.');
+ const {error}=await bioSupabase.from('site_content').upsert({content_key:cfg.key,content_value:value,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'content_key'});
+ if(error)throw error;
+ if(cfg.kind==='single')bioModuleData[key]=value;renderBioModule(key);renderModuleAdminList(key);
+}
+async function loadBioModule(key){
+ const cfg=bioModules[key];const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',cfg.key).maybeSingle();
+ if(error)throw error;
+ const value=data?.content_value;
+ bioModuleData[key]=cfg.kind==='single'?(value&&typeof value.description==='string'?value:cfg.defaults):(Array.isArray(value?.items)?value.items:[]);
+ renderBioModule(key);
+}
+function renderBioModule(key){
+ const cfg=bioModules[key],target=$('bioPublic-'+key);if(!cfg||!target)return;
+ if(cfg.kind==='single'){
+  const value=bioModuleData[key]||cfg.defaults;
+  target.innerHTML='<article class="bio-transparency-copy"><h3>'+safe(value.title||cfg.defaults.title)+'</h3><p>'+safe(value.description||cfg.defaults.description)+'</p></article>';return;
+ }
+ const items=(bioModuleData[key]||[]).filter(x=>x.visible!==false);
+ if(!items.length){target.innerHTML='<div class="bio-module-empty">Ainda não há publicações nesta área. Acompanhe os canais oficiais da RCPV7 Rising para novidades.</div>';return;}
+ target.innerHTML=items.map(item=>'<article class="bio-module-card">'+(item.image?'<img loading="lazy" src="'+safe(item.image)+'" alt="">':'')+'<h3>'+safe(item.title)+'</h3><p>'+safe(item.description||'')+'</p><div class="bio-module-meta">'+['team','titles','season','date','status'].filter(k=>item[k]).map(k=>'<span>'+safe(moduleFieldLabels[k])+': '+safe(item[k])+'</span>').join('')+'</div>'+(item.link?'<a href="'+safe(item.link)+'" target="_blank" rel="noopener">Abrir conteúdo relacionado ↗</a>':'')+'</article>').join('');
+}
+async function uploadBioModuleImage(file,key){
+ if(!file)return '';
+ if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Use imagem JPG, PNG, WEBP ou GIF.');
+ if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const storagePath='bio/'+key+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(storagePath,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(storagePath).data.publicUrl;
+}
+Object.keys(bioModules).forEach(key=>{loadBioModule(key).catch(error=>{console.error('Módulo '+key,error);const target=$('bioPublic-'+key);if(target)target.innerHTML='<div class="bio-module-empty">Não foi possível carregar este conteúdo agora.</div>';});});
+document.querySelectorAll('[data-admin-tab]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===button));
+ document.querySelectorAll('[data-admin-panel]').forEach(x=>x.classList.toggle('active',x.dataset.adminPanel===button.dataset.adminTab));
+ if(bioModules[button.dataset.adminTab])renderModuleAdmin(button.dataset.adminTab);
+}));
+Object.keys(bioModules).forEach(renderModuleAdmin);
+function openBioModule(key){
+ const page=document.querySelector('[data-module-page="'+key+'"]');if(!page)return;
+ document.body.classList.add('bio-module-open');document.querySelectorAll('.bio-module-page').forEach(x=>x.classList.toggle('active',x===page));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeBioModule(){document.body.classList.remove('bio-module-open');document.querySelectorAll('.bio-module-page').forEach(x=>x.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-bio-page]').forEach(el=>el.addEventListener('click',event=>{event.preventDefault();openBioModule(el.dataset.bioPage);}));
+document.querySelectorAll('[data-bio-back]').forEach(el=>el.addEventListener('click',closeBioModule));
+
 /* Carrossel infinito estável do menu — sem reposicionamento durante o gesto */
 (function initInfiniteBioMenu(){
  const track=document.querySelector('nav.links');
@@ -808,6 +984,7 @@ foundersBack?.addEventListener('click',showBio);
    event.preventDefault();
    const href=link.getAttribute('href');
    if(href==='#bioFounders')document.getElementById('bioFoundersTab')?.click();
+   else if(link.dataset.bioPage)openBioModule(link.dataset.bioPage);
    else if(href && href!=='#')window.location.href=href;
   }
  },true);
