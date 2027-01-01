@@ -302,7 +302,7 @@ gamePlayer.addEventListener('click',event=>{if(event.target===gamePlayer)closeGa
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&gamePlayer.classList.contains('open'))closeGamePlayer();});
 async function uploadGameVideo(file){
  if(!file)return '';
- if(!/^video\\/(mp4|webm|quicktime)$/.test(file.type)&&! /\\.(mp4|webm|mov)$/i.test(file.name))throw new Error('Use um vídeo MP4, WEBM ou MOV.');
+ if(!/^video\/(mp4|webm|quicktime)$/.test(file.type)&&! /\.(mp4|webm|mov)$/i.test(file.name))throw new Error('Use um vídeo MP4, WEBM ou MOV.');
  if(file.size>150*1024*1024)throw new Error('O vídeo deve ter no máximo 150 MB.');
  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
  const path='bio/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
