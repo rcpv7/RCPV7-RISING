@@ -405,8 +405,11 @@ $('bioGameForm').addEventListener('submit',async event=>{
  }catch(error){
   bioGames=originalGames;renderGames();renderGamesAdmin();
   const reason=error?.message||String(error);
-  status.textContent='ERRO AO SALVAR: '+reason;
+  status.textContent='ERRO AO SALVAR GRANDE JOGO: '+reason;
+  status.style.cssText='display:block!important;color:#ffb4a9!important;background:#351714!important;border:1px solid #d85a4a!important;border-radius:10px!important;padding:12px!important;margin:12px 0!important;font-size:13px!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important';
+  status.scrollIntoView({behavior:'smooth',block:'center'});
   saveButton.textContent='Falha ao salvar';
+  alert('Não foi possível salvar o Grande Jogo.\n\nMotivo: '+reason);
  }finally{
   saveButton.disabled=false;
   if(saveButton.textContent!=='Falha ao salvar')saveButton.textContent=$('bioGameId').value?'Atualizar grande jogo':'Salvar grande jogo';
