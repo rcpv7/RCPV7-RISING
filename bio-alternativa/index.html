@@ -482,7 +482,7 @@ async function openAdmin(){
  try{
   bioRole=await getRole();
   if(!['owner','admin','moderator'].includes(bioRole)){status.textContent='Sua conta não tem permissão para editar esta seção.';return;}
-  await loadContent();renderAdmin();modal.classList.add('open');status.textContent='Acesso liberado. As alterações publicadas aparecem para todos.';
+  await loadContent();renderAdmin();modal.classList.add('open');await extraOpenAdmin();status.textContent='Acesso liberado. As alterações publicadas aparecem para todos.';
  }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message+' Verifique se a configuração CMS do Supabase foi executada.';}
 }
 access.addEventListener('click',openAdmin);
@@ -795,7 +795,7 @@ transparencia:[
 const EXTRA_DATA={noticias:[],tecnicos:[],campeoes:[],jogos:[],transparencia:EXTRA_DEFAULTS.transparencia.map(x=>({...x}))};
 let extraCurrentType='noticias',extraEditingId='';
 const extraForm=$('bioExtraAdminForm'),extraList=$('bioExtraAdminList'),extraStatus=$('bioExtraAdminStatus');
-function extraTier(n){n=Number(n)||0;if(n>=10)return{icon:'🦅',name:'ETERNO R7Z'};if(n>=7)return{icon:'👑',name:'ÍDOLO R7Z'};if(n>=5)return{icon:'🌟',name:'LENDA R7Z'};if(n>=3)return{icon:'⭐',name:'DESTAQUE R7Z'};return{icon:'🥇',name:'CAMPEÃO R7Z'};}
+function extraTier(n){n=Number(n)||0;if(n<1)return{icon:'',name:'TÍTULOS NÃO REGISTRADOS'};if(n>=10)return{icon:'🦅',name:'ETERNO R7Z'};if(n>=7)return{icon:'👑',name:'ÍDOLO R7Z'};if(n>=5)return{icon:'🌟',name:'LENDA R7Z'};if(n>=3)return{icon:'⭐',name:'DESTAQUE R7Z'};return{icon:'🥇',name:'CAMPEÃO R7Z'};}
 function extraEsc(v){return safe(v);}
 function extraField(name,label,type='text',placeholder='',required=false){return '<label>'+label+'<input name="'+name+'" type="'+type+'" '+(required?'required ':'')+' placeholder="'+extraEsc(placeholder)+'"></label>';}
 function extraArea(name,label,placeholder=''){return '<label>'+label+'<textarea name="'+name+'" placeholder="'+extraEsc(placeholder)+'"></textarea></label>';}
@@ -894,7 +894,7 @@ async function extraOpenAdmin(){
 const originalOpenAdmin=access.onclick;
 const extraAdminSection=$('bioExtraAdmin');
 if(extraAdminSection){const adminDialog=document.querySelector('.bio-admin-dialog');}
-access.addEventListener('click',()=>{setTimeout(()=>{if(modal.classList.contains('open'))extraOpenAdmin();},300);});
+/* O editor adicional é carregado dentro de openAdmin após a validação do papel administrativo. */
 const originalLoadContent=loadContent;
 async function loadAllExtra(){for(const type of Object.keys(EXTRA_KEYS)){try{await extraLoad(type);}catch(e){console.warn('Módulo alternativo '+type+':',e.message);}}}
 loadAllExtra();
