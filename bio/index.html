@@ -341,6 +341,12 @@ body.bio-module-open .page{padding-top:14px}
 .bio-admin-panel[data-admin-panel="campeonatos"] .bio-admin-form,.bio-admin-panel[data-admin-panel="grandes-jogos"] #bioGamesAdmin,.bio-admin-panel[data-admin-panel="comunidade"] #bioCommunityAdmin{max-width:100%}
 @media(min-width:520px){.bio-admin-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.bio-admin-overview{display:flex;align-items:center;justify-content:space-between;gap:14px}.bio-admin-kpis{min-width:210px;margin:0}}
 
+
+.bio-latest-updates{margin:14px 0 18px;padding:13px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(120deg,#251116,#111813 70%,#10251a)}
+.bio-latest-head{display:grid;gap:3px;margin-bottom:9px}.bio-latest-head span{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#83dfa0}.bio-latest-head strong{font:900 21px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.bio-latest-updates article{padding:9px 0;border-top:1px solid #ffffff17}.bio-latest-updates article small{font-size:8px;color:#8be3a4;font-weight:800}.bio-latest-updates article b{display:block;margin:3px 0;font:800 15px 'Barlow Condensed',sans-serif}.bio-latest-updates article p{margin:0;color:#c3ccc5;font-size:10px;line-height:1.55}
+body.bio-module-open #bioLatestUpdates{display:none}
+
 </style>
 </head>
 <body>
@@ -414,7 +420,7 @@ body.bio-module-open .page{padding-top:14px}
   <section class="bio-admin-dialog">
     <header class="bio-admin-head"><div><small>RCPV7 RISING · GERENCIAMENTO</small><h3 id="bioAdminTitle">Editar campeonatos</h3></div><button class="bio-admin-close" id="bioAdminClose" type="button" aria-label="Voltar para a Bio"><span aria-hidden="true">←</span><span>Voltar para a Bio</span></button></header>
 <nav class="bio-admin-tabs" aria-label="Módulos administrativos"><button type="button" class="bio-admin-tab active" data-admin-tab="campeonatos">Campeonatos</button><button type="button" class="bio-admin-tab" data-admin-tab="grandes-jogos">Grandes jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="comunidade">Comunidade</button><button type="button" class="bio-admin-tab" data-admin-tab="transparencia">Transparência</button><button type="button" class="bio-admin-tab" data-admin-tab="noticias">Notícias</button><button type="button" class="bio-admin-tab" data-admin-tab="tecnicos">Técnicos históricos</button><button type="button" class="bio-admin-tab" data-admin-tab="campeoes">Vitrine dos campeões</button><button type="button" class="bio-admin-tab" data-admin-tab="jogos">Central de jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="imprensa">Sala de imprensa</button><button type="button" class="bio-admin-tab" data-admin-tab="memorias">Memórias RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="artilharia">Artilharia histórica</button><button type="button" class="bio-admin-tab" data-admin-tab="recordes">Recordes RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="selecao">Seleção da rodada</button><button type="button" class="bio-admin-tab" data-admin-tab="premios">Prêmios da temporada</button><button type="button" class="bio-admin-tab" data-admin-tab="estatisticas">Estatísticas</button></nav>
-<div class="bio-admin-overview" id="bioAdminOverview"><div><small>PAINEL DE CONTROLE</small><strong>Central de gestão RCPV7</strong><span>Organize conteúdo, revise publicações e acompanhe as áreas do portal.</span></div><div class="bio-admin-kpis" id="bioAdminKpis"></div></div>
+<div class="bio-admin-overview" id="bioAdminOverview"><div><small>PAINEL DE CONTROLE</small><strong>Central de gestão RCPV7</strong><span>Organize conteúdo, revise publicações e acompanhe as áreas do portal.</span></div><div class="bio-admin-kpis" id="bioAdminKpis"></div><div class="bio-admin-history" id="bioAdminHistory"><small>HISTÓRICO DE ALTERAÇÕES</small><span>As alterações administrativas serão listadas aqui.</span></div></div>
     <div class="bio-admin-panel active" data-admin-panel="campeonatos">
     <form class="bio-admin-form" id="bioChampForm">
       <input type="hidden" id="bioChampId">
@@ -555,7 +561,7 @@ async function openAdmin(){
  try{
   bioRole=await getRole();
   if(!['owner','admin','moderator'].includes(bioRole)){status.textContent='Sua conta não tem permissão para editar esta seção.';return;}
-  await loadContent();renderAdmin();Object.keys(bioModules).forEach(key=>{loadBioModule(key).then(()=>renderModuleAdmin(key)).catch(error=>console.error('Admin módulo '+key,error));});modal.classList.add('open');status.textContent='Acesso liberado. Escolha uma aba para gerenciar cada área da Bio.';
+  await loadContent();renderAdmin();Object.keys(bioModules).forEach(key=>{loadBioModule(key).then(()=>renderModuleAdmin(key)).catch(error=>console.error('Admin módulo '+key,error));});await loadBioAdminHistory();modal.classList.add('open');status.textContent='Acesso liberado. Escolha uma aba para gerenciar cada área da Bio.';
  }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message+' Verifique se a configuração CMS do Supabase foi executada.';}
 }
 access.addEventListener('click',openAdmin);
@@ -986,6 +992,18 @@ Object.assign(moduleFieldLabels,{category:'Categoria / tipo',goals:'Gols',record
 /* Carregamento público das novas áreas, indicadores e histórico editorial */
 const expandedModuleKeys=['imprensa','memorias','artilharia','recordes','selecao','premios','estatisticas'];
 expandedModuleKeys.forEach(key=>loadBioModule(key).catch(error=>{console.error('Falha ao carregar '+key,error);const box=$('bioPublic-'+key);if(box)box.innerHTML='<div class="bio-module-empty">Não foi possível carregar esta área agora.</div>';}));
+
+async function loadBioAdminHistory(){
+ const target=$('bioAdminHistory');if(!target)return;
+ try{
+  const keys=Object.values(bioModules).map(x=>'bio_history_'+x.key);
+  const {data,error}=await bioSupabase.from('site_content').select('content_key,content_value').in('content_key',keys);
+  if(error)throw error;
+  const entries=(data||[]).flatMap(row=>(row.content_value?.entries||[]).map(entry=>({...entry,source:row.content_key}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,6);
+  target.innerHTML='<small>HISTÓRICO DE ALTERAÇÕES</small>'+(entries.length?entries.map(entry=>'<span>'+safe(entry.summary)+' · '+new Date(entry.at).toLocaleString('pt-BR')+'</span>').join(''):'<span>Nenhuma alteração registrada ainda.</span>');
+ }catch(error){target.innerHTML='<small>HISTÓRICO DE ALTERAÇÕES</small><span>Histórico ficará disponível após a primeira alteração registrada.</span>';}
+}
+
 function refreshBioAdminOverview(){
  const box=$('bioAdminKpis');if(!box)return;
  const all=Object.keys(bioModules).flatMap(key=>(bioModuleData[key]&&bioModules[key].kind==='list'?bioModuleData[key]:[]));
@@ -996,7 +1014,16 @@ function refreshBioAdminOverview(){
 }
 const previousOpenAdmin=access.onclick;
 const refreshOriginalLoad=loadBioModule;
-loadBioModule=async function(key){await refreshOriginalLoad(key);refreshBioAdminOverview();};
+loadBioModule=async function(key){await refreshOriginalLoad(key);refreshBioAdminOverview();renderLatestBioUpdates();};
+
+function renderLatestBioUpdates(){
+ const nav=document.querySelector('nav.links');if(!nav)return;
+ let panel=document.getElementById('bioLatestUpdates');
+ if(!panel){panel=document.createElement('section');panel.id='bioLatestUpdates';panel.className='bio-latest-updates';nav.after(panel);}
+ const items=['imprensa','noticias'].flatMap(key=>(bioModuleData[key]||[]).filter(x=>x.visible!==false&&x.status!=='draft'&&x.status!=='trash')).sort((a,b)=>String(b.date||b.updated_at||'').localeCompare(String(a.date||a.updated_at||''))).slice(0,3);
+ panel.innerHTML='<div class="bio-latest-head"><span>ATUALIZAÇÕES RCPV7</span><strong>Últimos comunicados</strong></div>'+(items.length?items.map(item=>'<article><small>'+(safe(item.category||'COMUNICADO'))+(item.date?' · '+safe(item.date):'')+'</small><b>'+safe(item.title)+'</b><p>'+safe(item.description||'')+'</p></article>').join(''):'<p class="module-help">As novidades oficiais aparecerão aqui quando forem publicadas.</p>');
+}
+
 const previousSaveBioModule=saveBioModule;
 saveBioModule=async function(key,value){
  const cfg=bioModules[key];
