@@ -276,7 +276,8 @@ body.bio-extra-view .bio-extra-link{border-color:#55bd70;background:linear-gradi
 /* RCPV7_MENU_INFINITE_V2 — menu em carrossel infinito e páginas independentes */
 .links{display:block;position:relative;margin-top:24px;padding:0 0 8px}
 .bio-menu-heading{text-align:center;margin:0 0 9px;color:#9eaaa1;font:800 10px 'Barlow Condensed',sans-serif;letter-spacing:2px}
-.bio-menu-viewport{position:relative;overflow:hidden;min-height:164px;padding:12px 0 19px;touch-action:pan-y;perspective:1100px}
+.bio-menu-viewport{position:relative;overflow:hidden;min-height:164px;padding:12px 0 19px;touch-action:pan-y;perspective:1100px;cursor:grab;user-select:none;-webkit-user-select:none}
+.bio-menu-viewport:active{cursor:grabbing}
 .bio-menu-track{display:flex;align-items:center;gap:0;will-change:transform;transition:transform .62s cubic-bezier(.2,.8,.2,1)}
 .bio-menu-track>.link{position:relative;flex:0 0 calc(90% - 10px);width:calc(90% - 10px);min-height:136px;margin-left:-30px;padding:16px 18px;opacity:.76;transform:translateY(8px) scale(.92) rotate(1.5deg);filter:brightness(.82);z-index:1;transition:transform .62s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s,box-shadow .45s;border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(112deg,rgba(120,22,30,.88) 0%,rgba(25,30,28,.97) 48%,rgba(18,91,48,.88) 100%);box-shadow:0 12px 28px #0009}
 .bio-menu-track>.link:first-child{margin-left:0}
@@ -287,9 +288,7 @@ body.bio-extra-view .bio-extra-link{border-color:#55bd70;background:linear-gradi
 .bio-menu-track>.link .symbol svg{width:26px;height:26px}
 .bio-menu-track>.link .label strong{font-size:14px;letter-spacing:.45px}
 .bio-menu-track>.link .label small{font-size:10px;line-height:1.35}
-.bio-menu-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:-2px}
-.bio-menu-controls button{width:35px;height:35px;border:1px solid #ffffff35;border-radius:50%;background:#111a14;color:#fff;font-size:20px;line-height:1}
-.bio-menu-dots{display:flex;gap:5px;align-items:center;justify-content:center}
+.bio-menu-dots{display:flex;gap:5px;align-items:center;justify-content:center;margin-top:8px}
 .bio-menu-dots button{width:5px;height:5px;padding:0;border:0;border-radius:10px;background:#647168}
 .bio-menu-dots button[aria-current="true"]{width:18px;background:#69d58a}
 .bio-menu-hint{text-align:center;color:#859188;font-size:9px;letter-spacing:.7px;margin:7px 0 0}
@@ -946,17 +945,14 @@ function closeExtraPage(){document.body.classList.remove('bio-extra-view');docum
  const viewport=document.createElement('div');viewport.className='bio-menu-viewport';viewport.setAttribute('aria-label','Menu de navegação em carrossel');
  const track=document.createElement('div');track.className='bio-menu-track';
  const heading=document.createElement('div');heading.className='bio-menu-heading';heading.textContent='EXPLORE A RCPV7 RISING';
- const controls=document.createElement('div');controls.className='bio-menu-controls';
- const prev=document.createElement('button');prev.type='button';prev.setAttribute('aria-label','Opção anterior');prev.textContent='‹';
  const dots=document.createElement('div');dots.className='bio-menu-dots';
- const next=document.createElement('button');next.type='button';next.setAttribute('aria-label','Próxima opção');next.textContent='›';
- const hint=document.createElement('p');hint.className='bio-menu-hint';hint.textContent='DESLIZE PARA EXPLORAR · TOQUE NO CARTÃO PARA ACESSAR';
+ const hint=document.createElement('p');hint.className='bio-menu-hint';hint.textContent='ARRASTE COM O DEDO PARA EXPLORAR · TOQUE PARA ACESSAR';
  const count=originals.length;
  const makeClone=(el,kind)=>{const c=el.cloneNode(true);c.dataset.clone=kind;c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('tabindex','-1');return c;};
  track.append(makeClone(originals[count-1],'before'));
  originals.forEach(el=>track.append(el));
  track.append(makeClone(originals[0],'after'));
- viewport.append(track);nav.replaceChildren(heading,viewport,controls,hint);controls.append(prev,dots,next);
+ viewport.append(track);nav.replaceChildren(heading,viewport,dots,hint);
  let index=0,position=0,startX=0,dragX=0,dragging=false;
  const step=()=>{const card=track.children[1];return card?card.getBoundingClientRect().width-34:0;};
  const render=(animate=true)=>{
@@ -968,12 +964,13 @@ function closeExtraPage(){document.body.classList.remove('bio-extra-view');docum
  for(let i=0;i<count;i++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Ir para opção '+(i+1));d.addEventListener('click',()=>go(i));dots.append(d);}
  function go(nextIndex){const old=index;index=(nextIndex+count)%count;if(old===count-1&&index===0)position=count+1;else if(old===0&&index===count-1)position=0;else position=index+1;render(true);}
  function move(delta){go(index+delta);}
- prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
  track.addEventListener('transitionend',()=>{if(position===0){position=count;render(false);}else if(position===count+1){position=1;render(false);}});
- viewport.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;dragging=true;startX=e.clientX;dragX=0;track.style.transition='none';viewport.setPointerCapture?.(e.pointerId);});
- viewport.addEventListener('pointermove',e=>{if(!dragging)return;dragX=e.clientX-startX;track.style.transform='translate3d('+(-position*step()+dragX)+'px,0,0)';});
+ let dragged=false;
+ viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;dragged=false;startX=e.clientX;dragX=0;track.style.transition='none';viewport.setPointerCapture?.(e.pointerId);});
+ viewport.addEventListener('pointermove',e=>{if(!dragging)return;dragX=e.clientX-startX;if(Math.abs(dragX)>7)dragged=true;track.style.transform='translate3d('+(-position*step()+dragX)+'px,0,0)';});
  const endDrag=()=>{if(!dragging)return;dragging=false;if(Math.abs(dragX)>35)move(dragX<0?1:-1);else render(true);};
  viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
+ viewport.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation();dragged=false;}},true);
  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>render(false),100);});
  // Clone cards navigate exactly like their original; internal destinations become independent route views.
  function route(type,kind='extra'){
