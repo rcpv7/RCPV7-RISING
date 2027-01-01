@@ -5,12 +5,12 @@ values (
   'rcpv7-videos',
   'rcpv7-videos',
   true,
-  157286400,
+  52428800,
   array['video/mp4','video/webm','video/quicktime']
 )
 on conflict (id) do update
 set public = true,
-    file_size_limit = 157286400,
+    file_size_limit = 52428800,
     allowed_mime_types = array['video/mp4','video/webm','video/quicktime'];
 
 drop policy if exists rcpv7_videos_public_read on storage.objects;
