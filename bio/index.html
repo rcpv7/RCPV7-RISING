@@ -67,6 +67,16 @@
 #bioGamesAdminPanel.open{display:block}
 @media(max-width:390px){#bioGreatGames{grid-template-columns:1fr}}
 
+#bioCommunity{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bioCommunity .bio-champ-card{min-height:145px}
+#bioCommunityAdmin{margin-top:16px;border-top:1px solid #ffffff20;padding-top:15px}
+#bioCommunityAdmin h4{font:900 21px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 10px}
+#bioCommunityAdminToggle{width:100%;border:1px solid #ffffff2a;border-radius:9px;background:#183d26;color:#fff;padding:11px;font-weight:800;font-size:11px}
+#bioCommunityAdminPanel{display:none;margin-top:12px}
+#bioCommunityAdminPanel.open{display:block}
+@media(max-width:390px){#bioCommunity{grid-template-columns:1fr}}
+
+
 </style>
 </head>
 <body>
@@ -94,7 +104,7 @@
   <div class="photo-grid">
     <div id="bioChampionships" aria-live="polite"><div class="bio-champ-empty">Carregando campeonatos...</div></div>
     <div id="bioGreatGames" aria-live="polite"><div class="bio-champ-empty">Carregando grandes jogos...</div></div>
-    <div class="photo-slot wide"><strong>NOSSA COMUNIDADE</strong><small>Espaço para fotos da tropa e dos momentos especiais</small></div>
+    <div id="bioCommunity" class="bio-community-grid" aria-live="polite"><div class="bio-champ-empty">Carregando momentos da comunidade...</div></div>
   </div>
   <p class="gallery-note">Galeria preparada para receber as fotos oficiais da RCPV7 Rising.</p>
 </section>
@@ -130,6 +140,22 @@
           <div class="bio-admin-actions"><button type="submit" id="bioGameSave">Salvar grande jogo</button><button class="secondary" type="button" id="bioGameClear">Limpar formulário</button></div>
         </form>
         <div class="bio-admin-list" id="bioGamesAdminList"></div>
+      </div>
+    </section>
+    <section id="bioCommunityAdmin">
+      <h4>Gerenciar nossa comunidade</h4>
+      <button type="button" id="bioCommunityAdminToggle">ABRIR GERENCIAMENTO DA COMUNIDADE</button>
+      <div id="bioCommunityAdminPanel">
+        <form class="bio-admin-form" id="bioCommunityForm">
+          <input type="hidden" id="bioCommunityId">
+          <label>Título do momento<input id="bioCommunityTitle" maxlength="100" required placeholder="Ex.: Resenha da tropa"></label>
+          <label>Descrição<textarea id="bioCommunityDescription" maxlength="260" placeholder="Conte um pouco sobre esse momento..."></textarea></label>
+          <label>Imagem (URL)<input id="bioCommunityImage" type="url" placeholder="https://..."></label>
+          <label>Ou enviar imagem<input id="bioCommunityFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+          <label>Link opcional (álbum, vídeo ou publicação)<input id="bioCommunityLink" type="url" placeholder="https://..."></label>
+          <div class="bio-admin-actions"><button type="submit" id="bioCommunitySave">Salvar momento</button><button class="secondary" type="button" id="bioCommunityClear">Limpar formulário</button></div>
+        </form>
+        <div class="bio-admin-list" id="bioCommunityAdminList"></div>
       </div>
     </section>
   </section>
@@ -278,6 +304,69 @@ $('bioGameForm').addEventListener('submit',async event=>{
   if(await saveGames('Grande jogo salvo e publicado.'))clearGameForm();
  }catch(error){status.textContent='Não foi possível salvar: '+error.message;}
 });
+
+const communityKey='bio_comunidade';
+let bioCommunityItems=[];
+function renderCommunity(){
+ const target=$('bioCommunity');if(!target)return;
+ const visible=bioCommunityItems.filter(x=>x.visible!==false);
+ if(!visible.length){target.innerHTML='<div class="bio-champ-empty">Os momentos da nossa comunidade serão publicados aqui.</div>';return;}
+ target.innerHTML=visible.map(item=>{
+  const image=item.image?'<img loading="lazy" src="'+safe(item.image)+'" alt="">':'';
+  const body=image+'<strong>'+safe(item.title)+'</strong><small>'+safe(item.description||'Um momento especial da comunidade RCPV7 Rising.')+'</small>';
+  return item.link?'<a class="bio-champ-card" href="'+safe(item.link)+'" target="_blank" rel="noopener">'+body+'</a>':'<article class="bio-champ-card">'+body+'</article>';
+ }).join('');
+}
+async function loadCommunity(){
+ const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',communityKey).maybeSingle();
+ if(error)throw error;
+ bioCommunityItems=Array.isArray(data?.content_value?.items)?data.content_value.items:[];
+ renderCommunity();
+}
+function clearCommunityForm(){ $('bioCommunityForm').reset();$('bioCommunityId').value='';$('bioCommunitySave').textContent='Salvar momento';}
+function renderCommunityAdmin(){
+ const target=$('bioCommunityAdminList');
+ target.innerHTML=bioCommunityItems.length?bioCommunityItems.map(item=>'<div class="bio-admin-item">'+(item.image?'<img src="'+safe(item.image)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2748%27/%3E">')+'<div><strong>'+safe(item.title)+'</strong><small>'+(item.visible===false?'Oculto':'Publicado')+'</small></div><div class="bio-item-actions"><button type="button" data-community-edit="'+safe(item.id)+'">Editar</button><button type="button" class="secondary" data-community-toggle="'+safe(item.id)+'">'+(item.visible===false?'Publicar':'Ocultar')+'</button><button type="button" class="danger" data-community-delete="'+safe(item.id)+'">Excluir</button></div></div>').join(''):'<p style="color:#a5ada7;font-size:11px">Nenhum momento cadastrado ainda.</p>';
+ target.querySelectorAll('[data-community-edit]').forEach(button=>button.addEventListener('click',()=>{const item=bioCommunityItems.find(x=>x.id===button.dataset.communityEdit);if(!item)return;$('bioCommunityId').value=item.id;$('bioCommunityTitle').value=item.title||'';$('bioCommunityDescription').value=item.description||'';$('bioCommunityImage').value=item.image||'';$('bioCommunityLink').value=item.link||'';$('bioCommunitySave').textContent='Atualizar momento';$('bioCommunityForm').scrollIntoView({behavior:'smooth',block:'start'});}));
+ target.querySelectorAll('[data-community-toggle]').forEach(button=>button.addEventListener('click',async()=>{const item=bioCommunityItems.find(x=>x.id===button.dataset.communityToggle);if(!item)return;item.visible=item.visible===false;await saveCommunity(item.visible?'Momento publicado.':'Momento ocultado.');}));
+ target.querySelectorAll('[data-community-delete]').forEach(button=>button.addEventListener('click',async()=>{const item=bioCommunityItems.find(x=>x.id===button.dataset.communityDelete);if(!item||!confirm('Excluir "'+item.title+'" da comunidade?'))return;bioCommunityItems=bioCommunityItems.filter(x=>x.id!==item.id);await saveCommunity('Momento excluído.');}));
+}
+async function saveCommunity(message){
+ status.textContent='Salvando conteúdo da comunidade...';
+ const {data:{user}}=await bioSupabase.auth.getUser();
+ const {error}=await bioSupabase.from('site_content').upsert({content_key:communityKey,content_value:{items:bioCommunityItems},updated_at:new Date().toISOString(),updated_by:user?.id||null},{onConflict:'content_key'});
+ if(error){status.textContent='Falha ao salvar comunidade: '+error.message;return false;}
+ renderCommunity();renderCommunityAdmin();status.textContent=message||'Conteúdo da comunidade atualizado.';return true;
+}
+async function uploadCommunityImage(file){
+ if(!file)return '';
+ if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Use uma imagem JPG, PNG, WEBP ou GIF.');
+ if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path='bio/comunidade/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;
+ return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
+}
+$('bioCommunityAdminToggle').addEventListener('click',async()=>{
+ const panel=$('bioCommunityAdminPanel');panel.classList.toggle('open');
+ if(panel.classList.contains('open')){try{await loadCommunity();renderCommunityAdmin();status.textContent='Gerencie aqui os momentos da comunidade.';}catch(error){status.textContent='Falha ao carregar comunidade: '+error.message;}}
+});
+$('bioCommunityClear').addEventListener('click',clearCommunityForm);
+$('bioCommunityForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ try{
+  const title=$('bioCommunityTitle').value.trim();if(!title){status.textContent='Informe o título do momento.';return;}
+  let image=$('bioCommunityImage').value.trim();const file=$('bioCommunityFile').files[0];
+  if(file)image=await uploadCommunityImage(file);
+  const id=$('bioCommunityId').value||('community-'+Date.now());const previous=bioCommunityItems.find(x=>x.id===id);
+  const item={id,title,description:$('bioCommunityDescription').value.trim(),image:image||(previous?.image||''),link:$('bioCommunityLink').value.trim(),visible:previous?.visible!==false,updated_at:new Date().toISOString()};
+  bioCommunityItems=previous?bioCommunityItems.map(x=>x.id===id?item:x):[...bioCommunityItems,item];
+  if(await saveCommunity('Momento salvo e publicado.'))clearCommunityForm();
+ }catch(error){status.textContent='Não foi possível salvar: '+error.message;}
+});
+loadCommunity().catch(error=>{console.error('Bio RCPV7 comunidade:',error);const target=$('bioCommunity');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os momentos da comunidade agora.</div>';});
+
 loadGames().catch(error=>{console.error('Bio RCPV7 grandes jogos:',error);const target=$('bioGreatGames');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os grandes jogos agora.</div>';});
 
 loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$('bioChampionships');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os campeonatos agora.</div>';});
