@@ -18,6 +18,44 @@
 .links{display:grid;gap:12px;margin-top:22px}.link{display:flex;align-items:center;gap:15px;min-height:68px;padding:13px 17px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(110deg,#141a17,#101318);color:white;text-decoration:none;box-shadow:0 8px 22px #0005;transition:transform .18s,border-color .18s,background .18s}.link:active{transform:scale(.985)}.link:hover{border-color:#55bd70;background:linear-gradient(110deg,#1b2a20,#15191c)}.symbol{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:#16a34a24;color:#69d58a;font-size:22px;font-weight:800}.link:nth-child(3) .symbol{background:#e11d2a24;color:#ff6971}.label{flex:1}.label strong{display:block;font-size:14px;letter-spacing:.3px}.label small{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.6px}.arrow{font-size:23px;color:#a8b4aa}
 .gallery{margin-top:30px}.section-head{text-align:center;margin-bottom:14px}.eyebrow{color:#69d58a;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase}.section-head h2{font:900 30px/.95 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:6px 0;color:#fff}.section-head p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo-slot{position:relative;min-height:132px;overflow:hidden;border:1px solid #ffffff25;border-radius:13px;background:radial-gradient(circle at 50% 110%,#16733a88,transparent 50%),linear-gradient(145deg,#291014,#101512 55%,#0c2014);display:flex;flex-direction:column;justify-content:flex-end;padding:13px;box-shadow:0 9px 24px #0006}.photo-slot:before{content:'✦';position:absolute;top:13px;right:14px;color:#e9c35d;font-size:20px;text-shadow:0 0 15px #e9c35d88}.photo-slot:after{content:'';position:absolute;left:-20%;right:-20%;top:48%;height:1px;background:linear-gradient(90deg,transparent,#e11d2a99,#16a34a99,transparent);transform:rotate(-13deg)}.photo-slot strong{position:relative;z-index:1;font:800 16px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.5px}.photo-slot small{position:relative;z-index:1;color:#c2cbc4;font-size:9px;margin-top:5px}.photo-slot.wide{grid-column:1/-1;min-height:112px;background:radial-gradient(ellipse at 50% 120%,#1a8b4388,transparent 55%),linear-gradient(120deg,#111b15,#201014,#101512)}.gallery-note{text-align:center;color:#87928a;font-size:10px;line-height:1.5;margin:12px 8px 0}.tagline{text-align:center;color:#87928a;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:2px;margin:24px 0 0}.tagline b{color:var(--red)}
 @media(min-width:700px){.page{padding-top:34px}.art{max-height:570px}.link:hover{transform:translateY(-2px)}}
+
+/* Editor administrativo da seção Campeonatos */
+#bioAdminAccess{display:block;margin:18px auto 0;padding:9px 14px;border:1px solid #ffffff24;border-radius:9px;background:#111a14;color:#b8c5ba;font:700 10px Inter,Arial,sans-serif;letter-spacing:.7px}
+#bioChampionships{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;background:none;border:0;box-shadow:none;min-height:0}
+.bio-champ-card{position:relative;min-height:132px;overflow:hidden;border:1px solid #ffffff25;border-radius:13px;background:linear-gradient(145deg,#291014,#101512 55%,#0c2014);display:flex;flex-direction:column;justify-content:flex-end;padding:13px;text-decoration:none;color:#fff;box-shadow:0 9px 24px #0006}
+.bio-champ-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.bio-champ-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#050807eF)}
+.bio-champ-card strong,.bio-champ-card small{position:relative;z-index:1}
+.bio-champ-card strong{font:800 17px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.bio-champ-card small{color:#d0d8d1;font-size:10px;line-height:1.45;margin-top:5px}
+.bio-champ-card .bio-arrow{position:absolute;z-index:2;right:12px;top:10px;font-size:20px}
+.bio-champ-empty{grid-column:1/-1;text-align:center;padding:22px 12px;border:1px dashed #ffffff30;border-radius:13px;color:#a5ada7;font-size:11px}
+#bioAdminModal{position:fixed;z-index:10000;inset:0;display:none;align-items:center;justify-content:center;padding:14px;background:#000b;backdrop-filter:blur(8px)}
+#bioAdminModal.open{display:flex}
+.bio-admin-dialog{width:min(100%,520px);max-height:min(92vh,850px);overflow:auto;border:1px solid #ffffff24;border-radius:17px;background:#101511;padding:19px;box-shadow:0 24px 80px #000c}
+.bio-admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bio-admin-head h3{font:900 27px/.95 'Barlow Condensed',sans-serif;margin:0;text-transform:uppercase}
+.bio-admin-head small{color:#69d58a;font:800 10px Inter,sans-serif;letter-spacing:1.5px}
+.bio-admin-close{border:0;background:#ffffff12;color:#fff;border-radius:8px;width:36px;height:36px;font-size:20px}
+.bio-admin-form{display:grid;gap:10px}
+.bio-admin-form label{display:grid;gap:5px;color:#c6d0c8;font-size:11px;font-weight:700}
+.bio-admin-form input,.bio-admin-form textarea{width:100%;border:1px solid #ffffff24;border-radius:9px;background:#080c09;color:#fff;padding:11px;font:12px Inter,sans-serif}
+.bio-admin-form textarea{min-height:72px;resize:vertical}
+.bio-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.bio-admin-actions button,.bio-item-actions button{border:1px solid #ffffff25;border-radius:9px;background:#176b36;color:#fff;padding:10px 13px;font-weight:800;font-size:11px}
+.bio-admin-actions .secondary,.bio-item-actions .secondary{background:#202722}
+.bio-admin-actions .danger,.bio-item-actions .danger{background:#8e2028}
+.bio-admin-list{display:grid;gap:8px;margin-top:18px}
+.bio-admin-item{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #ffffff1b;border-radius:10px;background:#ffffff08}
+.bio-admin-item img{width:48px;height:48px;object-fit:cover;border-radius:7px;background:#222}
+.bio-admin-item div:first-of-type{flex:1;min-width:0}
+.bio-admin-item strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.bio-admin-item small{display:block;color:#9ba69e;font-size:10px;margin-top:3px}
+.bio-item-actions{display:flex;gap:5px;flex-wrap:wrap}
+.bio-item-actions button{padding:7px 9px}
+#bioAdminStatus{font-size:11px;line-height:1.5;color:#aeb9b0;min-height:16px;margin:9px 0 0}
+@media(max-width:390px){#bioChampionships{grid-template-columns:1fr}.bio-champ-card{min-height:150px}.bio-item-actions{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -43,13 +81,126 @@
   </article>
   <div class="section-head"><span class="eyebrow">Nossa história em campo</span><h2>Momentos RCPV7</h2><p>Campeonatos, partidas e a resenha que fazem nossa comunidade.</p></div>
   <div class="photo-grid">
-    <div class="photo-slot"><strong>CAMPEONATOS</strong><small>Espaço para fotos das competições</small></div>
+    <div id="bioChampionships" aria-live="polite"><div class="bio-champ-empty">Carregando campeonatos...</div></div>
     <div class="photo-slot"><strong>GRANDES JOGOS</strong><small>Espaço para fotos das partidas</small></div>
     <div class="photo-slot wide"><strong>NOSSA COMUNIDADE</strong><small>Espaço para fotos da tropa e dos momentos especiais</small></div>
   </div>
   <p class="gallery-note">Galeria preparada para receber as fotos oficiais da RCPV7 Rising.</p>
 </section>
 <p class="tagline">MAIS QUE UM CAMPEONATO, <b>UMA FAMÍLIA!</b></p>
+
+<button id="bioAdminAccess" type="button">ÁREA DA ORGANIZAÇÃO</button>
+<div id="bioAdminModal" role="dialog" aria-modal="true" aria-labelledby="bioAdminTitle">
+  <section class="bio-admin-dialog">
+    <header class="bio-admin-head"><div><small>RCPV7 RISING · GERENCIAMENTO</small><h3 id="bioAdminTitle">Editar campeonatos</h3></div><button class="bio-admin-close" id="bioAdminClose" type="button" aria-label="Fechar">×</button></header>
+    <form class="bio-admin-form" id="bioChampForm">
+      <input type="hidden" id="bioChampId">
+      <label>Nome do campeonato<input id="bioChampTitle" maxlength="80" required placeholder="Ex.: Brasileirão RCPV7"></label>
+      <label>Descrição<textarea id="bioChampDescription" maxlength="240" placeholder="Informações sobre a competição..."></textarea></label>
+      <label>Imagem (URL)<input id="bioChampImage" type="url" placeholder="https://..."></label>
+      <label>Ou enviar imagem<input id="bioChampFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      <label>Link para inscrição, regulamento ou página<input id="bioChampLink" type="url" placeholder="https://..."></label>
+      <div class="bio-admin-actions"><button type="submit" id="bioChampSave">Salvar campeonato</button><button class="secondary" type="button" id="bioChampClear">Limpar formulário</button></div>
+    </form>
+    <p id="bioAdminStatus" role="status"></p>
+    <div class="bio-admin-list" id="bioAdminList"></div>
+  </section>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const bioSupabase = createClient('https://nkbgplqtcykfzdywhool.supabase.co','sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0');
+const bioKey='bio_campeonatos';
+const access=document.getElementById('bioAdminAccess');
+const modal=document.getElementById('bioAdminModal');
+const status=document.getElementById('bioAdminStatus');
+const form=document.getElementById('bioChampForm');
+const list=document.getElementById('bioAdminList');
+const $=id=>document.getElementById(id);
+let bioItems=[];
+let bioRole=null;
+const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderPublic(){
+ const target=$('bioChampionships');
+ if(!target)return;
+ if(!bioItems.length){target.innerHTML='<div class="bio-champ-empty">As próximas competições da RCPV7 serão divulgadas aqui.</div>';return;}
+ target.innerHTML=bioItems.filter(x=>x.visible!==false).map(item=>{
+  const content='<span class="bio-arrow">↗</span>'+(item.image?'<img loading="lazy" src="'+safe(item.image)+'" alt="">':'')+'<strong>'+safe(item.title)+'</strong><small>'+safe(item.description||'Acompanhe as novidades da competição.')+'</small>';
+  return item.link?'<a class="bio-champ-card" href="'+safe(item.link)+'" target="_blank" rel="noopener">'+content+'</a>':'<article class="bio-champ-card">'+content+'</article>';
+ }).join('')||'<div class="bio-champ-empty">Nenhum campeonato publicado no momento.</div>';
+}
+async function loadContent(){
+ const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',bioKey).maybeSingle();
+ if(error)throw error;
+ bioItems=Array.isArray(data?.content_value?.items)?data.content_value.items:[];
+ renderPublic();
+}
+async function getRole(){
+ const {data,error}=await bioSupabase.rpc('current_admin_role');
+ if(error)throw error;
+ return String(data||'').toLowerCase();
+}
+function clearForm(){form.reset();$('bioChampId').value='';$('bioChampSave').textContent='Salvar campeonato';}
+function renderAdmin(){
+ list.innerHTML=bioItems.length?bioItems.map(item=>'<div class="bio-admin-item">'+(item.image?'<img src="'+safe(item.image)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2748%27/%3E">')+'<div><strong>'+safe(item.title)+'</strong><small>'+(item.visible===false?'Oculto':'Publicado')+'</small></div><div class="bio-item-actions"><button type="button" data-edit="'+safe(item.id)+'">Editar</button><button type="button" class="secondary" data-toggle="'+safe(item.id)+'">'+(item.visible===false?'Publicar':'Ocultar')+'</button><button type="button" class="danger" data-delete="'+safe(item.id)+'">Excluir</button></div></div>').join(''):'<p style="color:#a5ada7;font-size:11px">Nenhum campeonato cadastrado ainda.</p>';
+ list.querySelectorAll('[data-edit]').forEach(button=>button.addEventListener('click',()=>{const item=bioItems.find(x=>x.id===button.dataset.edit);if(!item)return;$('bioChampId').value=item.id;$('bioChampTitle').value=item.title||'';$('bioChampDescription').value=item.description||'';$('bioChampImage').value=item.image||'';$('bioChampLink').value=item.link||'';$('bioChampSave').textContent='Atualizar campeonato';form.scrollIntoView({behavior:'smooth',block:'start'});}));
+ list.querySelectorAll('[data-toggle]').forEach(button=>button.addEventListener('click',async()=>{const item=bioItems.find(x=>x.id===button.dataset.toggle);if(!item)return;item.visible=item.visible===false;await saveItems(item.visible?'Campeonato publicado.':'Campeonato ocultado.');}));
+ list.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',async()=>{const item=bioItems.find(x=>x.id===button.dataset.delete);if(!item||!confirm('Excluir "'+item.title+'"?'))return;bioItems=bioItems.filter(x=>x.id!==item.id);await saveItems('Campeonato excluído.');}));
+}
+async function saveItems(message){
+ status.textContent='Salvando no banco de dados...';
+ const {data:{user}}=await bioSupabase.auth.getUser();
+ const {error}=await bioSupabase.from('site_content').upsert({content_key:bioKey,content_value:{items:bioItems},updated_at:new Date().toISOString(),updated_by:user?.id||null},{onConflict:'content_key'});
+ if(error){status.textContent='Falha ao salvar: '+error.message;return false;}
+ renderPublic();renderAdmin();status.textContent=message||'Alterações salvas e publicadas.';return true;
+}
+async function uploadImage(file){
+ if(!file)return '';
+ if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Use uma imagem JPG, PNG, WEBP ou GIF.');
+ if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path='bio/campeonatos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;
+ return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
+}
+async function openAdmin(){
+ const {data:{session}}=await bioSupabase.auth.getSession();
+ if(!session){
+  status.textContent='Redirecionando para o login seguro...';
+  const {error}=await bioSupabase.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.href.split('#')[0]}});
+  if(error)status.textContent='Não foi possível iniciar o login: '+error.message;
+  return;
+ }
+ try{
+  bioRole=await getRole();
+  if(!['owner','admin','moderator'].includes(bioRole)){status.textContent='Sua conta não tem permissão para editar esta seção.';return;}
+  await loadContent();renderAdmin();modal.classList.add('open');status.textContent='Acesso liberado. As alterações publicadas aparecem para todos.';
+ }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message+' Verifique se a configuração CMS do Supabase foi executada.';}
+}
+access.addEventListener('click',openAdmin);
+$('bioAdminClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',event=>{if(event.target===modal)modal.classList.remove('open');});
+$('bioChampClear').addEventListener('click',clearForm);
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ try{
+  const title=$('bioChampTitle').value.trim();
+  if(!title){status.textContent='Informe o nome do campeonato.';return;}
+  status.textContent='Preparando publicação...';
+  let image=$('bioChampImage').value.trim();
+  const file=$('bioChampFile').files[0];
+  if(file)image=await uploadImage(file);
+  const id=$('bioChampId').value||('champ-'+Date.now());
+  const previous=bioItems.find(x=>x.id===id);
+  const item={id,title,description:$('bioChampDescription').value.trim(),image:image||(previous?.image||''),link:$('bioChampLink').value.trim(),visible:previous?.visible!==false,updated_at:new Date().toISOString()};
+  bioItems=previous?bioItems.map(x=>x.id===id?item:x):[...bioItems,item];
+  if(await saveItems('Campeonato salvo e publicado.'))clearForm();
+ }catch(error){status.textContent='Não foi possível salvar: '+error.message;}
+});
+bioSupabase.auth.onAuthStateChange(()=>{});
+loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$('bioChampionships');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os campeonatos agora.</div>';});
+</script>
+
 </main>
 </body>
 </html>
