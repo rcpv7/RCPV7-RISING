@@ -282,7 +282,7 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 .links>.link[data-bio-page]{background:linear-gradient(135deg,#251116 0%,#121a15 55%,#10271a 100%)}
 .bio-module-page{display:none;min-height:60vh;padding:8px 0 22px;animation:bioPageIn .28s ease both}
 body.bio-module-open .bio-module-page.active{display:block}
-body.bio-module-open .page>main,body.bio-module-open .page>.gallery,body.bio-module-open .page>.tagline,body.bio-module-open .page>.brand,body.bio-module-open .page>.art,body.bio-module-open .page>nav.links,body.bio-module-open .page>#bioFounders{display:none!important}
+body.bio-module-open .page>main,body.bio-module-open .page>.gallery,body.bio-module-open .page>.tagline,body.bio-module-open .page>.brand,body.bio-module-open .page>.art,body.bio-module-open .page>nav.links,body.bio-module-open .page>#bioFounders,body.bio-module-open .page>#bioAdminAccess{display:none!important}
 body.bio-module-open .page{padding-top:14px}
 @keyframes bioPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .bio-page-back{border:1px solid #e11d2a77;border-radius:10px;background:linear-gradient(110deg,#7d172055,#ffffff0d);color:#fff;padding:11px 14px;font:800 11px Inter,sans-serif;letter-spacing:.5px}
@@ -820,7 +820,7 @@ const moduleFieldLabels={title:'Título / identificação',description:'Descriç
 function moduleInput(field,value=''){
  const label=moduleFieldLabels[field]||field;
  const type=field==='image'||field==='link'?'url':'text';
- const input=field==='description'?'<textarea data-module-field="'+field+'" maxlength="3000" placeholder="'+label+'">'+safe(value)+'</textarea>':'<input data-module-field="'+field+'" type="'+type+'" maxlength="220" value="'+safe(value)+'" placeholder="'+label+'">';
+ const input=field==='description'?'<textarea data-module-field="'+field+'" maxlength="3000" placeholder="'+label+'">'+safe(value)+'</textarea>':'<input data-module-field="'+field+'" type="'+type+'" maxlength="220" value="'+safe(value)+'" placeholder="'+label+'">'+(field==='image'?'<input data-module-image-file type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Enviar imagem">':'');
  return '<label>'+label+input+'</label>';
 }
 function renderModuleAdmin(key){
@@ -834,6 +834,8 @@ function renderModuleAdmin(key){
   event.preventDefault();const formEl=event.currentTarget;
   try{
    const obj={};formEl.querySelectorAll('[data-module-field]').forEach(el=>obj[el.dataset.moduleField]=el.value.trim());
+   const imageFile=formEl.querySelector('[data-module-image-file]')?.files?.[0];
+   if(imageFile)obj.image=await uploadBioModuleImage(imageFile,key);
    if(cfg.kind==='single'){
     if(!obj.description)throw new Error('Escreva o conteúdo de transparência.');
     await saveBioModule(key,{title:cfg.defaults.title,description:obj.description});
