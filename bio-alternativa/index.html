@@ -940,6 +940,7 @@ document.querySelectorAll('[data-extra-back]').forEach(b=>b.addEventListener('cl
 /* RCPV7_MENU_INFINITE_V2 */
 (()=>{
  const nav=document.querySelector('.links');if(!nav)return;
+ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!nav.contains(a))return;if(a.dataset.extraTab){e.preventDefault();e.stopPropagation();route(a.dataset.extraTab);}else if(a.getAttribute('href')==='#bioFounders'){e.preventDefault();e.stopPropagation();route('founders','founders');}});
  const originals=[...nav.querySelectorAll(':scope > .link')];
  const viewport=document.createElement('div');viewport.className='bio-menu-viewport';viewport.setAttribute('aria-label','Menu de navegação em carrossel');
  const track=document.createElement('div');track.className='bio-menu-track';
