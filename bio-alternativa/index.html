@@ -334,7 +334,7 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const bioSupabase = createClient('https://nkbgplqtcykfzdywhool.supabase.co','sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0');
-const bioKey='bio_campeonatos';
+const bioKey='bio_alternativa_campeonatos';
 const access=document.getElementById('bioAdminAccess');
 const modal=document.getElementById('bioAdminModal');
 const status=document.getElementById('bioAdminStatus');
@@ -383,7 +383,7 @@ async function uploadImage(file){
  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Use uma imagem JPG, PNG, WEBP ou GIF.');
  if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
- const path='bio/campeonatos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const path='bio-alternativa/campeonatos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
  const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
  if(error)throw error;
  return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
@@ -424,7 +424,7 @@ form.addEventListener('submit',async event=>{
 });
 bioSupabase.auth.onAuthStateChange(()=>{});
 
-const gamesKey='bio_grandes_jogos';
+const gamesKey='bio_alternativa_grandes_jogos';
 let bioGames=[];
 function renderGames(){
  const target=$('bioGreatGames');if(!target)return;
@@ -479,7 +479,7 @@ async function uploadGameVideo(file){
  if(!/^video\/(mp4|webm|quicktime)$/.test(file.type)&&! /\.(mp4|webm|mov)$/i.test(file.name))throw new Error('Use um vídeo MP4, WEBM ou MOV.');
  if(file.size>50*1024*1024)throw new Error('Seu Supabase Free aceita vídeos de até 50 MB. Comprima o vídeo para menos de 50 MB e tente novamente.');
  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
- const path='bio/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const path='bio-alternativa/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
  const {error}=await bioSupabase.storage.from('rcpv7-videos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'video/mp4'});
  if(error)throw error;
  return bioSupabase.storage.from('rcpv7-videos').getPublicUrl(path).data.publicUrl;
@@ -533,7 +533,7 @@ $('bioGameForm').addEventListener('submit',async event=>{
    if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Use imagem JPG, PNG, WEBP ou GIF.');
    if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
-   const path='bio/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+   const path='bio-alternativa/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
    const {error}=await withGameTimeout(bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type}),'O envio da imagem',60000);
    if(error)throw new Error('Falha ao enviar imagem: '+error.message);
    image=bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
@@ -559,7 +559,7 @@ $('bioGameForm').addEventListener('submit',async event=>{
  }
 });
 
-const communityKey='bio_comunidade';
+const communityKey='bio_alternativa_comunidade';
 let bioCommunityItems=[];
 function renderCommunity(){
  const target=$('bioCommunity');if(!target)return;
@@ -625,7 +625,7 @@ async function uploadCommunityImage(file){
  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Use uma imagem JPG, PNG, WEBP ou GIF.');
  if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
- const path='bio/comunidade/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const path='bio-alternativa/comunidade/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
  const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
  if(error)throw error;
  return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
