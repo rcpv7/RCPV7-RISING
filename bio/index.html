@@ -878,7 +878,7 @@ const bioModuleData={};
 const moduleFieldLabels={title:'Título / identificação',description:'Descrição / informação',image:'Imagem (URL)',link:'Link relacionado',date:'Data / rodada',status:'Situação',team:'Equipe',titles:'Quantidade de títulos',season:'Temporada / campeonato'};
 function moduleInput(field,value=''){
  const label=moduleFieldLabels[field]||field;
- const type=field==='image'||field==='link'?'url':'text';
+ const type=field==='image'||field==='link'?'url':field==='date'?'date':'text';
  const input=field==='description'?'<textarea data-module-field="'+field+'" maxlength="3000" placeholder="'+label+'">'+safe(value)+'</textarea>':'<input data-module-field="'+field+'" type="'+type+'" maxlength="220" value="'+safe(value)+'" placeholder="'+label+'">'+(field==='image'?'<input data-module-image-file type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Enviar imagem">':'');
  return '<label>'+label+input+'</label>';
 }
@@ -901,9 +901,9 @@ function renderModuleAdmin(key){
    }else{
     if(!obj.title)throw new Error('Informe o título.');
     const id=formEl.querySelector('[data-module-id]').value||('item-'+Date.now());
-    const old=data.find(x=>x.id===id);
+    const currentData=bioModuleData[key]||[];const old=currentData.find(x=>x.id===id);
     const item={...obj,id,status:'published',visible:true,updated_at:new Date().toISOString()};
-    bioModuleData[key]=old?data.map(x=>x.id===id?item:x):[...data,item];
+    bioModuleData[key]=old?currentData.map(x=>x.id===id?item:x):[...currentData,item];
     await persistBioModule(key);
     formEl.reset();formEl.querySelector('[data-module-id]').value='';
    }
