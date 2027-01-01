@@ -833,16 +833,17 @@ loadGames().catch(error=>{console.error('Bio RCPV7 grandes jogos:',error);const 
 
 loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$('bioChampionships');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os campeonatos agora.</div>';});
 
-/* Carrossel infinito da galeria inferior — mantém o gesto livre no celular */
+/* Carrossel infinito da galeria inferior — loop contínuo sem interromper o arraste */
 (function initInfiniteMomentsCarousel(){
  const track=document.querySelector('.photo-grid');
  if(!track)return;
  const selectors=':scope > #bioChampionships, :scope > #bioGreatGames, :scope > #bioCommunity';
  let originals=[],cycle=0,realStart=0,raf=0,rebuildTimer=0,observer;
- const cloneCard=node=>{
+ const cloneCard=(node,index)=>{
   const copy=node.cloneNode(true);
   copy.removeAttribute('id');
   copy.dataset.momentClone='1';
+  copy.dataset.momentIndex=String(index);
   copy.setAttribute('aria-hidden','true');
   copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   copy.querySelectorAll('a,button,input,video').forEach(el=>{el.tabIndex=-1;el.setAttribute('aria-hidden','true');});
@@ -855,21 +856,22 @@ loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$
    const d=Math.abs(el.offsetLeft+el.offsetWidth/2-center);
    if(d<dist){dist=d;best=i;}
   });
-  const realCount=originals.length;
-  return ((best-realCount)%realCount+realCount)%realCount;
+  const el=track.children[best];
+  const index=el&&el.dataset.momentIndex!==undefined?Number(el.dataset.momentIndex):best-originals.length;
+  return ((index%originals.length)+originals.length)%originals.length;
  }
  function paint(){
   raf=0;
   if(!originals.length)return;
-  const active=nearestIndex();
-  const all=[...track.children];
+  const active=nearestIndex(),all=[...track.children],count=originals.length;
   all.forEach((el,i)=>{
-   const index=((i-originals.length)%originals.length+originals.length)%originals.length;
-   const delta=(index-active+originals.length)%originals.length;
+   const raw=el.dataset.momentIndex!==undefined?Number(el.dataset.momentIndex):i-count;
+   const index=((raw%count)+count)%count;
+   const delta=(index-active+count)%count;
    el.classList.toggle('moment-card-active',delta===0);
    el.classList.toggle('moment-card-after',delta===1);
-   el.classList.toggle('moment-card-before',delta===originals.length-1);
-   el.classList.toggle('moment-card-far',delta>1&&delta<originals.length-1);
+   el.classList.toggle('moment-card-before',delta===count-1);
+   el.classList.toggle('moment-card-far',delta>1&&delta<count-1);
    if(!el.dataset.momentClone)el.setAttribute('aria-current',delta===0?'true':'false');
   });
  }
@@ -878,12 +880,14 @@ loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$
   track.querySelectorAll('[data-moment-clone]').forEach(el=>el.remove());
   originals=[...track.querySelectorAll(selectors)];
   if(originals.length<2){if(observer)observe();return;}
-  const before=originals.map(cloneCard),after=originals.map(cloneCard);
-  before.forEach(el=>track.insertBefore(el,originals[0]));
-  after.forEach(el=>track.appendChild(el));
-  const firstReal=originals[0];
-  realStart=firstReal.offsetLeft;
-  cycle=track.querySelector('[data-moment-clone]')?firstReal.offsetLeft-track.querySelector('[data-moment-clone]').offsetLeft:0;
+  const before=document.createDocumentFragment(),after=document.createDocumentFragment();
+  originals.forEach((node,index)=>before.appendChild(cloneCard(node,index)));
+  originals.forEach((node,index)=>after.appendChild(cloneCard(node,index)));
+  track.insertBefore(before,originals[0]);
+  track.appendChild(after);
+  const firstBefore=track.querySelector('[data-moment-clone]');
+  realStart=originals[0].offsetLeft;
+  cycle=firstBefore?realStart-firstBefore.offsetLeft:0;
   track.scrollLeft=realStart;
   paint();
   observe();
@@ -891,18 +895,20 @@ loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$
  function observe(){
   if(!observer)observer=new MutationObserver(()=>{
    clearTimeout(rebuildTimer);
-   rebuildTimer=setTimeout(rebuild,180);
+   rebuildTimer=setTimeout(rebuild,220);
   });
   observer.observe(track,{childList:true,subtree:true});
  }
  track.addEventListener('scroll',()=>{
   if(!raf)raf=requestAnimationFrame(paint);
   if(!cycle)return;
-  const left=realStart-cycle/2,right=realStart+cycle/2;
-  if(track.scrollLeft<left){track.scrollLeft+=cycle;}
-  else if(track.scrollLeft>right){track.scrollLeft-=cycle;}
+  /* Só reposiciona depois de percorrer boa parte de um conjunto inteiro.
+     A troca por ±um ciclo mantém o mesmo cartão sob o dedo, sem voltar ao início. */
+  const leftLimit=realStart-cycle*.72,rightLimit=realStart+cycle*.72;
+  if(track.scrollLeft<leftLimit)track.scrollLeft+=cycle;
+  else if(track.scrollLeft>rightLimit)track.scrollLeft-=cycle;
  },{passive:true});
- window.addEventListener('resize',()=>{clearTimeout(rebuildTimer);rebuildTimer=setTimeout(rebuild,120);},{passive:true});
+ window.addEventListener('resize',()=>{clearTimeout(rebuildTimer);rebuildTimer=setTimeout(rebuild,160);},{passive:true});
  rebuild();
 })(); 
 
