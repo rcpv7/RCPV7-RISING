@@ -79,23 +79,24 @@
 
 
 /* Galeria de opiniões: arte em destaque com texto integrado */
-#bioOpinionViewer{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(2,5,3,.88);backdrop-filter:blur(12px)}
+#bioOpinionViewer{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:8px;background:rgba(2,5,3,.94);backdrop-filter:blur(10px)}
 #bioOpinionViewer.open{display:flex}
-.bio-opinion-dialog{position:relative;width:min(100%,540px);height:min(78vh,680px);border:1px solid rgba(92,205,126,.55);border-radius:22px;overflow:hidden;background:#07100a;box-shadow:0 26px 90px rgba(0,0,0,.78),0 0 28px rgba(22,163,74,.13)}
-.bio-opinion-head{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:13px 14px;background:linear-gradient(180deg,rgba(0,0,0,.52),transparent);pointer-events:none}
+.bio-opinion-dialog{position:relative;width:min(100%,900px);height:min(92dvh,900px);border:1px solid rgba(92,205,126,.45);border-radius:14px;overflow:hidden;background:#050807;box-shadow:0 26px 90px #000c}
+.bio-opinion-head{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:13px 14px;background:linear-gradient(180deg,rgba(0,0,0,.52),transparent);transition:opacity .2s}
 .bio-opinion-head strong{display:none}
-.bio-opinion-close{pointer-events:auto;width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(255,255,255,.68);border-radius:50%;background:rgba(5,12,8,.58);backdrop-filter:blur(8px);color:#fff;font-size:25px;box-shadow:0 5px 18px #0008}
+.bio-opinion-close{pointer-events:auto;width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(255,255,255,.68);border-radius:50%;background:rgba(5,12,8,.58);color:#fff;font-size:25px}
 #bioOpinionTrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #bioOpinionTrack::-webkit-scrollbar{display:none}
-.bio-opinion-slide{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;flex:0 0 100%;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 80%,#17351f 0%,#07100a 72%)}
-.bio-opinion-slide>img{position:absolute;z-index:-1;inset:0;display:block;width:100%;height:100%;max-height:none;min-height:100%;object-fit:cover;object-position:center center;opacity:1;background:#050806;padding:0}
-.bio-opinion-shade{position:relative;z-index:1;flex:0 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:100px 22px 25px;background:linear-gradient(180deg,transparent 0%,rgba(2,7,4,.12) 18%,rgba(2,7,4,.76) 58%,rgba(2,7,4,.94) 100%);text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.bio-opinion-shade h3{font:900 clamp(25px,6.8vw,37px)/.98 'Barlow Condensed',sans-serif;letter-spacing:.35px;text-transform:uppercase;color:#fff;margin:0 0 11px;text-shadow:0 3px 14px #000,0 0 18px rgba(22,163,74,.25)}
-.bio-opinion-shade p{font-size:clamp(13px,3.7vw,16px);line-height:1.65;color:#f3f8f4;white-space:pre-wrap;margin:0;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
-.bio-opinion-controls{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;padding:0 12px;pointer-events:none}
+.bio-opinion-slide{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;flex:0 0 100%;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;background:#050807;cursor:pointer}
+.bio-opinion-slide>img{position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#050807;padding:0}
+.bio-opinion-shade{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:90px 22px 34px;background:linear-gradient(180deg,rgba(2,7,4,.58) 0%,transparent 24%,transparent 48%,rgba(2,7,4,.90) 100%);text-shadow:0 2px 10px rgba(0,0,0,.9);transition:opacity .2s}
+.bio-opinion-shade h3{font:900 clamp(25px,6.8vw,37px)/.98 'Barlow Condensed',sans-serif;letter-spacing:.35px;text-transform:uppercase;color:#fff;margin:0 0 11px}
+.bio-opinion-shade p{font-size:clamp(13px,3.7vw,16px);line-height:1.65;color:#f3f8f4;white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.bio-opinion-controls{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;padding:0 12px;pointer-events:none;transition:opacity .2s}
 .bio-opinion-controls button{pointer-events:auto;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#080d0ae8;color:#fff;font-size:24px}
 .bio-opinion-hint{font-size:10px;letter-spacing:1px;color:#e2e9e3;background:#080d0ac9;border-radius:20px;padding:8px 11px}
-@media(max-width:480px){.bio-opinion-dialog{width:calc(100vw - 24px);height:min(76vh,650px);border-radius:18px}.bio-opinion-shade{padding:90px 18px 22px}}
+#bioOpinionViewer.ui-hidden .bio-opinion-head,#bioOpinionViewer.ui-hidden .bio-opinion-shade,#bioOpinionViewer.ui-hidden .bio-opinion-controls{opacity:0;pointer-events:none}
+@media(max-width:600px){.bio-opinion-dialog{width:100%;height:92dvh;border-radius:12px}.bio-opinion-shade{padding:76px 16px 28px}.bio-opinion-shade p{font-size:13px;line-height:1.6}}
 #bioCommunity .bio-champ-card{cursor:pointer;text-align:left;appearance:none;font-family:inherit}
 #bioCommunity .bio-champ-card:focus-visible{outline:2px solid #69d58a;outline-offset:3px}
 #bioCommunityDescription{min-height:130px}
@@ -445,6 +446,10 @@ function closeCommunityOpinion(){
 function moveCommunityOpinion(direction){
  opinionTrack.scrollBy({left:direction*opinionTrack.clientWidth,behavior:'smooth'});
 }
+opinionTrack.addEventListener('click',event=>{
+ if(event.target.closest('a,button'))return;
+ opinionViewer.classList.toggle('ui-hidden');
+});
 $('bioOpinionClose').addEventListener('click',closeCommunityOpinion);
 opinionViewer.addEventListener('click',event=>{if(event.target===opinionViewer)closeCommunityOpinion();});
 document.addEventListener('keydown',event=>{if(!opinionViewer.classList.contains('open'))return;if(event.key==='Escape')closeCommunityOpinion();if(event.key==='ArrowRight')moveCommunityOpinion(1);if(event.key==='ArrowLeft')moveCommunityOpinion(-1);});
