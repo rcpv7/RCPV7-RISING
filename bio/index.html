@@ -1072,7 +1072,7 @@ renderModuleAdmin=function(key){
  oldRenderModuleAdmin(key);
  const target=$('bioModuleAdmin-'+key);if(!target||!bioModules[key])return;
  const cfg=bioModules[key],formEl=target.querySelector('[data-module-form]');
- if(formEl&&!formEl.querySelector('[data-save-state="draft"]')){
+ if(formEl&&cfg.kind==='list'&&!formEl.querySelector('[data-save-state="draft"]')){
   const actions=formEl.querySelector('.module-actions');
   if(actions){
    const save=actions.querySelector('button[type="submit"]');
