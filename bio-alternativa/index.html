@@ -964,7 +964,7 @@ document.querySelectorAll('[data-extra-back]').forEach(b=>b.addEventListener('cl
   [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));
  };
  for(let i=0;i<count;i++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Ir para opção '+(i+1));d.addEventListener('click',()=>go(i));dots.append(d);}
- function go(nextIndex){index=(nextIndex+count)%count;position=index+1;render(true);}
+ function go(nextIndex){const old=index;index=(nextIndex+count)%count;if(old===count-1&&index===0)position=count+1;else if(old===0&&index===count-1)position=0;else position=index+1;render(true);}
  function move(delta){go(index+delta);}
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
  track.addEventListener('transitionend',()=>{if(position===0){position=count;render(false);}else if(position===count+1){position=1;render(false);}});
