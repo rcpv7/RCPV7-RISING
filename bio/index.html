@@ -899,8 +899,8 @@ loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$
   if(!raf)raf=requestAnimationFrame(paint);
   if(!cycle)return;
   const left=realStart-cycle/2,right=realStart+cycle/2;
-  if(track.scrollLeft<left){track.scrollLeft+=cycle;realStart+=cycle;}
-  else if(track.scrollLeft>right){track.scrollLeft-=cycle;realStart-=cycle;}
+  if(track.scrollLeft<left){track.scrollLeft+=cycle;}
+  else if(track.scrollLeft>right){track.scrollLeft-=cycle;}
  },{passive:true});
  window.addEventListener('resize',()=>{clearTimeout(rebuildTimer);rebuildTimer=setTimeout(rebuild,120);},{passive:true});
  rebuild();
