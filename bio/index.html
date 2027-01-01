@@ -170,6 +170,44 @@
 .photo-grid>.moment-card-far{z-index:2!important;transform:translate3d(23px,10px,-55px) rotate(3deg) scale(.9)!important;filter:brightness(.55) saturate(.65)}
 @media(prefers-reduced-motion:reduce){.photo-grid>#bioChampionships,.photo-grid>#bioGreatGames,.photo-grid>#bioCommunity{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Enquadramento: mantém os cards inteiros dentro da janela do carrossel */
+.photo-grid{
+  padding-top:30px!important;
+  padding-bottom:38px!important;
+  padding-left:12px!important;
+  padding-right:76vw!important;
+  scroll-padding-left:12px!important;
+  scroll-padding-right:18px!important;
+  overflow-y:hidden!important;
+}
+.photo-grid>#bioChampionships,
+.photo-grid>#bioGreatGames,
+.photo-grid>#bioCommunity{
+  min-height:214px!important;
+}
+#bioChampionships .bio-champ-card,
+#bioGreatGames .bio-champ-card,
+#bioCommunity .bio-champ-card{
+  min-height:190px!important;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.photo-grid .bio-champ-card strong,
+.photo-grid .bio-champ-card small{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+@media(max-width:390px){
+  .photo-grid{padding-top:28px!important;padding-bottom:34px!important;padding-left:10px!important}
+  .photo-grid>#bioChampionships,
+  .photo-grid>#bioGreatGames,
+  .photo-grid>#bioCommunity{min-height:204px!important}
+  #bioChampionships .bio-champ-card,
+  #bioGreatGames .bio-champ-card,
+  #bioCommunity .bio-champ-card{min-height:184px!important}
+}
+
 </style>
 </head>
 <body>
