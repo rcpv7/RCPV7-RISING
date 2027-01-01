@@ -793,7 +793,7 @@ foundersBack?.addEventListener('click',showBio);
   const link=event.target.closest('a.link');
   if(!link)return;
   if(moving){event.preventDefault();event.stopPropagation();moving=false;return;}
-  if(link.getAttribute('href')==='#bioFounders'){
+  if(link.dataset.menuClone==='1' && link.getAttribute('href')==='#bioFounders'){
    event.preventDefault();
    document.getElementById('bioFoundersTab')?.click();
   }
