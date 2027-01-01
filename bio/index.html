@@ -78,6 +78,25 @@
 
 
 
+/* Visualizador horizontal de opiniões da comunidade */
+#bioOpinionViewer{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:16px;background:#030604ed;backdrop-filter:blur(9px)}
+#bioOpinionViewer.open{display:flex}
+.bio-opinion-dialog{position:relative;width:min(100%,560px);height:min(82vh,700px);border:1px solid #ffffff35;border-radius:18px;overflow:hidden;background:#101511;box-shadow:0 25px 80px #000c}
+.bio-opinion-head{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(#050807eF,transparent)}
+.bio-opinion-head strong{font:900 21px/.95 'Barlow Condensed',sans-serif;letter-spacing:.6px;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.bio-opinion-close{width:40px;height:40px;flex:0 0 40px;border:1px solid #ffffff55;border-radius:50%;background:#101511dd;color:#fff;font-size:25px}
+#bioOpinionTrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#16a34a #182019}
+#bioOpinionTrack::-webkit-scrollbar{height:7px}#bioOpinionTrack::-webkit-scrollbar-track{background:#182019}#bioOpinionTrack::-webkit-scrollbar-thumb{background:#16a34a;border-radius:8px}
+.bio-opinion-slide{position:relative;flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scroll-snap-align:start;scrollbar-width:thin;scrollbar-color:#16a34a #182019;background:linear-gradient(145deg,#17231a,#101511)}
+.bio-opinion-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.bio-opinion-shade{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:76px 22px 30px;background:linear-gradient(180deg,#05080722 0%,#05080740 35%,#050807f2 100%)}
+.bio-opinion-shade h3{font:900 clamp(27px,7vw,38px)/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 12px}
+.bio-opinion-shade p{font-size:14px;line-height:1.75;color:#f0f4f1;white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.bio-opinion-controls{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none}
+.bio-opinion-controls button{pointer-events:auto;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#080d0ae8;color:#fff;font-size:24px}
+.bio-opinion-hint{font-size:10px;letter-spacing:1px;color:#e2e9e3;background:#080d0ac9;border-radius:20px;padding:8px 11px}
+#bioCommunity .bio-champ-card{cursor:pointer;text-align:left;appearance:none;font-family:inherit}
+#bioCommunity .bio-champ-card:focus-visible{outline:2px solid #69d58a;outline-offset:3px}
 /* Grandes Jogos: trilho horizontal e player imersivo */
 #bioGreatGames{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#16a34a #182019;-webkit-overflow-scrolling:touch}
 #bioGreatGames::-webkit-scrollbar{height:7px}#bioGreatGames::-webkit-scrollbar-track{background:#182019;border-radius:9px}#bioGreatGames::-webkit-scrollbar-thumb{background:#16a34a;border-radius:9px}
@@ -170,6 +189,13 @@
         <div class="bio-admin-list" id="bioCommunityAdminList"></div>
       </div>
     </section>
+  </section>
+</div>
+<div id="bioOpinionViewer" role="dialog" aria-modal="true" aria-label="Opiniões dos treinadores e jogadores">
+  <section class="bio-opinion-dialog">
+    <header class="bio-opinion-head"><strong>Opiniões da RCPV7</strong><button type="button" class="bio-opinion-close" id="bioOpinionClose" aria-label="Fechar opiniões">×</button></header>
+    <div id="bioOpinionTrack" aria-label="Depoimentos. Deslize para os lados para ver outras opiniões."></div>
+    <div class="bio-opinion-controls"><button type="button" id="bioOpinionPrev" aria-label="Opinião anterior">‹</button><span class="bio-opinion-hint">DESLIZE PARA VER OUTRAS OPINIÕES</span><button type="button" id="bioOpinionNext" aria-label="Próxima opinião">›</button></div>
   </section>
 </div>
 <div id="bioGamePlayer" role="dialog" aria-modal="true" aria-label="Player de Grandes Jogos"><button id="bioGamePlayerClose" type="button" aria-label="Fechar vídeo">×</button><video id="bioGamePlayerVideo" controls playsinline preload="metadata"></video></div>
@@ -358,10 +384,38 @@ function renderCommunity(){
  if(!visible.length){target.innerHTML='<div class="bio-champ-empty">Os momentos da nossa comunidade serão publicados aqui.</div>';return;}
  target.innerHTML=visible.map(item=>{
   const image=item.image?'<img loading="lazy" src="'+safe(item.image)+'" alt="">':'';
-  const body=image+'<strong>'+safe(item.title)+'</strong><small>'+safe(item.description||'Um momento especial da comunidade RCPV7 Rising.')+'</small>';
-  return item.link?'<a class="bio-champ-card" href="'+safe(item.link)+'" target="_blank" rel="noopener">'+body+'</a>':'<article class="bio-champ-card">'+body+'</article>';
+  const body=image+'<strong>'+safe(item.title)+'</strong><small>'+safe(item.description||'Toque para ler a opinião completa.')+'</small>';
+  return '<button type="button" class="bio-champ-card" data-community-view="'+safe(item.id)+'" aria-label="Ler opinião: '+safe(item.title)+'">'+body+'</button>';
  }).join('');
+ target.querySelectorAll('[data-community-view]').forEach(button=>button.addEventListener('click',()=>openCommunityOpinion(button.dataset.communityView)));
 }
+const opinionViewer=$('bioOpinionViewer'),opinionTrack=$('bioOpinionTrack');
+function renderCommunityOpinions(startId){
+ const visible=bioCommunityItems.filter(x=>x.visible!==false);
+ opinionTrack.innerHTML=visible.map(item=>{
+  const image=item.image?'<img src="'+safe(item.image)+'" alt="">':'';
+  return '<article class="bio-opinion-slide">'+image+'<div class="bio-opinion-shade"><h3>'+safe(item.title)+'</h3><p>'+safe(item.description||'Esta opinião faz parte da história da comunidade RCPV7 Rising.')+'</p>'+(item.link?'<p style="margin-top:16px"><a href="'+safe(item.link)+'" target="_blank" rel="noopener" style="color:#8be3a4;font-weight:800">Ver publicação relacionada ↗</a></p>':'')+'</div></article>';
+ }).join('');
+ const index=Math.max(0,visible.findIndex(x=>x.id===startId));
+ requestAnimationFrame(()=>{opinionTrack.scrollTo({left:index*opinionTrack.clientWidth,behavior:'instant'});});
+}
+function openCommunityOpinion(id){
+ renderCommunityOpinions(id);
+ opinionViewer.classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeCommunityOpinion(){
+ opinionViewer.classList.remove('open');
+ document.body.style.overflow='';
+}
+function moveCommunityOpinion(direction){
+ opinionTrack.scrollBy({left:direction*opinionTrack.clientWidth,behavior:'smooth'});
+}
+$('bioOpinionClose').addEventListener('click',closeCommunityOpinion);
+$('bioOpinionPrev').addEventListener('click',()=>moveCommunityOpinion(-1));
+$('bioOpinionNext').addEventListener('click',()=>moveCommunityOpinion(1));
+opinionViewer.addEventListener('click',event=>{if(event.target===opinionViewer)closeCommunityOpinion();});
+document.addEventListener('keydown',event=>{if(!opinionViewer.classList.contains('open'))return;if(event.key==='Escape')closeCommunityOpinion();if(event.key==='ArrowRight')moveCommunityOpinion(1);if(event.key==='ArrowLeft')moveCommunityOpinion(-1);});
 async function loadCommunity(){
  const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',communityKey).maybeSingle();
  if(error)throw error;
