@@ -229,6 +229,49 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 .founder-info p{font-size:9px;line-height:1.4;color:#bdc8bf;margin:0}.founder-mark{position:absolute;right:9px;bottom:7px;color:#ffffff16;font:900 12px 'Barlow Condensed',sans-serif;letter-spacing:1px}
 @media(max-width:390px){.founder-grid{grid-template-columns:1fr}.founder-card{min-height:108px;padding:12px 14px}.founder-info h3{font-size:22px}}
 
+
+/* RCPV7_EXTRA_MODULES_V1 — módulos exclusivos da Bio alternativa */
+.bio-extra-link .symbol{font-size:20px}
+#bioExtraPages{display:none;margin:24px 0 28px}
+body.bio-extra-view .gallery,body.bio-extra-view .tagline,body.bio-extra-view #bioFounders{display:none!important}
+body.bio-extra-view #bioExtraPages{display:block}
+body.bio-extra-view .bio-extra-link{border-color:#55bd70;background:linear-gradient(110deg,#1b2a20,#15191c)}
+.bio-extra-page{display:none;animation:extraIn .35s ease both}
+.bio-extra-page.active{display:block}
+@keyframes extraIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.extra-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 17px;padding:10px 14px;border:1px solid #ffffff2b;border-radius:10px;background:#121a15;color:#fff;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-decoration:none}
+.extra-hero{padding:20px 17px;border:1px solid #ffffff24;border-radius:16px;background:radial-gradient(ellipse at 100% 0,#176b363b,transparent 50%),linear-gradient(125deg,#261014,#111713 62%,#0d2015);box-shadow:0 12px 30px #0007;margin-bottom:15px}
+.extra-hero .eyebrow{color:#75d994}.extra-hero h2{font:900 clamp(30px,8vw,42px)/.95 'Barlow Condensed',sans-serif;margin:7px 0 9px;text-transform:uppercase}.extra-hero p{font-size:12px;line-height:1.7;color:#d0d8d1;margin:0}
+.extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extra-card{min-width:0;overflow:hidden;border:1px solid #ffffff22;border-radius:13px;background:linear-gradient(145deg,#171c19,#101411);box-shadow:0 8px 22px #0005}
+.extra-card-body{padding:13px}.extra-card h3{font:800 19px/1 'Barlow Condensed',sans-serif;margin:0 0 7px;text-transform:uppercase}.extra-card p{font-size:11px;line-height:1.6;color:#c1cbc3;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.extra-news-art{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#050807}
+.extra-meta{font-size:9px;color:#78d894;letter-spacing:1px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.extra-empty{grid-column:1/-1;padding:22px 14px;text-align:center;border:1px dashed #ffffff30;border-radius:13px;color:#a5ada7;font-size:11px;line-height:1.6}
+.extra-tier{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:#ffffff0c;border:1px solid #ffffff20;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:.5px;margin-top:9px}
+.extra-stat{font:900 30px/.9 'Barlow Condensed',sans-serif;color:#f1c85b;margin:8px 0}
+.extra-table{width:100%;border-collapse:collapse;font-size:11px}
+.extra-table th,.extra-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff16}
+.extra-table th{color:#83d99c;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.extra-table td:last-child,.extra-table th:last-child{text-align:right;font-weight:800}
+.extra-match{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(110deg,#191d19,#111512);margin-bottom:9px}
+.extra-match-main{min-width:0;flex:1}.extra-match-teams{font:900 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}.extra-match-meta{font-size:9px;color:#aeb9b0;margin-top:6px;line-height:1.5}.extra-score{font:900 22px 'Barlow Condensed',sans-serif;color:#f1c85b;white-space:nowrap}
+#bioExtraAdmin{border-top:1px solid #ffffff20;margin-top:18px;padding-top:15px}
+#bioExtraAdmin h4{font:900 21px 'Barlow Condensed',sans-serif;margin:0 0 8px;text-transform:uppercase}
+#bioExtraAdmin select{width:100%;border:1px solid #ffffff24;border-radius:9px;background:#080c09;color:#fff;padding:11px;font:12px Inter,sans-serif;margin-bottom:10px}
+#bioExtraAdminForm{display:grid;gap:9px}
+#bioExtraAdminForm label{display:grid;gap:5px;color:#c6d0c8;font-size:11px;font-weight:700}
+#bioExtraAdminForm input,#bioExtraAdminForm textarea{width:100%;border:1px solid #ffffff24;border-radius:9px;background:#080c09;color:#fff;padding:11px;font:12px Inter,sans-serif}
+#bioExtraAdminForm textarea{min-height:75px;resize:vertical}
+#bioExtraAdminList{display:grid;gap:8px;margin-top:12px}
+.extra-admin-row{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #ffffff1b;border-radius:10px;background:#ffffff08}
+.extra-admin-row strong{flex:1;min-width:0;font-size:11px;overflow-wrap:anywhere}
+.extra-admin-row button{border:1px solid #ffffff25;border-radius:8px;background:#202722;color:#fff;padding:7px 9px;font-size:10px;font-weight:800}
+.extra-admin-row button.danger{background:#8e2028}
+#bioExtraAdminStatus{font-size:11px;line-height:1.5;color:#aeb9b0;margin:8px 0}
+@media(max-width:420px){.extra-grid{grid-template-columns:1fr}.extra-match-teams{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bio-extra-page{animation:none}}
+
 </style>
 </head>
 <body>
@@ -242,6 +285,12 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
 <a class="link" href="https://drive.google.com/file/d/17kbotjPQT0izpGVh7bRec9FZqlaijBtT/view?usp=drivesdk" target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 11h8M8 15h8"/></svg></span><span class="label"><strong>REGULAMENTO OFICIAL</strong><small>Consulte as regras do campeonato</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="https://wa.me/5522992695920?text=Ol%C3%A1%2C%20R7!%20Vim%20pelo%20link%20da%20bio%20da%20RCPV7%20Rising." target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C11.3 19 5 12.7 5 5c0-1.1.9-2 2-2Z"/></svg></span><span class="label"><strong>FALAR COM A ORGANIZAÇÃO</strong><small>R7 · Dono da Org</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="#bioFounders" id="bioFoundersTab" role="button" aria-controls="bioFounders"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><span class="label"><strong>DIREÇÃO & MODERAÇÃO</strong><small>Conheça os fundadores da RCPV7 Rising</small></span><span class="arrow" aria-hidden="true">›</span></a>
+
+<a class="link bio-extra-link" href="#transparencia" data-extra-tab="transparencia"><span class="symbol" aria-hidden="true">⚖</span><span class="label"><strong>TRANSPARÊNCIA RCPV7</strong><small>Nosso compromisso com todos</small></span><span class="arrow">›</span></a>
+<a class="link bio-extra-link" href="#noticias" data-extra-tab="noticias"><span class="symbol" aria-hidden="true">▤</span><span class="label"><strong>NOTÍCIAS RCPV7</strong><small>O jornal oficial do campeonato</small></span><span class="arrow">›</span></a>
+<a class="link bio-extra-link" href="#tecnicos" data-extra-tab="tecnicos"><span class="symbol" aria-hidden="true">♛</span><span class="label"><strong>TÉCNICOS HISTÓRICOS</strong><small>Quem construiu nossa história</small></span><span class="arrow">›</span></a>
+<a class="link bio-extra-link" href="#campeoes" data-extra-tab="campeoes"><span class="symbol" aria-hidden="true">🏆</span><span class="label"><strong>VITRINE DOS CAMPEÕES</strong><small>O histórico de títulos das equipes</small></span><span class="arrow">›</span></a>
+<a class="link bio-extra-link" href="#central-jogos" data-extra-tab="jogos"><span class="symbol" aria-hidden="true">▦</span><span class="label"><strong>CENTRAL DE JOGOS</strong><small>Calendário, confrontos e resultados</small></span><span class="arrow">›</span></a>
 </nav>
 <section id="bioFounders" class="founders" aria-label="Direção e moderação RCPV7">
   <a class="founders-back" href="#" id="bioFoundersBack">← VOLTAR À BIO</a>
@@ -252,6 +301,31 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
   </div>
 </section>
 
+
+<div id="bioExtraPages" aria-live="polite">
+<section class="bio-extra-page" data-extra-page="transparencia">
+<a class="extra-back" href="#" data-extra-back>← VOLTAR À BIO</a>
+<div class="extra-hero"><span class="eyebrow">Nosso compromisso</span><h2>Transparência RCPV7</h2><p>A RCPV7 Rising acredita que uma competição se constrói com respeito, responsabilidade e confiança. Nosso compromisso é oferecer oportunidades iguais, cumprir o regulamento e preservar a integridade do campeonato.</p></div>
+<div class="extra-grid" id="extraTransparency"></div>
+</section>
+<section class="bio-extra-page" data-extra-page="noticias">
+<a class="extra-back" href="#" data-extra-back>← VOLTAR À BIO</a>
+<div class="extra-hero"><span class="eyebrow">Informação oficial</span><h2>Notícias RCPV7</h2><p>O jornal da nossa competição: comunicados, manchetes, artes especiais e novidades das temporadas.</p></div><div class="extra-grid" id="extraNews"></div>
+</section>
+<section class="bio-extra-page" data-extra-page="tecnicos">
+<a class="extra-back" href="#" data-extra-back>← VOLTAR À BIO</a>
+<div class="extra-hero"><span class="eyebrow">Legado e conquistas</span><h2>Técnicos Históricos</h2><p>Reconhecimento aos técnicos que conquistaram títulos e marcaram época na história da RCPV7.</p></div><div class="extra-grid" id="extraTechnicians"></div>
+<div class="extra-card" style="margin-top:13px;padding:13px"><h3 style="font:800 18px 'Barlow Condensed';margin:0 0 8px">CATEGORIAS HISTÓRICAS R7Z</h3><div class="extra-tier">🥇 CAMPEÃO R7Z · 1 a 2 títulos</div><div class="extra-tier">⭐ DESTAQUE R7Z · 3 a 4 títulos</div><div class="extra-tier">🌟 LENDA R7Z · 5 a 6 títulos</div><div class="extra-tier">👑 ÍDOLO R7Z · 7 a 9 títulos</div><div class="extra-tier">🦅 ETERNO R7Z · 10 ou mais títulos</div></div>
+</section>
+<section class="bio-extra-page" data-extra-page="campeoes">
+<a class="extra-back" href="#" data-extra-back>← VOLTAR À BIO</a>
+<div class="extra-hero"><span class="eyebrow">Histórico de conquistas</span><h2>Vitrine dos Campeões</h2><p>O quadro de títulos das equipes da RCPV7. As conquistas serão contabilizadas conforme os campeonatos forem oficialmente encerrados.</p></div><div id="extraTrophies"></div>
+</section>
+<section class="bio-extra-page" data-extra-page="jogos">
+<a class="extra-back" href="#" data-extra-back>← VOLTAR À BIO</a>
+<div class="extra-hero"><span class="eyebrow">Calendário e resultados</span><h2>Central de Jogos</h2><p>Consulte partidas programadas, confrontos em andamento e resultados oficiais.</p></div><div id="extraFixtures"></div>
+</section>
+</div>
 <section class="gallery" aria-label="Galeria RCPV7 Rising">
   <article class="highlight" style="margin:0 0 16px;padding:17px;border:1px solid #e11d2a88;border-radius:14px;background:linear-gradient(120deg,#281014,#111712 62%,#102318);box-shadow:0 10px 26px #0007">
     <div style="font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#f0c65b">LANCE HISTÓRICO · AOS 90 MINUTOS</div>
@@ -323,6 +397,15 @@ body.founders-view #bioFoundersTab{border-color:#e11d2a;background:linear-gradie
       </div>
     </section>
   </section>
+
+<section id="bioExtraAdmin">
+<h4>Gerenciar novas áreas</h4>
+<p style="font-size:10px;line-height:1.5;color:#a5ada7;margin:0 0 10px">Os registros abaixo são exclusivos da Bio alternativa. O login e as permissões continuam compartilhados.</p>
+<select id="bioExtraAdminType" aria-label="Escolher área para editar">
+<option value="noticias">Notícias RCPV7</option><option value="tecnicos">Técnicos Históricos</option><option value="campeoes">Vitrine dos Campeões</option><option value="jogos">Central de Jogos</option><option value="transparencia">Transparência RCPV7</option>
+</select>
+<form id="bioExtraAdminForm"></form><p id="bioExtraAdminStatus" role="status"></p><div id="bioExtraAdminList"></div>
+</section>
 </div>
 <div id="bioOpinionViewer" role="dialog" aria-modal="true" aria-label="Opiniões dos treinadores e jogadores">
   <section class="bio-opinion-dialog">
@@ -696,6 +779,135 @@ function showBio(event){
 }
 foundersTab?.addEventListener('click',showFounders);
 foundersBack?.addEventListener('click',showBio);
+
+/* RCPV7_EXTRA_MODULES_V1 — dados e editores separados por content_key */
+const EXTRA_KEYS={noticias:'bio_alternativa_noticias',tecnicos:'bio_alternativa_tecnicos_historicos',campeoes:'bio_alternativa_vitrine_campeoes',jogos:'bio_alternativa_central_jogos',transparencia:'bio_alternativa_transparencia'};
+const EXTRA_LABELS={noticias:'Notícias RCPV7',tecnicos:'Técnicos Históricos',campeoes:'Vitrine dos Campeões',jogos:'Central de Jogos',transparencia:'Transparência RCPV7'};
+const EXTRA_DEFAULTS={
+transparencia:[
+{title:'Igualdade para todos',description:'Nenhum participante deve receber vantagens ou ser prejudicado por preferência pessoal. As mesmas regras e critérios devem valer para todos.'},
+{title:'Fidelidade ao regulamento',description:'O regulamento é a referência para conduzir as competições. As regras devem ser aplicadas de maneira coerente e igualitária.'},
+{title:'Decisões responsáveis',description:'Ocorrências e conflitos devem ser analisados com atenção, ouvindo os envolvidos e buscando decisões fundamentadas.'},
+{title:'Organização e compromisso',description:'Trabalhamos para manter calendários, partidas, resultados e informações organizados e atualizados.'},
+{title:'Respeito e ajuda ao próximo',description:'Procuramos orientar e ajudar os participantes quando surgirem dificuldades, sem deixar de cumprir as regras.'},
+{title:'Clareza nas decisões',description:'Sempre que possível, explicamos os motivos das decisões e mantemos os participantes informados.'}
+]};
+const EXTRA_DATA={noticias:[],tecnicos:[],campeoes:[],jogos:[],transparencia:EXTRA_DEFAULTS.transparencia.map(x=>({...x}))};
+let extraCurrentType='noticias',extraEditingId='';
+const extraForm=$('bioExtraAdminForm'),extraList=$('bioExtraAdminList'),extraStatus=$('bioExtraAdminStatus');
+function extraTier(n){n=Number(n)||0;if(n>=10)return{icon:'🦅',name:'ETERNO R7Z'};if(n>=7)return{icon:'👑',name:'ÍDOLO R7Z'};if(n>=5)return{icon:'🌟',name:'LENDA R7Z'};if(n>=3)return{icon:'⭐',name:'DESTAQUE R7Z'};return{icon:'🥇',name:'CAMPEÃO R7Z'};}
+function extraEsc(v){return safe(v);}
+function extraField(name,label,type='text',placeholder='',required=false){return '<label>'+label+'<input name="'+name+'" type="'+type+'" '+(required?'required ':'')+' placeholder="'+extraEsc(placeholder)+'"></label>';}
+function extraArea(name,label,placeholder=''){return '<label>'+label+'<textarea name="'+name+'" placeholder="'+extraEsc(placeholder)+'"></textarea></label>';}
+function extraSchema(type){
+ const common={noticias:[['title','Título da notícia','text','Manchete',true],['date','Data','date','',false],['summary','Texto / chamada','textarea','Escreva o conteúdo da notícia',false],['image','URL da arte (opcional)','url','https://...',false],['art','Enviar arte (opcional)','file','',false],['link','Link externo (opcional)','url','https://...',false]],
+ tecnicos:[['name','Nome do técnico','text','Nome completo ou apelido',true],['team','Equipe representada','text','Ex.: Palmeiras',true],['titles','Quantidade de títulos','number','1',true],['seasons','Temporadas / campeonatos conquistados','text','Ex.: Brasileirão, Copa...',false],['bio','Resumo da trajetória','textarea','Conte a história do técnico',false],['photo','URL da foto (opcional)','url','https://...',false],['art','Enviar foto (opcional)','file','',false]],
+ campeoes:[['team','Nome da equipe','text','Ex.: Palmeiras',true],['titles','Total de títulos','number','0',true],['details','Conquistas / temporadas','textarea','Identifique os títulos contabilizados',false],['logo','URL do escudo (opcional)','url','https://...',false],['art','Enviar escudo (opcional)','file','',false]],
+ jogos:[['home','Equipe mandante','text','Ex.: Palmeiras',true],['away','Equipe visitante','text','Ex.: Flamengo',true],['date','Data','date','',false],['time','Horário','text','Ex.: 20:30',false],['competition','Competição','text','Ex.: Brasileirão Série A',false],['status','Situação','select','Agendado|Em andamento|Encerrado|Adiado',false],['score','Placar (se encerrado)','text','Ex.: 2 x 1',false],['details','Informações adicionais','textarea','Rodada, observações...',false]],
+ transparencia:[['title','Princípio','text','Ex.: Igualdade para todos',true],['description','Explicação','textarea','Explique o compromisso da organização',true]]};
+ return common[type]||[];
+}
+function extraFormMarkup(type){
+ const fields=extraSchema(type);
+ return fields.map(([name,label,t,placeholder,required])=>{
+  if(t==='textarea')return extraArea(name,label,placeholder);
+  if(t==='select')return '<label>'+label+'<select name="'+name+'">'+placeholder.split('|').map(x=>'<option>'+x+'</option>').join('')+'</select></label>';
+  if(t==='file')return '<label>'+label+'<input name="'+name+'" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>';
+  return extraField(name,label,t,placeholder,required);
+ }).join('')+'<div class="bio-admin-actions"><button type="submit">'+(extraEditingId?'Atualizar registro':'Adicionar registro')+'</button><button class="secondary" type="button" id="extraClear">Limpar</button></div>';
+}
+function extraSetForm(type,item=null){
+ extraEditingId=item?.id||'';extraForm.innerHTML=extraFormMarkup(type);
+ if(item){for(const [key,value] of Object.entries(item)){const field=extraForm.elements.namedItem(key);if(field&&field.type!=='file')field.value=value??'';}}
+ $('extraClear')?.addEventListener('click',()=>extraSetForm(type));
+}
+function extraRenderAdmin(){
+ const items=EXTRA_DATA[extraCurrentType]||[];
+ extraList.innerHTML=items.length?items.map(x=>'<div class="extra-admin-row"><strong>'+extraEsc(x.title||x.name||x.team||((x.home||'')+' x '+(x.away||'')))+'</strong><button type="button" data-extra-edit="'+extraEsc(x.id)+'">Editar</button><button type="button" class="danger" data-extra-delete="'+extraEsc(x.id)+'">Excluir</button></div>').join(''):'<p style="font-size:10px;color:#a5ada7">Nenhum registro cadastrado nesta área.</p>';
+ extraList.querySelectorAll('[data-extra-edit]').forEach(b=>b.addEventListener('click',()=>{const item=items.find(x=>x.id===b.dataset.extraEdit);extraSetForm(extraCurrentType,item);}));
+ extraList.querySelectorAll('[data-extra-delete]').forEach(b=>b.addEventListener('click',async()=>{const item=items.find(x=>x.id===b.dataset.extraDelete);if(!item||!confirm('Excluir este registro?'))return;EXTRA_DATA[extraCurrentType]=items.filter(x=>x.id!==item.id);await extraSave(extraCurrentType,'Registro excluído.');}));
+}
+async function extraLoad(type){
+ const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',EXTRA_KEYS[type]).maybeSingle();
+ if(error)throw error;
+ const loaded=Array.isArray(data?.content_value?.items)?data.content_value.items:null;
+ EXTRA_DATA[type]=loaded||(type==='transparencia'?EXTRA_DEFAULTS.transparencia.map(x=>({...x,id:'principio-'+EXTRA_DEFAULTS.transparencia.indexOf(x)})):[]);
+ extraRenderPublic(type);
+}
+async function extraSave(type,message){
+ try{
+  const {data:{user}}=await bioSupabase.auth.getUser();
+  if(!user)throw new Error('Sua sessão expirou. Entre novamente.');
+  const {error}=await bioSupabase.from('site_content').upsert({content_key:EXTRA_KEYS[type],content_value:{items:EXTRA_DATA[type]},updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'content_key'});
+  if(error)throw error;
+  extraRenderPublic(type);extraRenderAdmin();extraStatus.textContent=message||'Alterações salvas na Bio alternativa.';
+ }catch(e){extraStatus.textContent='Falha ao salvar: '+(e.message||e);}
+}
+function extraCard(item,type){
+ if(type==='noticias')return '<article class="extra-card">'+(item.image?'<img class="extra-news-art" loading="lazy" src="'+extraEsc(item.image)+'" alt="'+extraEsc(item.title)+'">':'')+'<div class="extra-card-body"><div class="extra-meta">'+extraEsc(item.date||'NOTÍCIA OFICIAL')+'</div><h3>'+extraEsc(item.title)+'</h3><p>'+extraEsc(item.summary||'Comunicado oficial da RCPV7 Rising.')+'</p>'+(item.link?'<p style="margin-top:10px"><a style="color:#7cdb99;font-weight:800" target="_blank" rel="noopener" href="'+extraEsc(item.link)+'">Abrir notícia ↗</a></p>':'')+'</div></article>';
+ if(type==='tecnicos'){const tier=extraTier(item.titles);return '<article class="extra-card"><div class="extra-card-body">'+(item.photo?'<img src="'+extraEsc(item.photo)+'" alt="" style="width:100%;max-height:220px;object-fit:contain;border-radius:9px;margin-bottom:10px;background:#08090c">':'')+'<div class="extra-meta">TÉCNICO HISTÓRICO</div><h3>'+extraEsc(item.name)+'</h3><p>Equipe: '+extraEsc(item.team)+'</p><div class="extra-stat">'+(Number(item.titles)||0)+' <span style="font-size:12px;color:#a5ada7">TÍTULOS</span></div><span class="extra-tier">'+tier.icon+' '+tier.name+'</span>'+(item.seasons?'<p style="margin-top:10px">Conquistas: '+extraEsc(item.seasons)+'</p>':'')+(item.bio?'<p style="margin-top:8px">'+extraEsc(item.bio)+'</p>':'')+'</div></article>';}
+ if(type==='campeoes')return '<tr><td><strong>'+extraEsc(item.team)+'</strong>'+(item.details?'<div style="font-size:9px;color:#a5ada7;margin-top:3px">'+extraEsc(item.details)+'</div>':'')+'</td><td>'+((Number(item.titles)||0)>0?'🏆 ':'')+(Number(item.titles)||0)+'</td></tr>';
+ return '<article class="extra-match"><div class="extra-match-main"><div class="extra-meta">'+extraEsc(item.competition||'CENTRAL DE JOGOS')+' · '+extraEsc(item.status||'Agendado')+'</div><div class="extra-match-teams">'+extraEsc(item.home)+' <span style="color:#69d58a">×</span> '+extraEsc(item.away)+'</div><div class="extra-match-meta">'+[item.date,item.time,item.details].filter(Boolean).map(extraEsc).join(' · ')+'</div></div>'+(item.score?'<div class="extra-score">'+extraEsc(item.score)+'</div>':'')+'</article>';
+}
+function extraRenderPublic(type){
+ if(type==='transparencia'){const t=$('extraTransparency');if(t)t.innerHTML=(EXTRA_DATA.transparencia||[]).map(x=>'<article class="extra-card"><div class="extra-card-body"><h3>'+extraEsc(x.title)+'</h3><p>'+extraEsc(x.description)+'</p></div></article>').join('');return;}
+ const target=$(type==='noticias'?'extraNews':type==='tecnicos'?'extraTechnicians':type==='campeoes'?'extraTrophies':'extraFixtures');if(!target)return;
+ const items=(EXTRA_DATA[type]||[]).filter(x=>x.visible!==false);
+ if(!items.length){target.innerHTML='<div class="extra-empty">'+({noticias:'As notícias e artes oficiais serão publicadas aqui pela organização.',tecnicos:'Os técnicos históricos serão homenageados aqui conforme seus títulos forem cadastrados.',campeoes:'A organização cadastrará as equipes e seus títulos oficiais. Nenhuma conquista será presumida.',jogos:'Os próximos confrontos e resultados oficiais serão divulgados aqui.'}[type])+'</div>';return;}
+ if(type==='campeoes'){target.innerHTML='<div class="extra-card" style="padding:5px 10px"><table class="extra-table"><thead><tr><th>Equipe</th><th>Títulos</th></tr></thead><tbody>'+items.sort((a,b)=>(Number(b.titles)||0)-(Number(a.titles)||0)).map(x=>extraCard(x,type)).join('')+'</tbody></table></div>';return;}
+ target.innerHTML=(type==='jogos'?items.map(x=>extraCard(x,type)).join(''):'<div class="extra-grid">'+items.map(x=>extraCard(x,type)).join('')+'</div>');
+}
+async function extraUpload(file,type){
+ if(!file)return '';
+ if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Envie uma imagem JPG, PNG, WEBP ou GIF.');
+ if(file.size>8*1024*1024)throw new Error('A imagem deve ter no máximo 8 MB.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const folder={noticias:'noticias',tecnicos:'tecnicos-historicos',campeoes:'vitrine-campeoes'}[type]||type;
+ const path='bio-alternativa/'+folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await bioSupabase.storage.from('rcpv7-assets').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;
+ return bioSupabase.storage.from('rcpv7-assets').getPublicUrl(path).data.publicUrl;
+}
+$('bioExtraAdminType').addEventListener('change',async()=>{
+ extraCurrentType=$('bioExtraAdminType').value;extraSetForm(extraCurrentType);extraStatus.textContent='Carregando '+EXTRA_LABELS[extraCurrentType]+'...';
+ try{await extraLoad(extraCurrentType);extraRenderAdmin();extraStatus.textContent='Gerencie '+EXTRA_LABELS[extraCurrentType]+'.';}catch(e){extraStatus.textContent='Falha ao carregar: '+e.message;}
+});
+extraForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ try{
+  const fd=new FormData(extraForm),item={id:extraEditingId||('extra-'+Date.now())};
+  for(const [key,value] of fd.entries())if(!(value instanceof File))item[key]=String(value).trim();
+  const file=fd.get('art');
+  if(file instanceof File&&file.size){const image=await extraUpload(file,extraCurrentType);if(extraCurrentType==='noticias')item.image=image;else if(extraCurrentType==='tecnicos')item.photo=image;else if(extraCurrentType==='campeoes')item.logo=image;}
+  if(extraCurrentType==='tecnicos'||extraCurrentType==='campeoes'){item.titles=Math.max(0,Number(item.titles)||0);}
+  const current=EXTRA_DATA[extraCurrentType]||[];
+  const previous=current.find(x=>x.id===item.id);
+  if(previous){for(const [k,v] of Object.entries(previous))if(item[k]===undefined)item[k]=v;EXTRA_DATA[extraCurrentType]=current.map(x=>x.id===item.id?item:x);}
+  else EXTRA_DATA[extraCurrentType]=[...current,item];
+  await extraSave(extraCurrentType,'Registro salvo na Bio alternativa.');extraSetForm(extraCurrentType);
+ }catch(e){extraStatus.textContent='Não foi possível salvar: '+e.message;}
+});
+async function extraOpenAdmin(){
+ extraCurrentType=$('bioExtraAdminType').value;extraSetForm(extraCurrentType);
+ try{await extraLoad(extraCurrentType);extraRenderAdmin();}catch(e){extraStatus.textContent='Falha ao carregar: '+e.message;}
+}
+const originalOpenAdmin=access.onclick;
+const extraAdminSection=$('bioExtraAdmin');
+if(extraAdminSection){const adminDialog=document.querySelector('.bio-admin-dialog');}
+access.addEventListener('click',()=>{setTimeout(()=>{if(modal.classList.contains('open'))extraOpenAdmin();},300);});
+const originalLoadContent=loadContent;
+async function loadAllExtra(){for(const type of Object.keys(EXTRA_KEYS)){try{await extraLoad(type);}catch(e){console.warn('Módulo alternativo '+type+':',e.message);}}}
+loadAllExtra();
+function openExtraPage(type){
+ document.body.classList.add('bio-extra-view');document.body.classList.remove('founders-view');
+ document.querySelectorAll('.bio-extra-page').forEach(p=>p.classList.toggle('active',p.dataset.extraPage===type));
+ history.replaceState(null,'','#'+(type==='jogos'?'central-jogos':type));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeExtraPage(){document.body.classList.remove('bio-extra-view');document.querySelectorAll('.bio-extra-page').forEach(p=>p.classList.remove('active'));history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-extra-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openExtraPage(b.dataset.extraTab);}));
+document.querySelectorAll('[data-extra-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExtraPage();}));
+
 </script>
 
 </main>
