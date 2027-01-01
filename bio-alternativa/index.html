@@ -933,8 +933,7 @@ function openExtraPage(type){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function closeExtraPage(){document.body.classList.remove('bio-extra-view');document.querySelectorAll('.bio-extra-page').forEach(p=>p.classList.remove('active'));history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-extra-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openExtraPage(b.dataset.extraTab);}));
-document.querySelectorAll('[data-extra-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExtraPage();}));
+
 
 
 /* RCPV7_MENU_INFINITE_V2 */
