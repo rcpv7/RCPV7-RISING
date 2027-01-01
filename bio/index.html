@@ -331,7 +331,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&gamePlayer.
 async function uploadGameVideo(file){
  if(!file)return '';
  if(!/^video\/(mp4|webm|quicktime)$/.test(file.type)&&! /\.(mp4|webm|mov)$/i.test(file.name))throw new Error('Use um vídeo MP4, WEBM ou MOV.');
- if(file.size>150*1024*1024)throw new Error('O vídeo deve ter no máximo 150 MB.');
+ if(file.size>50*1024*1024)throw new Error('Seu Supabase Free aceita vídeos de até 50 MB. Comprima o vídeo para menos de 50 MB e tente novamente.');
  const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
  const path='bio/grandes-jogos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
  const {error}=await bioSupabase.storage.from('rcpv7-videos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'video/mp4'});
