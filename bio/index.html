@@ -168,8 +168,8 @@
           <label>Descrição<textarea id="bioGameDescription" maxlength="260" placeholder="Conte o que tornou esse jogo especial..."></textarea></label>
           <label>Imagem do jogo (URL)<input id="bioGameImage" type="url" placeholder="https://..."></label>
           <label>Ou enviar imagem<input id="bioGameFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-          <label>Link do vídeo (MP4 ou URL direta)<input id="bioGameVideo" type="url" placeholder="https://...mp4"></label>
-          <label>Ou enviar vídeo (MP4, WEBM ou MOV)<input id="bioGameVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label>
+          <label>Link do vídeo (YouTube)<input id="bioGameVideo" type="url" placeholder="Cole o link do YouTube aqui"></label>
+          <small style="color:#a5ada7">Use um vídeo público ou não listado. A reprodução acontecerá dentro da Bio RCPV7.</small>
           <label>Link para assistir / detalhes (opcional)<input id="bioGameLink" type="url" placeholder="https://..."></label>
           <div class="bio-admin-actions"><button type="submit" id="bioGameSave">Salvar grande jogo</button><button class="secondary" type="button" id="bioGameClear">Limpar formulário</button></div>
         </form>
@@ -200,7 +200,7 @@
     <div id="bioOpinionTrack" aria-label="Depoimentos. Deslize para os lados para ver outras opiniões."></div>
   </section>
 </div>
-<div id="bioGamePlayer" role="dialog" aria-modal="true" aria-label="Player de Grandes Jogos"><button id="bioGamePlayerClose" type="button" aria-label="Fechar vídeo">×</button><video id="bioGamePlayerVideo" controls playsinline preload="metadata"></video></div>
+<div id="bioGamePlayer" role="dialog" aria-modal="true" aria-label="Player de Grandes Jogos"><button id="bioGamePlayerClose" type="button" aria-label="Fechar vídeo">×</button><video id="bioGamePlayerVideo" controls playsinline preload="metadata"></video><iframe id="bioGamePlayerFrame" title="Vídeo do Grande Jogo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:none;width:100%;height:100%;border:0"></iframe></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const bioSupabase = createClient('https://nkbgplqtcykfzdywhool.supabase.co','sb_publishable_EigqZjUKjD1cWkTn7t5s8g_NQrIjGl0');
@@ -315,15 +315,31 @@ async function loadGames(){
  bioGames=Array.isArray(data?.content_value?.items)?data.content_value.items:[];
  renderGames();
 }
-const gamePlayer=$('bioGamePlayer'),gamePlayerVideo=$('bioGamePlayerVideo');
+const gamePlayer=$('bioGamePlayer'),gamePlayerVideo=$('bioGamePlayerVideo'),gamePlayerFrame=$('bioGamePlayerFrame');
+function youtubeEmbedUrl(value){
+ try{
+  const u=new URL(value);
+  let id='';
+  if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';
+  else if(u.hostname.includes('youtube.com')){
+   if(u.pathname==='/watch')id=u.searchParams.get('v')||'';
+   else if(/^\/(shorts|embed|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0':'';
+ }catch{return '';}
+}
 function openGamePlayer(url,title){
  if(!url)return;
- gamePlayerVideo.pause();gamePlayerVideo.removeAttribute('src');gamePlayerVideo.src=url;gamePlayerVideo.title=title||'Grande jogo RCPV7';gamePlayerVideo.load();
+ const embed=youtubeEmbedUrl(url);
+ gamePlayerVideo.pause();gamePlayerVideo.removeAttribute('src');gamePlayerVideo.load();
+ gamePlayerVideo.style.display=embed?'none':'block';
+ gamePlayerFrame.style.display=embed?'block':'none';
+ if(embed){gamePlayerFrame.src=embed;gamePlayerFrame.title=title||'Grande jogo RCPV7';}
+ else{gamePlayerFrame.removeAttribute('src');gamePlayerVideo.src=url;gamePlayerVideo.title=title||'Grande jogo RCPV7';gamePlayerVideo.load();const play=gamePlayerVideo.play();if(play?.catch)play.catch(()=>{});}
  gamePlayer.classList.add('open');document.body.style.overflow='hidden';
- const play=gamePlayerVideo.play();if(play?.catch)play.catch(()=>{});
 }
 function closeGamePlayer(){
- gamePlayerVideo.pause();gamePlayerVideo.removeAttribute('src');gamePlayerVideo.load();gamePlayer.classList.remove('open');document.body.style.overflow='';
+ gamePlayerVideo.pause();gamePlayerVideo.removeAttribute('src');gamePlayerVideo.load();gamePlayerFrame.removeAttribute('src');gamePlayer.classList.remove('open');document.body.style.overflow='';
 }
 $('bioGamePlayerClose').addEventListener('click',closeGamePlayer);
 gamePlayer.addEventListener('click',event=>{if(event.target===gamePlayer)closeGamePlayer();});
@@ -342,7 +358,7 @@ function clearGameForm(){ $('bioGameForm').reset();$('bioGameId').value='';$('bi
 function renderGamesAdmin(){
  const target=$('bioGamesAdminList');
  target.innerHTML=bioGames.length?bioGames.map(item=>'<div class="bio-admin-item">'+(item.image?'<img src="'+safe(item.image)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2748%27/%3E">')+'<div><strong>'+safe(item.title)+'</strong><small>'+(item.visible===false?'Oculto':'Publicado')+(item.video?' · vídeo':'')+'</small></div><div class="bio-item-actions"><button type="button" data-game-edit="'+safe(item.id)+'">Editar</button><button type="button" class="secondary" data-game-toggle="'+safe(item.id)+'">'+(item.visible===false?'Publicar':'Ocultar')+'</button><button type="button" class="danger" data-game-delete="'+safe(item.id)+'">Excluir</button></div></div>').join(''):'<p style="color:#a5ada7;font-size:11px">Nenhum grande jogo cadastrado ainda.</p>';
- target.querySelectorAll('[data-game-edit]').forEach(button=>button.addEventListener('click',()=>{const item=bioGames.find(x=>x.id===button.dataset.gameEdit);if(!item)return;$('bioGameId').value=item.id;$('bioGameTitle').value=item.title||'';$('bioGameDescription').value=item.description||'';$('bioGameImage').value=item.image||'';$('bioGameVideo').value=item.video||'';$('bioGameVideoFile').value='';$('bioGameLink').value=item.link||'';$('bioGameSave').textContent='Atualizar grande jogo';$('bioGameForm').scrollIntoView({behavior:'smooth',block:'start'});}));
+ target.querySelectorAll('[data-game-edit]').forEach(button=>button.addEventListener('click',()=>{const item=bioGames.find(x=>x.id===button.dataset.gameEdit);if(!item)return;$('bioGameId').value=item.id;$('bioGameTitle').value=item.title||'';$('bioGameDescription').value=item.description||'';$('bioGameImage').value=item.image||'';$('bioGameVideo').value=item.video||'';$('bioGameLink').value=item.link||'';$('bioGameSave').textContent='Atualizar grande jogo';$('bioGameForm').scrollIntoView({behavior:'smooth',block:'start'});}));
  target.querySelectorAll('[data-game-toggle]').forEach(button=>button.addEventListener('click',async()=>{const item=bioGames.find(x=>x.id===button.dataset.gameToggle);if(!item)return;item.visible=item.visible===false;await saveGames(item.visible?'Grande jogo publicado.':'Grande jogo ocultado.');}));
  target.querySelectorAll('[data-game-delete]').forEach(button=>button.addEventListener('click',async()=>{const item=bioGames.find(x=>x.id===button.dataset.gameDelete);if(!item||!confirm('Excluir "'+item.title+'"?'))return;bioGames=bioGames.filter(x=>x.id!==item.id);await saveGames('Grande jogo excluído.');}));
 }
@@ -378,12 +394,9 @@ $('bioGameForm').addEventListener('submit',async event=>{
  try{
   const title=$('bioGameTitle').value.trim();if(!title)throw new Error('Informe o nome do jogo.');
   let image=$('bioGameImage').value.trim();let video=$('bioGameVideo').value.trim();
-  const videoFile=$('bioGameVideoFile').files[0];const file=$('bioGameFile').files[0];
-  if(videoFile){
-   saveButton.textContent='Enviando vídeo...';
-   status.textContent='Etapa 1/3: enviando vídeo ('+(videoFile.size/1024/1024).toFixed(1)+' MB). Mantenha esta página aberta.';
-   video=await withGameTimeout(uploadGameVideo(videoFile),'O envio do vídeo',180000);
-  }
+  const youtubeUrl=video.trim();
+  if(youtubeUrl&&!youtubeEmbedUrl(youtubeUrl)&&!/^https?:\/\//i.test(youtubeUrl))throw new Error('Cole um link válido do YouTube ou um link direto de vídeo.');
+  const file=$('bioGameFile').files[0];
   if(file){
    saveButton.textContent='Enviando imagem...';
    status.textContent='Etapa 2/3: enviando imagem...';
