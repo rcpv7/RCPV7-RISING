@@ -833,33 +833,78 @@ loadGames().catch(error=>{console.error('Bio RCPV7 grandes jogos:',error);const 
 
 loadContent().catch(error=>{console.error('Bio RCPV7 CMS:',error);const target=$('bioChampionships');if(target)target.innerHTML='<div class="bio-champ-empty">Não foi possível carregar os campeonatos agora.</div>';});
 
-/* Controle de profundidade do carrossel Momentos RCPV7 */
-(function initMomentsDeck(){
+/* Carrossel infinito da galeria inferior — mantém o gesto livre no celular */
+(function initInfiniteMomentsCarousel(){
  const track=document.querySelector('.photo-grid');
  if(!track)return;
- const cards=[...track.querySelectorAll(':scope > #bioChampionships, :scope > #bioGreatGames, :scope > #bioCommunity')];
- if(cards.length<2)return;
- let frame=0;
- function updateDeck(){
-  frame=0;
-  const first=cards[0].getBoundingClientRect();
-  const step=Math.max(1,first.width-42);
-  const active=Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/step)));
-  cards.forEach((card,index)=>{
-   card.classList.remove('moment-card-active','moment-card-before','moment-card-after','moment-card-far');
-   if(index===active)card.classList.add('moment-card-active');
-   else if(index===active-1)card.classList.add('moment-card-before');
-   else if(index===active+1)card.classList.add('moment-card-after');
-   else card.classList.add('moment-card-far');
-   card.setAttribute('aria-current',index===active?'true':'false');
+ const selectors=':scope > #bioChampionships, :scope > #bioGreatGames, :scope > #bioCommunity';
+ let originals=[],cycle=0,realStart=0,raf=0,rebuildTimer=0,observer;
+ const cloneCard=node=>{
+  const copy=node.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.dataset.momentClone='1';
+  copy.setAttribute('aria-hidden','true');
+  copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  copy.querySelectorAll('a,button,input,video').forEach(el=>{el.tabIndex=-1;el.setAttribute('aria-hidden','true');});
+  return copy;
+ };
+ function nearestIndex(){
+  const center=track.scrollLeft+track.clientWidth/2;
+  let best=0,dist=Infinity;
+  [...track.children].forEach((el,i)=>{
+   const d=Math.abs(el.offsetLeft+el.offsetWidth/2-center);
+   if(d<dist){dist=d;best=i;}
+  });
+  const realCount=originals.length;
+  return ((best-realCount)%realCount+realCount)%realCount;
+ }
+ function paint(){
+  raf=0;
+  if(!originals.length)return;
+  const active=nearestIndex();
+  const all=[...track.children];
+  all.forEach((el,i)=>{
+   const index=((i-originals.length)%originals.length+originals.length)%originals.length;
+   const delta=(index-active+originals.length)%originals.length;
+   el.classList.toggle('moment-card-active',delta===0);
+   el.classList.toggle('moment-card-after',delta===1);
+   el.classList.toggle('moment-card-before',delta===originals.length-1);
+   el.classList.toggle('moment-card-far',delta>1&&delta<originals.length-1);
+   if(!el.dataset.momentClone)el.setAttribute('aria-current',delta===0?'true':'false');
   });
  }
- track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(updateDeck)},{passive:true});
- track.addEventListener('touchend',()=>{setTimeout(updateDeck,90)},{passive:true});
- window.addEventListener('resize',updateDeck,{passive:true});
- updateDeck();
-})();
-
+ function rebuild(){
+  if(observer)observer.disconnect();
+  track.querySelectorAll('[data-moment-clone]').forEach(el=>el.remove());
+  originals=[...track.querySelectorAll(selectors)];
+  if(originals.length<2){if(observer)observe();return;}
+  const before=originals.map(cloneCard),after=originals.map(cloneCard);
+  before.forEach(el=>track.insertBefore(el,originals[0]));
+  after.forEach(el=>track.appendChild(el));
+  const firstReal=originals[0];
+  realStart=firstReal.offsetLeft;
+  cycle=track.querySelector('[data-moment-clone]')?firstReal.offsetLeft-track.querySelector('[data-moment-clone]').offsetLeft:0;
+  track.scrollLeft=realStart;
+  paint();
+  observe();
+ }
+ function observe(){
+  if(!observer)observer=new MutationObserver(()=>{
+   clearTimeout(rebuildTimer);
+   rebuildTimer=setTimeout(rebuild,180);
+  });
+  observer.observe(track,{childList:true,subtree:true});
+ }
+ track.addEventListener('scroll',()=>{
+  if(!raf)raf=requestAnimationFrame(paint);
+  if(!cycle)return;
+  const left=realStart-cycle/2,right=realStart+cycle/2;
+  if(track.scrollLeft<left){track.scrollLeft+=cycle;realStart+=cycle;}
+  else if(track.scrollLeft>right){track.scrollLeft-=cycle;realStart-=cycle;}
+ },{passive:true});
+ window.addEventListener('resize',()=>{clearTimeout(rebuildTimer);rebuildTimer=setTimeout(rebuild,120);},{passive:true});
+ rebuild();
+})(); 
 
 /* Aba independente Direção & Moderação */
 const foundersTab=document.getElementById('bioFoundersTab');
