@@ -350,6 +350,7 @@ body.bio-module-open #bioLatestUpdates{display:none}
 
 .bio-admin-history{display:grid;gap:4px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff1c}.bio-admin-history small{font-size:8px;color:#8be3a4;font-weight:900;letter-spacing:1px}.bio-admin-history span{font-size:9px;line-height:1.4;color:#c1cbc3}
 
+ .bio-home-video-frame{width:min(100%,720px);margin:14px auto 0;border:1px solid #e11d2a77;border-radius:12px;overflow:hidden;background:#050807;box-shadow:0 8px 22px #0007;transition:max-width .25s ease}.bio-home-video-frame video{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#050807}.bio-home-video-frame[data-orientation="portrait"]{max-width:360px}.bio-home-video-frame[data-orientation="landscape"]{max-width:720px}.bio-home-video-frame[data-orientation="square"]{max-width:520px}
 </style>
 </head>
 <body>
@@ -389,10 +390,12 @@ body.bio-module-open #bioLatestUpdates{display:none}
 <section class="gallery" aria-label="Galeria RCPV7 Rising">
   <article class="highlight" style="margin:0 0 16px;padding:17px;border:1px solid #e11d2a88;border-radius:14px;background:linear-gradient(120deg,#281014,#111712 62%,#102318);box-shadow:0 10px 26px #0007">
     <div style="font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#f0c65b">LANCE HISTÓRICO · AOS 90 MINUTOS</div>
-    <h3 style="font:900 25px/.95 'Barlow Condensed',Impact,sans-serif;margin:8px 0;text-transform:uppercase;color:#fff">MOMENTO DECISIVO — <span style="color:#e11d2a">FLAMENGO</span> x <span style="color:#55cf7b">VITÓRIA</span></h3>
-    <p style="font-size:12px;line-height:1.55;color:#d0d8d1;margin:0">O Flamengo buscou o empate aos 90 minutos em um gol que complicou a caminhada do Vitória na disputa pelo título. Um lance marcante na história da RCPV7 Rising.</p>
-    <div style="width:min(100%, 260px);margin:14px auto 0;border:1px solid #e11d2a77;border-radius:12px;overflow:hidden;background:#050807;box-shadow:0 8px 22px #0007">
-      <video title="Momento decisivo Flamengo x Vitória — gol de empate aos 90 minutos" controls playsinline webkit-playsinline preload="metadata" style="display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#050807"><source src="https://raw.githubusercontent.com/rcpv7/RCPV7-RISING/main/23e97de7b1a152f1511a4d8d6c050dbd.mp4" type="video/mp4"></video>
+    <h3 id="bioHomeVideoTitleText" style="font:900 25px/.95 'Barlow Condensed',Impact,sans-serif;margin:8px 0;text-transform:uppercase;color:#fff">MOMENTO DECISIVO — FLAMENGO x VITÓRIA</h3>
+    <p id="bioHomeVideoDescriptionText" style="font-size:12px;line-height:1.55;color:#d0d8d1;margin:0">O Flamengo buscou o empate aos 90 minutos em um gol que complicou a caminhada do Vitória na disputa pelo título. Um lance marcante na história da RCPV7 Rising.</p>
+    <div class="bio-home-video-frame" id="bioHomeVideoFrame">
+      <video id="bioHomeVideo" title="Vídeo em destaque RCPV7 Rising" controls playsinline webkit-playsinline preload="metadata">
+        <source src="https://raw.githubusercontent.com/rcpv7/RCPV7-RISING/main/23e97de7b1a152f1511a4d8d6c050dbd.mp4" type="video/mp4">
+      </video>
     </div>
     <div style="margin-top:8px;text-align:center;color:#e7c75b;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.5px">▶ ASSISTA AO LANCE AQUI MESMO</div>
   </article>
@@ -424,8 +427,20 @@ body.bio-module-open #bioLatestUpdates{display:none}
 <div id="bioAdminModal" role="dialog" aria-modal="true" aria-labelledby="bioAdminTitle">
   <section class="bio-admin-dialog">
     <header class="bio-admin-head"><div><small>RCPV7 RISING · GERENCIAMENTO</small><h3 id="bioAdminTitle">Editar campeonatos</h3></div><button class="bio-admin-close" id="bioAdminClose" type="button" aria-label="Voltar para a Bio"><span aria-hidden="true">←</span><span>Voltar para a Bio</span></button></header>
-<nav class="bio-admin-tabs" aria-label="Módulos administrativos"><button type="button" class="bio-admin-tab active" data-admin-tab="campeonatos">Campeonatos</button><button type="button" class="bio-admin-tab" data-admin-tab="grandes-jogos">Grandes jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="comunidade">Comunidade</button><button type="button" class="bio-admin-tab" data-admin-tab="transparencia">Transparência</button><button type="button" class="bio-admin-tab" data-admin-tab="noticias">Notícias</button><button type="button" class="bio-admin-tab" data-admin-tab="tecnicos">Técnicos históricos</button><button type="button" class="bio-admin-tab" data-admin-tab="campeoes">Vitrine dos campeões</button><button type="button" class="bio-admin-tab" data-admin-tab="jogos">Central de jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="imprensa">Sala de imprensa</button><button type="button" class="bio-admin-tab" data-admin-tab="memorias">Memórias RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="artilharia">Artilharia histórica</button><button type="button" class="bio-admin-tab" data-admin-tab="recordes">Recordes RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="selecao">Seleção da rodada</button><button type="button" class="bio-admin-tab" data-admin-tab="premios">Prêmios da temporada</button><button type="button" class="bio-admin-tab" data-admin-tab="estatisticas">Estatísticas</button><button type="button" class="bio-admin-tab" data-admin-tab="hall">Hall da Fama</button></nav>
+<nav class="bio-admin-tabs" aria-label="Módulos administrativos"><button type="button" class="bio-admin-tab" data-admin-tab="video-inicial">Vídeo inicial</button><button type="button" class="bio-admin-tab active" data-admin-tab="campeonatos">Campeonatos</button><button type="button" class="bio-admin-tab" data-admin-tab="grandes-jogos">Grandes jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="comunidade">Comunidade</button><button type="button" class="bio-admin-tab" data-admin-tab="transparencia">Transparência</button><button type="button" class="bio-admin-tab" data-admin-tab="noticias">Notícias</button><button type="button" class="bio-admin-tab" data-admin-tab="tecnicos">Técnicos históricos</button><button type="button" class="bio-admin-tab" data-admin-tab="campeoes">Vitrine dos campeões</button><button type="button" class="bio-admin-tab" data-admin-tab="jogos">Central de jogos</button><button type="button" class="bio-admin-tab" data-admin-tab="imprensa">Sala de imprensa</button><button type="button" class="bio-admin-tab" data-admin-tab="memorias">Memórias RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="artilharia">Artilharia histórica</button><button type="button" class="bio-admin-tab" data-admin-tab="recordes">Recordes RCPV7</button><button type="button" class="bio-admin-tab" data-admin-tab="selecao">Seleção da rodada</button><button type="button" class="bio-admin-tab" data-admin-tab="premios">Prêmios da temporada</button><button type="button" class="bio-admin-tab" data-admin-tab="estatisticas">Estatísticas</button><button type="button" class="bio-admin-tab" data-admin-tab="hall">Hall da Fama</button></nav>
 <div class="bio-admin-overview" id="bioAdminOverview"><div><small>PAINEL DE CONTROLE</small><strong>Central de gestão RCPV7</strong><span>Organize conteúdo, revise publicações e acompanhe as áreas do portal.</span></div><div class="bio-admin-kpis" id="bioAdminKpis"></div><div class="bio-admin-history" id="bioAdminHistory"><small>HISTÓRICO DE ALTERAÇÕES</small><span>As alterações administrativas serão listadas aqui.</span></div></div>
+    <div class="bio-admin-panel" data-admin-panel="video-inicial">
+<form class="bio-admin-form" id="bioHomeVideoForm">
+<h4 style="font:900 21px 'Barlow Condensed',sans-serif;margin:0 0 4px">Vídeo da tela inicial</h4>
+<p style="font-size:11px;line-height:1.5;color:#a5ada7;margin:0 0 8px">Troque o vídeo em destaque. O player identifica automaticamente se ele é vertical ou horizontal e ajusta o espaço sem cortar ou esticar a imagem.</p>
+<label>Título do destaque<input id="bioHomeVideoTitle" maxlength="120" required></label>
+<label>Descrição<textarea id="bioHomeVideoDescription" maxlength="500" rows="3"></textarea></label>
+<label>Link direto do vídeo (MP4, WEBM ou MOV)<input id="bioHomeVideoUrl" type="url" placeholder="https://..."></label>
+<label>Ou enviar vídeo do celular<input id="bioHomeVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label>
+<small style="font-size:10px;line-height:1.5;color:#a5ada7">Envio limitado a 50 MB por arquivo.</small>
+<div class="bio-admin-actions"><button type="submit" id="bioHomeVideoSave">Salvar vídeo da tela inicial</button></div>
+<p id="bioHomeVideoStatus" role="status" style="font-size:11px;line-height:1.5;color:#a5ada7"></p>
+</form></div>
     <div class="bio-admin-panel active" data-admin-panel="campeonatos">
     <form class="bio-admin-form" id="bioChampForm">
       <input type="hidden" id="bioChampId">
@@ -567,7 +582,7 @@ async function openAdmin(){
  try{
   bioRole=await getRole();
   if(!['owner','admin','moderator'].includes(bioRole)){status.textContent='Sua conta não tem permissão para editar esta seção.';return;}
-  await loadContent();renderAdmin();Object.keys(bioModules).forEach(key=>{loadBioModule(key).then(()=>renderModuleAdmin(key)).catch(error=>console.error('Admin módulo '+key,error));});await loadBioAdminHistory();modal.classList.add('open');status.textContent='Acesso liberado. Escolha uma aba para gerenciar cada área da Bio.';
+  await loadContent();renderAdmin();await loadHomeVideo();$('bioHomeVideoTitle').value=homeVideoData.title||'';$('bioHomeVideoDescription').value=homeVideoData.description||'';$('bioHomeVideoUrl').value=homeVideoData.video_url||'';Object.keys(bioModules).forEach(key=>{loadBioModule(key).then(()=>renderModuleAdmin(key)).catch(error=>console.error('Admin módulo '+key,error));});await loadBioAdminHistory();modal.classList.add('open');status.textContent='Acesso liberado. Escolha uma aba para gerenciar cada área da Bio.';
  }catch(error){status.textContent='Não foi possível abrir o editor: '+error.message+' Verifique se a configuração CMS do Supabase foi executada.';}
 }
 access.addEventListener('click',openAdmin);
@@ -591,6 +606,49 @@ form.addEventListener('submit',async event=>{
  }catch(error){status.textContent='Não foi possível salvar: '+error.message;}
 });
 bioSupabase.auth.onAuthStateChange(()=>{});
+
+const homeVideoKey='bio_home_video';
+const homeVideoDefault={title:'MOMENTO DECISIVO — FLAMENGO x VITÓRIA',description:'O Flamengo buscou o empate aos 90 minutos em um gol que complicou a caminhada do Vitória na disputa pelo título. Um lance marcante na história da RCPV7 Rising.',video_url:'https://raw.githubusercontent.com/rcpv7/RCPV7-RISING/main/23e97de7b1a152f1511a4d8d6c050dbd.mp4'};
+let homeVideoData={...homeVideoDefault};
+function applyHomeVideo(){
+ const title=$('bioHomeVideoTitleText'),description=$('bioHomeVideoDescriptionText'),video=$('bioHomeVideo'),frame=$('bioHomeVideoFrame');
+ if(title)title.textContent=homeVideoData.title||homeVideoDefault.title;
+ if(description)description.textContent=homeVideoData.description||'';
+ if(video&&homeVideoData.video_url){
+  if(video.src!==homeVideoData.video_url){video.pause();video.src=homeVideoData.video_url;video.load();}
+  video.onloadedmetadata=()=>{const w=video.videoWidth,h=video.videoHeight;if(!w||!h)return;frame.dataset.orientation=Math.abs(w-h)<w*.08?'square':(h>w?'portrait':'landscape');video.style.aspectRatio=w+'/'+h;};
+  if(video.readyState>=1)video.onloadedmetadata();
+ }
+}
+async function loadHomeVideo(){
+ const {data,error}=await bioSupabase.from('site_content').select('content_value').eq('content_key',homeVideoKey).maybeSingle();
+ if(error)throw error;
+ homeVideoData={...homeVideoDefault,...(data?.content_value||{})};applyHomeVideo();
+}
+async function uploadHomeVideo(file){
+ if(!file)return '';
+ if(!/^video\/(mp4|webm|quicktime)$/.test(file.type)&&! /\.(mp4|webm|mov)$/i.test(file.name))throw new Error('Use um vídeo MP4, WEBM ou MOV.');
+ if(file.size>50*1024*1024)throw new Error('O vídeo deve ter no máximo 50 MB.');
+ const ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path='bio/video-inicial/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await bioSupabase.storage.from('rcpv7-videos').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'video/mp4'});
+ if(error)throw error;
+ return bioSupabase.storage.from('rcpv7-videos').getPublicUrl(path).data.publicUrl;
+}
+$('bioHomeVideoForm').addEventListener('submit',async event=>{
+ event.preventDefault();const feedback=$('bioHomeVideoStatus'),button=$('bioHomeVideoSave');
+ try{
+  const {data:{user},error:authError}=await bioSupabase.auth.getUser();if(authError)throw authError;if(!user)throw new Error('Sua sessão expirou. Entre novamente.');
+  let videoUrl=$('bioHomeVideoUrl').value.trim();const file=$('bioHomeVideoFile').files[0];
+  if(file){feedback.textContent='Enviando vídeo...';button.disabled=true;videoUrl=await uploadHomeVideo(file);}
+  if(!videoUrl)throw new Error('Informe um link ou envie um arquivo de vídeo.');
+  if(!/^https?:\/\//i.test(videoUrl))throw new Error('Informe um link válido.');
+  const value={title:$('bioHomeVideoTitle').value.trim()||homeVideoDefault.title,description:$('bioHomeVideoDescription').value.trim(),video_url:videoUrl,updated_at:new Date().toISOString()};
+  const {error}=await bioSupabase.from('site_content').upsert({content_key:homeVideoKey,content_value:value,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'content_key'});
+  if(error)throw error;homeVideoData=value;applyHomeVideo();$('bioHomeVideoUrl').value=videoUrl;$('bioHomeVideoFile').value='';feedback.textContent='Vídeo da tela inicial atualizado com sucesso.';
+ }catch(error){feedback.textContent='Não foi possível salvar: '+error.message;}finally{button.disabled=false;}
+});
+loadHomeVideo().catch(error=>console.error('Vídeo inicial RCPV7:',error));
 
 const gamesKey='bio_grandes_jogos';
 let bioGames=[];
