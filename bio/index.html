@@ -347,6 +347,9 @@ body.bio-module-open .page{padding-top:14px}
 .bio-latest-updates article{padding:9px 0;border-top:1px solid #ffffff17}.bio-latest-updates article small{font-size:8px;color:#8be3a4;font-weight:800}.bio-latest-updates article b{display:block;margin:3px 0;font:800 15px 'Barlow Condensed',sans-serif}.bio-latest-updates article p{margin:0;color:#c3ccc5;font-size:10px;line-height:1.55}
 body.bio-module-open #bioLatestUpdates{display:none}
 
+
+.bio-admin-history{display:grid;gap:4px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff1c}.bio-admin-history small{font-size:8px;color:#8be3a4;font-weight:900;letter-spacing:1px}.bio-admin-history span{font-size:9px;line-height:1.4;color:#c1cbc3}
+
 </style>
 </head>
 <body>
@@ -948,6 +951,7 @@ function renderBioModule(key){
   target.innerHTML='<article class="bio-transparency-copy"><h3>'+safe(value.title||cfg.defaults.title)+'</h3><p>'+safe(value.description||cfg.defaults.description)+'</p></article>';return;
  }
  const items=(bioModuleData[key]||[]).filter(x=>x.visible!==false&&x.status!=='draft'&&x.status!=='trash');
+ items.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
  if(!items.length){target.innerHTML='<div class="bio-module-empty">Ainda não há publicações nesta área. Acompanhe os canais oficiais da RCPV7 Rising para novidades.</div>';return;}
  target.innerHTML=items.map(item=>'<article class="bio-module-card">'+(item.image?'<img loading="lazy" src="'+safe(item.image)+'" alt="">':'')+'<h3>'+safe(item.title)+'</h3><p>'+safe(item.description||'')+'</p><div class="bio-module-meta">'+['team','titles','season','date','status'].filter(k=>item[k]).map(k=>'<span>'+safe(moduleFieldLabels[k])+': '+safe(item[k])+'</span>').join('')+'</div>'+(item.link?'<a href="'+safe(item.link)+'" target="_blank" rel="noopener">Abrir conteúdo relacionado ↗</a>':'')+'</article>').join('');
 }
@@ -1094,7 +1098,7 @@ renderModuleAdminList=function(key){
  const items=bioModuleData[key]||[];
  const live=items.filter(x=>x.status!=='trash');
  const trash=items.filter(x=>x.status==='trash');
- const row=item=>'<div class="bio-admin-item"><div><strong>'+safe(item.title)+'</strong><small class="module-state">'+(item.status==='draft'?'RASCUNHO':item.status==='trash'?'NA LIXEIRA':'PUBLICADO')+'</small></div><div class="module-list-actions">'+(item.status==='trash'?'<button type="button" data-restore="'+safe(item.id)+'">Restaurar</button><button type="button" class="danger" data-purge="'+safe(item.id)+'">Excluir definitivamente</button>':'<button type="button" data-module-edit="'+safe(item.id)+'">Editar</button><button type="button" data-publish="'+safe(item.id)+'">'+(item.status==='draft'?'Publicar':'Ocultar')+'</button><button type="button" data-trash="'+safe(item.id)+'">Lixeira</button>')+'</div></div>';
+ const row=item=>'<div class="bio-admin-item"><div><strong>'+safe(item.title)+'</strong><small class="module-state">'+(item.status==='draft'?'RASCUNHO':item.status==='trash'?'NA LIXEIRA':'PUBLICADO')+'</small></div><div class="module-list-actions">'+(item.status==='trash'?'<button type="button" data-restore="'+safe(item.id)+'">Restaurar</button><button type="button" class="danger" data-purge="'+safe(item.id)+'">Excluir definitivamente</button>':'<button type="button" data-module-edit="'+safe(item.id)+'">Editar</button><button type="button" data-feature="'+safe(item.id)+'">'+(item.featured?'Desmarcar destaque':'Destacar')+'</button><button type="button" data-publish="'+safe(item.id)+'">'+(item.status==='draft'?'Publicar':'Ocultar')+'</button><button type="button" data-trash="'+safe(item.id)+'">Lixeira</button>')+'</div></div>';
  target.innerHTML='<div class="module-filter"><input type="search" data-admin-search placeholder="Buscar conteúdo cadastrado"><select data-admin-filter><option value="all">Todos os conteúdos</option><option value="published">Publicados</option><option value="draft">Rascunhos</option><option value="trash">Lixeira</option></select></div><div class="module-list">'+(live.length?live.map(row).join(''):'<p class="module-help">Nenhum conteúdo cadastrado ainda.</p>')+'</div>'+(trash.length?'<h4>Lixeira · '+trash.length+'</h4><div class="module-list">'+trash.map(row).join('')+'</div>':'');
  const refresh=()=>{const q=target.querySelector('[data-admin-search]').value.toLocaleLowerCase('pt-BR'),filter=target.querySelector('[data-admin-filter]').value;target.querySelectorAll('.bio-admin-item').forEach(el=>{const title=el.querySelector('strong').textContent.toLocaleLowerCase('pt-BR');const item=items.find(x=>x.title===el.querySelector('strong').textContent);const state=item?.status==='trash'?'trash':item?.status==='draft'?'draft':'published';el.hidden=(q&&!title.includes(q))||(filter!=='all'&&state!==filter);});};
  target.querySelector('[data-admin-search]').addEventListener('input',refresh);
@@ -1104,6 +1108,10 @@ renderModuleAdminList=function(key){
   const formEl=document.querySelector('[data-module-form="'+key+'"]');formEl.querySelector('[data-module-id]').value=item.id;
   formEl.querySelectorAll('[data-module-field]').forEach(el=>el.value=item[el.dataset.moduleField]||'');
   formEl.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+ target.querySelectorAll('[data-feature]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const item=items.find(x=>x.id===btn.dataset.feature);if(!item)return;item.featured=!item.featured;
+  try{await persistBioModule(key);status.textContent=item.featured?'Conteúdo marcado como destaque.':'Destaque removido.';}catch(error){status.textContent='Erro ao destacar: '+error.message;}
  }));
  target.querySelectorAll('[data-publish]').forEach(btn=>btn.addEventListener('click',async()=>{
   const item=items.find(x=>x.id===btn.dataset.publish);if(!item)return;
