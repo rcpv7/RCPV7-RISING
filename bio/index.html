@@ -208,6 +208,20 @@
   #bioCommunity .bio-champ-card{min-height:184px!important}
 }
 
+
+/* Direção e moderação: fundadores RCPV7 */
+.founders{margin-top:30px;scroll-margin-top:18px}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.founder-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:11px;min-width:0;min-height:126px;padding:14px 11px;overflow:hidden;border:1px solid #ffffff25;border-radius:14px;background:linear-gradient(140deg,#211015,#101511 62%,#0d2115);box-shadow:0 12px 28px #0007}
+.founder-card:before{content:'';position:absolute;z-index:-1;width:115px;height:115px;right:-35px;top:-45px;border-radius:50%;background:#e11d2a25;filter:blur(2px)}
+.founder-green:before{background:#16a34a30}
+.founder-avatar{display:grid;place-items:center;flex:0 0 49px;width:49px;height:49px;border:1px solid #e11d2a99;border-radius:50%;background:linear-gradient(145deg,#42151b,#151a16);color:#fff;font:900 20px 'Barlow Condensed',sans-serif;box-shadow:0 0 20px #e11d2a22}
+.founder-green .founder-avatar{border-color:#16a34a99;background:linear-gradient(145deg,#123d25,#151a16);box-shadow:0 0 20px #16a34a22}
+.founder-info{position:relative;z-index:1;min-width:0}.founder-kicker{font:800 9px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;color:#ff7279}.founder-green .founder-kicker{color:#70dc91}
+.founder-info h3{font:900 clamp(17px,4.8vw,22px)/.95 'Barlow Condensed',sans-serif;margin:5px 0;text-transform:uppercase;overflow-wrap:anywhere}.founder-info h3 em{font-style:normal;color:#aeb8b0;font-size:.8em}
+.founder-info p{font-size:9px;line-height:1.4;color:#bdc8bf;margin:0}.founder-mark{position:absolute;right:9px;bottom:7px;color:#ffffff16;font:900 12px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+@media(max-width:390px){.founder-grid{grid-template-columns:1fr}.founder-card{min-height:108px;padding:12px 14px}.founder-info h3{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -220,6 +234,7 @@
 <a class="link" href="https://www.tiktok.com/@rcpv7__rising" target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="label"><strong>TIKTOK DO CAMPEONATO</strong><small>Vídeos, partidas e novidades</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="https://drive.google.com/file/d/17kbotjPQT0izpGVh7bRec9FZqlaijBtT/view?usp=drivesdk" target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 11h8M8 15h8"/></svg></span><span class="label"><strong>REGULAMENTO OFICIAL</strong><small>Consulte as regras do campeonato</small></span><span class="arrow" aria-hidden="true">›</span></a>
 <a class="link" href="https://wa.me/5522992695920?text=Ol%C3%A1%2C%20R7!%20Vim%20pelo%20link%20da%20bio%20da%20RCPV7%20Rising." target="_blank" rel="noopener"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C11.3 19 5 12.7 5 5c0-1.1.9-2 2-2Z"/></svg></span><span class="label"><strong>FALAR COM A ORGANIZAÇÃO</strong><small>R7 · Dono da Org</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="link" href="#bioFounders"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><span class="label"><strong>DIREÇÃO & MODERAÇÃO</strong><small>Conheça os fundadores da RCPV7 Rising</small></span><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
 <section class="gallery" aria-label="Galeria RCPV7 Rising">
   <article class="highlight" style="margin:0 0 16px;padding:17px;border:1px solid #e11d2a88;border-radius:14px;background:linear-gradient(120deg,#281014,#111712 62%,#102318);box-shadow:0 10px 26px #0007">
@@ -238,6 +253,13 @@
     <div id="bioCommunity" class="bio-community-grid" aria-live="polite"><div class="bio-champ-empty">Carregando momentos da comunidade...</div></div>
   </div>
   <p class="gallery-note">Galeria preparada para receber as fotos oficiais da RCPV7 Rising.</p>
+</section>
+<section id="bioFounders" class="founders" aria-label="Direção e moderação RCPV7">
+  <div class="section-head"><span class="eyebrow">Quem está à frente</span><h2>Direção & Moderação</h2><p>Os fundadores que deram início à história da RCPV7 Rising.</p></div>
+  <div class="founder-grid">
+    <article class="founder-card founder-red"><div class="founder-avatar" aria-hidden="true">R7</div><div class="founder-info"><span class="founder-kicker">FUNDADOR 01</span><h3>RÔMULO <em>(R7)</em></h3><p>Fundador · Direção RCPV7 Rising</p></div><span class="founder-mark">RCPV7</span></article>
+    <article class="founder-card founder-green"><div class="founder-avatar" aria-hidden="true">P</div><div class="founder-info"><span class="founder-kicker">FUNDADOR 02</span><h3>PAULO</h3><p>Fundador · Direção RCPV7 Rising</p></div><span class="founder-mark">RCPV7</span></article>
+  </div>
 </section>
 <p class="tagline">MAIS QUE UM CAMPEONATO, <b>UMA FAMÍLIA!</b></p>
 
